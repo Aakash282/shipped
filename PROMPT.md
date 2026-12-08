@@ -57,6 +57,19 @@ Then read `shipped/SCHEMA.md` (short). Open `shipped/sample-data.json` only if s
 
 Then, silently: list which tools you actually have, whatever the vendor: chat (Slack, Microsoft Teams, Zoom Team Chat), email (Gmail, Outlook), calendar (Google Calendar, Outlook), meetings (Zoom, Teams meetings), docs (Google Drive, OneDrive, SharePoint, Notion, Confluence), code, expenses, and memory or past chats. Then and work out my name, email, chat user ID, and code handle.
 
+## 2b. Start from what you already know about me (silently, before the questions)
+
+You probably already have context on me: saved memories, custom instructions, project notes, past conversations you can search, and files I've shared with you. That's the cheapest and best starting point, so mine it first, before any work-tool calls:
+
+- Pull out my role and team; the projects, products, initiatives, and codenames I've worked on; the people I work with most and what they do; launches, releases, events, and wins I've mentioned, with dates where you have them; recurring meetings; and the internal terms I use.
+- Write them to the ledger under a **Known** heading, tagged "from memory".
+- Use them to aim the search: as keywords, channel and project names to look in, people to count interactions with, and moment candidates to confirm.
+- A moment from memory counts as one signal; it still needs one more from my work tools to make the timeline (step 4), unless I name it in question 6.
+- Never use memory for numbers.
+- Section 0 applies to memory too. Ignore anything about my job search or career plans, compensation, performance reviews, HR matters, company finances or fundraising, health, family, or personal life. Don't use it as a search term and don't let it shape any copy.
+
+If you have no memory or past chats, skip this step.
+
 ## 3. Intake: ask exactly these questions
 
 Ask all seven in one go, worded as below, in this order. Use your multiple-choice question tool if you have one (split across cards if it allows only a few questions per card). Pre-select the defaults. Don't add, drop, or reword questions, and don't ask anything else before building, except the one plain-sentence stop in step 2.
@@ -66,7 +79,7 @@ Ask all seven in one go, worded as below, in this order. Use your multiple-choic
 3. **How deep should I go?** Quick (counts and a light skim) · Standard (default: reads the threads and docs that got the most attention) · Deep (most thorough, slowest; best started at the end of your workday)
 4. **What tone?** Celebratory (default) · Light roast · Deadpan corporate
 5. **Anything off-limits?** Channels, projects, people, or topics to leave out. (optional, free text)
-6. **Any big moments I must catch?** Launches, releases, events, wins. (optional, free text)
+6. **Any big moments I must catch?** Launches, releases, events, wins. (multi-select plus free text) Offer up to four work moments you found in step 2b as options, none pre-selected; if you found none, make it free text only.
 7. **Show your company on the page?** Name and logo (default) · Name only · Neither, keep it about me
 
 If I don't answer within the conversation, use the defaults. Then show me a short **Run settings** summary (the name that will appear on the page, sources, window, depth, tone, exclusions, must-catch moments, company display), save it as `run.json`, and start right away. Every later step follows `run.json`.
@@ -94,7 +107,7 @@ Budgets by depth (tool calls are a ceiling, not a target):
 - keyword searches: launched, shipped, released, live, GA, go-live, milestone, kickoff, rollout, demo day, offsite, all-hands, summit, conference, award, record, first, "welcome to the team",
 - calendar and meeting events (launches, offsites, all-hands, town halls, webinars, conferences, demo days),
 - doc titles (PRD, launch plan, release notes, roadmap, strategy, retro, OKR, all-hands deck),
-- my answer to question 6.
+- the **Known** moments from step 2b, and my answer to question 6.
 
 Keep a candidate only if it's in my window and corroborated by at least two signals (for example a launch thread plus a calendar event, or a doc plus an announcement), or I named it.
 
@@ -107,7 +120,7 @@ Keep a candidate only if it's in my window and corroborated by at least two sign
 - **Email (Gmail or Outlook).** A: sent and received counts per month from search totals; top internal correspondents from headers. Read no message bodies, except company-wide announcement emails (sent to all-company lists) within budget, and only for moments.
 - **Code (GitHub/GitLab), only if connected.** Commits, PRs opened and merged, reviews per week; top repos; biggest merged PR; most-discussed PR; streak; languages; CI runs and deploys I triggered. If no code tool is connected, set `meta.codePending` to true and do step 9 at the end.
 - **Expenses (only if I said yes).** My own transactions only: priciest week, top 5 categories, trip count, rounded totals.
-- **Memory and past chats.** Project names, themes, and moments I mentioned. Never use them for numbers.
+- **Memory and past chats.** Already mined in step 2b. Come back to them while clustering projects (step 5) to use the names I actually use. Never use them for numbers.
 
 ## 5. Compute (fixed rules, so reruns match)
 
