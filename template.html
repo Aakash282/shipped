@@ -14,7 +14,7 @@
 .ms .d{font-size:12px;opacity:.75;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .ms b{display:block;font-family:var(--fd);font-size:clamp(17px,2vw,24px);letter-spacing:-.02em;line-height:1.15;margin-top:2px}
 .ms span{display:block;font-size:13px;opacity:.8;margin-top:3px;line-height:1.3}
-.credit{text-align:center;margin-top:14px;font-size:12px;opacity:.5}
+.credit{margin-top:12px;font-size:11px;opacity:.75;letter-spacing:.01em}
 #owner{position:fixed;top:14px;left:14px;z-index:60;font:600 12px var(--fb);padding:8px 12px;border-radius:999px;background:rgba(14,10,36,.55);border:1px solid rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(10px);max-width:calc(100vw - 130px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #owner~#ribbon,#owner+#ribbon{top:54px}
 .logo{display:inline-flex;align-items:center;border-radius:14px;padding:10px 14px}
@@ -211,9 +211,8 @@ function build(D){
     ${D.persona?`<div><div style="font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.1em">Persona</div><div class="disp" style="font-size:clamp(24px,5vw,34px);font-weight:700;margin-top:4px">${esc(D.persona.name)}</div></div>`:''}
     <div class="sg">${nums.map(x=>`<div><b>${esc(x.prefix||'')}${nf(x.value)}${esc(x.suffix||'')}</b><span>${esc(x.label)}</span></div>`).join('')}</div>
     <div class="sg">${D.projects?`<div><span>Top project</span><b style="font-size:18px" data-p>${esc(D.projects.items[0].name)}</b></div>`:''}${D.people?`<div><span>Work bestie</span><b style="font-size:18px" data-p>${esc(D.people.items[0].name)}</b></div>`:''}</div>
-    ${D.badges?`<div style="font-size:30px;letter-spacing:4px">${D.badges.items.filter(b=>b.earned).slice(0,6).map(b=>esc(b.icon)).join('')}</div>`:''}</div>
-    <p class="lede" data-a="up" style="text-align:center;margin:24px auto 0;font-size:16px">${esc(D.closing?.line||'Same time next year?')} Screenshot the card. Review before sharing.</p>
-    <p class="credit" data-a="up">Make your own: <a href="${PROMPT_URL}" target="_blank" rel="noopener">${esc(PROMPT_LABEL)}</a></p>`);
+    <div>${D.badges?`<div style="font-size:30px;letter-spacing:4px">${D.badges.items.filter(b=>b.earned).slice(0,6).map(b=>esc(b.icon)).join('')}</div>`:''}<div class="credit">Make your own: <a href="${PROMPT_URL}" target="_blank" rel="noopener">${esc(PROMPT_LABEL)}</a></div></div></div>
+    <p class="lede" data-a="up" style="text-align:center;margin:24px auto 0;font-size:16px">${esc(D.closing?.line||'Same time next year?')} Screenshot the card. Review before sharing.</p>`);
 
   return S;
 }
