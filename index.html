@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shipped</title>
+<style>
+.tl{position:relative;margin-top:28px;display:grid;gap:12px 40px;padding-left:30px}
+.tl.two{grid-template-columns:1fr 1fr}
+.tl:before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--line)}
+.tl.two:before{display:none}
+.ms{position:relative}
+.ms:before{content:'';position:absolute;left:-28px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 4px var(--chip)}
+.ms .d{font-size:12px;opacity:.75;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.ms b{display:block;font-family:var(--fd);font-size:clamp(17px,2vw,24px);letter-spacing:-.02em;line-height:1.15;margin-top:2px}
+.ms span{display:block;font-size:13px;opacity:.8;margin-top:3px;line-height:1.3}
+@media (max-width:860px){.tl.two{grid-template-columns:1fr}.tl.two:before{display:block}}
+</style>
 </head>
 <body>
 <script id="shipped-data" type="application/json">
@@ -53,8 +65,9 @@
     "value": 238
    },
    {
-    "label": "people you worked with",
-    "value": 187
+    "label": "of your work week in meetings",
+    "value": 36,
+    "suffix": "%"
    }
   ],
   "kicker": "You were busy. Like, busy busy.",
@@ -704,6 +717,44 @@
   ],
   "source": "DMs + mentions + shared threads + shared meetings (15 people or fewer) + emails + PR reviews in either direction."
  },
+ "risingConnection": {
+  "name": "Elena Sokolova",
+  "initials": "ES",
+  "role": "Data Science",
+  "unit": "messages",
+  "early": 38,
+  "earlyLabel": "Jan to Mar",
+  "late": 412,
+  "lateLabel": "Sep to Nov",
+  "series": [
+   9,
+   14,
+   15,
+   22,
+   31,
+   48,
+   66,
+   90,
+   128,
+   141,
+   143
+  ],
+  "seriesLabels": [
+   "J",
+   "F",
+   "M",
+   "A",
+   "M",
+   "J",
+   "J",
+   "A",
+   "S",
+   "O",
+   "N"
+  ],
+  "blurb": "The forecast model pulled you two together. Now you talk most days.",
+  "source": "Messages exchanged per month; biggest rise from the first quarter to the last, among people with 100+ messages late in the year."
+ },
  "greatestHits": {
   "items": [
    {
@@ -1103,7 +1154,12 @@
     "count": 64
    }
   ],
-  "source": "GitHub REST: commits authored, PRs, reviews. Jan 1 to Dec 7."
+  "source": "GitHub REST: commits authored, PRs, reviews. Jan 1 to Dec 7.",
+  "ci": {
+   "runs": 1240,
+   "deploys": 86,
+   "successRate": 0.94
+  }
  },
  "docs": {
   "created": 64,
@@ -1230,6 +1286,63 @@
   ],
   "source": "Thresholds applied to the stats in this report."
  },
+ "milestones": {
+  "kicker": "What actually happened this year.",
+  "items": [
+   {
+    "date": "Jan 12",
+    "kind": "initiative",
+    "title": "Tailwind 2.0 kicks off",
+    "blurb": "Re-platform greenlit at the January planning offsite."
+   },
+   {
+    "date": "Mar 9",
+    "kind": "milestone",
+    "title": "Architecture decided: event-driven",
+    "blurb": "After the 214-reply thread."
+   },
+   {
+    "date": "Apr 22",
+    "kind": "event",
+    "title": "Company offsite, Denver",
+    "blurb": "240 people, one very long scavenger hunt."
+   },
+   {
+    "date": "May 28",
+    "kind": "release",
+    "title": "Route re-planner v2 behind a flag",
+    "url": "https://github.com/example/tailwind/pull/1412"
+   },
+   {
+    "date": "Jul 15",
+    "kind": "launch",
+    "title": "Gate Ops Dashboard live at 6 airports"
+   },
+   {
+    "date": "Aug 19",
+    "kind": "company",
+    "title": "Seattle office opens"
+   },
+   {
+    "date": "Sep 17",
+    "kind": "launch",
+    "title": "Tailwind 2.0 GA for all 14 carriers",
+    "blurb": "Zero rollbacks."
+   },
+   {
+    "date": "Oct 7",
+    "kind": "event",
+    "title": "Dublin customer summit",
+    "blurb": "You gave the product keynote."
+   },
+   {
+    "date": "Nov 20",
+    "kind": "win",
+    "title": "Forecast API hits 99.99% uptime"
+   }
+  ],
+  "source": "Announcement channels, launch threads, calendar events and doc titles; each moment corroborated by at least two sources."
+ },
  "persona": {
   "name": "The Launch Conductor",
   "tagline": "You turn chaos into a run of show.",
@@ -1322,6 +1435,7 @@ function rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).jo
 function lum(h){return rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)}
 function contrast(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
 function fgFor(bg,B){return contrast(bg,'#FFFFFF')>=contrast(bg,B.dark)?'#FFFFFF':B.dark}
+function mix(h1,h2,t){const x=rgb(h1),y=rgb(h2);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')}
 function rgba(h,a){const[r,g,b]=rgb(h);return`rgba(${r},${g},${b},${a})`}
 
 /* ---------- deco ---------- */
@@ -1392,6 +1506,12 @@ function build(D){
     add('dark',`<div class="eyebrow" data-a="up">Top 5 collaborators</div><h2 data-a="left" style="margin-bottom:20px">Your inner circle.</h2>${ranks(P,x=>x.total,{sub:x=>esc(x.role||''),p:1})}`, D.people.source);
   }
 
+  if(has(D.risingConnection)){const r=D.risingConnection,ser=r.series||[],mx=Math.max(1,...ser);
+    add('p',`<div class="split"><div><div class="eyebrow" data-a="up">Your rising connection</div><h2 data-a="blur" data-p>${esc(r.name)}</h2>${r.role?`<p class="lede" data-a="up" style="margin-top:10px" data-p>${esc(r.role)}</p>`:''}
+      <p class="lede" data-a="up">From <b>${nf(r.early)}</b> ${esc(r.unit||'interactions')} in ${esc(r.earlyLabel||'the first quarter')} to <b class="disp hl" style="font-size:1.5em">${cnt(r.late)}</b> in ${esc(r.lateLabel||'the last quarter')}. ${esc(r.blurb||'')}</p></div>
+      <div data-a="scale" style="justify-self:center;text-align:center;width:100%">${ser.length?`<svg class="chart" viewBox="0 -24 ${ser.length*40} 224" style="max-height:30vh">${ser.map((v,i)=>`<rect class="bar" style="--i:${i*3}" x="${i*40+6}" y="${200-(v/mx)*196}" width="28" height="${Math.max(3,(v/mx)*196)}" rx="5" fill="var(--hl)" opacity="${(.35+.65*(i/(ser.length-1||1))).toFixed(2)}"/>`).join('')}${(r.seriesLabels||[]).map((l,i)=>`<text x="${i*40+20}" y="218" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">${esc(l)}</text>`).join('')}</svg>`:`<div class="avatar" data-p>${esc(r.initials||'')}</div>`}</div></div>`, r.source);
+  }
+
   if(has(D.greatestHits)){const H=D.greatestHits.items;
     const card=(m,big)=>`<div class="msg ${big?'big':''}" data-a="up"><div class="meta"><span data-p>${esc(m.channel)}</span><span>${esc(m.date)}</span></div><q data-p>${esc(m.excerpt)}</q><div class="reacts">${(m.emojis||[]).map(e=>`<span>${esc(e)}</span>`).join('')}</div><div class="meta"><span><b>${nf(m.reactions)}</b> reactions · <b>${nf(m.replies)}</b> replies</span>${lnk(m.url,'Open')}</div></div>`;
     add('a',`<div class="eyebrow" data-a="up">Your greatest hits</div><h2 data-a="left">The messages that landed.</h2><div class="grid hits">${card(H[0],1)}<div class="side">${H.slice(1,4).map(m=>card(m)).join('')}</div></div>`, D.greatestHits.source);
@@ -1425,6 +1545,7 @@ function build(D){
       <div class="grid numgrid">${[['commits',c.commits],['PRs merged',c.prsMerged],['reviews given',c.reviews],['PRs opened',c.prsOpened],['day streak',c.streak]].filter(x=>x[1]!=null).slice(0,6).map(([l,v])=>`<div class="box" data-a="up"><div class="num hl">${cnt(v)}</div><div class="lbl">${l}</div></div>`).join('')}
       ${c.biggestPr?`<div class="box" data-a="up"><div class="lbl" style="margin:0 0 6px">Biggest PR</div><b data-p>${esc(c.biggestPr.title)}</b><div style="margin-top:6px;font-weight:700"><span style="color:var(--a2)">+${nf(c.biggestPr.additions)}</span> <span style="color:var(--a)">−${nf(c.biggestPr.deletions)}</span></div><div style="margin-top:8px">${lnk(c.biggestPr.url,'View')}</div></div>`:''}</div>
       ${L.length?`<div data-a="up"><div class="stack" style="max-width:none">${L.map((l,i)=>`<span class="hbar" style="--i:${i};width:${l.share*100}%;background:${lc[i%5]}"></span>`).join('')}</div><div class="legend">${L.map((l,i)=>`<span><i style="background:${lc[i%5]}"></i>${esc(l.name)} ${pct(l.share)}</span>`).join('')}</div></div>`:''}
+      ${c.ci?`<div class="row" data-a="up">${c.ci.runs!=null?`<span class="pill">⚙️ ${nf(c.ci.runs)} CI runs</span>`:''}${c.ci.deploys!=null?`<span class="pill">🚢 ${nf(c.ci.deploys)} deploys</span>`:''}${c.ci.successRate!=null?`<span class="pill">✅ ${pct(c.ci.successRate)} green</span>`:''}</div>`:''}
       ${c.repos?.length?`<div class="row" data-a="up">${c.repos.map(r=>`<span class="pill" data-p>${esc(r.name)} · ${nf(r.contributions)}</span>`).join('')}</div>`:''}`, c.source);
   }
 
@@ -1449,13 +1570,18 @@ function build(D){
       <div class="row" style="justify-content:center">${(p.reasons||[]).map(r=>`<span class="pill" data-a="up">${esc(r)}</span>`).join('')}</div></div>`);
   }
 
+  if(has(D.milestones)){const K={launch:'🚀',release:'📦',milestone:'🏁',company:'🏢',initiative:'🧭',event:'🎤',win:'🏆'},I=D.milestones.items.slice(0,12);
+    add('a',`<div class="eyebrow" data-a="up">The big moments</div><h2 data-a="left">${esc(D.milestones.kicker||'What actually happened this year.')}</h2>
+      <div class="tl ${I.length>6?'two':''}">${I.map(m=>`<div class="ms" data-a="up"><div class="d">${esc(m.date||'')}${m.kind?` · ${K[m.kind]||''} ${esc(m.kind)}`:''}</div><b data-p>${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a>`:esc(m.title)}</b>${m.blurb?`<span data-p>${esc(m.blurb)}</span>`:''}</div>`).join('')}</div>`, D.milestones.source);
+  }
+
   if(has(D.months)){add('dark',`<div class="eyebrow" data-a="up">Month by month</div><h2 data-a="left">The highlight reel.</h2><div class="grid months">${D.months.items.map(m=>`<div class="box mo" data-a="up"><b class="hl">${esc(m.month)}</b><span data-p>${esc(m.highlight)}</span>${m.stat?`<span style="opacity:.7">${esc(m.stat)}</span>`:''}</div>`).join('')}</div>`)}
 
   // closing share card
   const nums=(D.numbers?.items||[]).slice(0,4);
   add('dark',`<div class="share" data-a="scale"><div><div class="eyebrow" style="opacity:.9;margin-bottom:10px">Shipped · ${esc(M.company||'')}</div><div class="disp" style="font-size:clamp(46px,10vw,76px);font-weight:700">${esc(M.year||'')}</div><div style="font-weight:600;margin-top:8px">${esc(M.fullName||first)}</div></div>
     ${D.persona?`<div><div style="font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.1em">Persona</div><div class="disp" style="font-size:clamp(24px,5vw,34px);font-weight:700;margin-top:4px">${esc(D.persona.name)}</div></div>`:''}
-    <div class="sg">${nums.map(x=>`<div><b>${nf(x.value)}</b><span>${esc(x.label)}</span></div>`).join('')}</div>
+    <div class="sg">${nums.map(x=>`<div><b>${esc(x.prefix||'')}${nf(x.value)}${esc(x.suffix||'')}</b><span>${esc(x.label)}</span></div>`).join('')}</div>
     <div class="sg">${D.projects?`<div><span>Top project</span><b style="font-size:18px" data-p>${esc(D.projects.items[0].name)}</b></div>`:''}${D.people?`<div><span>Work bestie</span><b style="font-size:18px" data-p>${esc(D.people.items[0].name)}</b></div>`:''}</div>
     ${D.badges?`<div style="font-size:30px;letter-spacing:4px">${D.badges.items.filter(b=>b.earned).slice(0,6).map(b=>esc(b.icon)).join('')}</div>`:''}</div>
     <p class="lede" data-a="up" style="text-align:center;margin:24px auto 0;font-size:16px">${esc(D.closing?.line||'Same time next year?')} Screenshot the card. Review before sharing.</p>`);
@@ -1478,7 +1604,7 @@ function render(D){
   const themes={p:B.primary,a:B.accent,a2:B.accent2,dark:B.dark,light:B.light};
   const S=build(D);
   app.innerHTML=S.map((s,i)=>{
-    const bg=themes[s.theme]||B.dark, fg=fgFor(bg,B), onDark=fg==='#FFFFFF';
+    let bg=themes[s.theme]||B.dark, fg=fgFor(bg,B);for(let k=0;k<12&&contrast(bg,fg)<4.5;k++)bg=mix(bg,fg==='#FFFFFF'?'#000000':'#FFFFFF',.12);const onDark=fg==='#FFFFFF';
     // highlight colour: pick the brand colour with the best contrast on this background
     const hl=[B.accent2,B.accent,B.light,B.primary].filter(c=>c.toLowerCase()!==bg.toLowerCase()).sort((x,y)=>contrast(y,bg)-contrast(x,bg))[0];
     const st=`--bg:${bg};--fg:${fg};--hl:${contrast(hl,bg)>=3?hl:fg};--chip:${onDark?'rgba(255,255,255,.1)':rgba(B.dark,.08)};--chip2:${onDark?'rgba(255,255,255,.16)':rgba(B.dark,.12)};--line:${onDark?'rgba(255,255,255,.16)':rgba(B.dark,.14)}`;

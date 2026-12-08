@@ -44,8 +44,9 @@
     "value": 238
    },
    {
-    "label": "people you worked with",
-    "value": 187
+    "label": "of your work week in meetings",
+    "value": 36,
+    "suffix": "%"
    }
   ],
   "kicker": "You were busy. Like, busy busy.",
@@ -695,6 +696,44 @@
   ],
   "source": "DMs + mentions + shared threads + shared meetings (15 people or fewer) + emails + PR reviews in either direction."
  },
+ "risingConnection": {
+  "name": "Elena Sokolova",
+  "initials": "ES",
+  "role": "Data Science",
+  "unit": "messages",
+  "early": 38,
+  "earlyLabel": "Jan to Mar",
+  "late": 412,
+  "lateLabel": "Sep to Nov",
+  "series": [
+   9,
+   14,
+   15,
+   22,
+   31,
+   48,
+   66,
+   90,
+   128,
+   141,
+   143
+  ],
+  "seriesLabels": [
+   "J",
+   "F",
+   "M",
+   "A",
+   "M",
+   "J",
+   "J",
+   "A",
+   "S",
+   "O",
+   "N"
+  ],
+  "blurb": "The forecast model pulled you two together. Now you talk most days.",
+  "source": "Messages exchanged per month; biggest rise from the first quarter to the last, among people with 100+ messages late in the year."
+ },
  "greatestHits": {
   "items": [
    {
@@ -1094,7 +1133,12 @@
     "count": 64
    }
   ],
-  "source": "GitHub REST: commits authored, PRs, reviews. Jan 1 to Dec 7."
+  "source": "GitHub REST: commits authored, PRs, reviews. Jan 1 to Dec 7.",
+  "ci": {
+   "runs": 1240,
+   "deploys": 86,
+   "successRate": 0.94
+  }
  },
  "docs": {
   "created": 64,
@@ -1220,6 +1264,63 @@
    }
   ],
   "source": "Thresholds applied to the stats in this report."
+ },
+ "milestones": {
+  "kicker": "What actually happened this year.",
+  "items": [
+   {
+    "date": "Jan 12",
+    "kind": "initiative",
+    "title": "Tailwind 2.0 kicks off",
+    "blurb": "Re-platform greenlit at the January planning offsite."
+   },
+   {
+    "date": "Mar 9",
+    "kind": "milestone",
+    "title": "Architecture decided: event-driven",
+    "blurb": "After the 214-reply thread."
+   },
+   {
+    "date": "Apr 22",
+    "kind": "event",
+    "title": "Company offsite, Denver",
+    "blurb": "240 people, one very long scavenger hunt."
+   },
+   {
+    "date": "May 28",
+    "kind": "release",
+    "title": "Route re-planner v2 behind a flag",
+    "url": "https://github.com/example/tailwind/pull/1412"
+   },
+   {
+    "date": "Jul 15",
+    "kind": "launch",
+    "title": "Gate Ops Dashboard live at 6 airports"
+   },
+   {
+    "date": "Aug 19",
+    "kind": "company",
+    "title": "Seattle office opens"
+   },
+   {
+    "date": "Sep 17",
+    "kind": "launch",
+    "title": "Tailwind 2.0 GA for all 14 carriers",
+    "blurb": "Zero rollbacks."
+   },
+   {
+    "date": "Oct 7",
+    "kind": "event",
+    "title": "Dublin customer summit",
+    "blurb": "You gave the product keynote."
+   },
+   {
+    "date": "Nov 20",
+    "kind": "win",
+    "title": "Forecast API hits 99.99% uptime"
+   }
+  ],
+  "source": "Announcement channels, launch threads, calendar events and doc titles; each moment corroborated by at least two sources."
  },
  "persona": {
   "name": "The Launch Conductor",

@@ -1,98 +1,162 @@
 # Shipped: the prompt
 
-Connect what you have (Slack or Teams, email, calendar, GitHub or GitLab, Drive or Notion, optionally Ramp or Expensify), then paste everything below the line into Claude or another agent.
+Connect your work tools to Claude first (Slack or Teams, email, calendar, Google Drive or another docs tool, optionally GitHub and Ramp or Expensify). Then paste everything below the line.
 
 ---
 
-Build my **Shipped**: a fun, visual year in review of my work, in the style of the end-of-year recaps music and video apps do, from the tools connected to this chat.
+Build my **Shipped** page: a fun, visual year in review of my work, in the style of the end-of-year recaps that music and video apps do, made from the tools connected to this chat.
 
-**The design is already done.** A finished HTML template lives at `https://github.com/Aakash282/shipped`. Your only job is to collect accurate data, shape it into one JSON object, and drop it into that template. Do not design, write, or rewrite any HTML, CSS, or JS.
+**The design is already done.** A finished template lives at `https://github.com/Aakash282/shipped`. Your job is to (1) ask me a few fixed questions, (2) collect accurate data and understand what actually happened in my year, (3) fill in one data file, and (4) build and hand me the finished page. Never design, write, read, or rewrite the page's HTML.
+
+I may not be technical. Never show me JSON, code, or commands, and never ask me to run or paste anything, with one exception: the code add-on handoff in step 9.
 
 ## 0. Ground rules (these override everything else)
 
 **Read-only, private, mine only.**
-- You do NOT have permission to share this on my behalf. Do not send, post, email, DM, upload, publish publicly, create share links, or change permissions on anything. Do not contact anyone in it. Deliver the result to me only; if your environment publishes artifacts, keep it private to me.
+- You do NOT have permission to share this on my behalf. Do not send, post, email, DM, upload, publish publicly, create share links, or change permissions on anything. Do not contact anyone in it. Deliver only to me; if your app publishes pages, keep it private to me.
 - Do not create, edit, delete, react to, or mark as read anything in any connected tool.
 
-**Stay out of sensitive material.** Do not read, quote, link, or title-drop:
-- HR and people matters: performance reviews, compensation, promotions, recruiting/candidates/interviews/offers, terminations, leave, medical, complaints, investigations, contents of 1:1s.
+**Sensitive material stays out of the page entirely.** Never quote, link, name, or title-drop:
+- HR and people matters: performance reviews, compensation, promotions, recruiting/candidates/interviews/offers, terminations, leave, medical, complaints, investigations.
 - Company financials and deals: revenue, bookings, pipeline, pricing, budgets, fundraising, valuation, cap table, board materials, M&A.
 - Customer data: customer names, contract terms, customer-provided data, anything with customer PII. Say "a customer" or "a launch partner" unless I opt in.
-- Legal, security incidents and vulnerabilities, credentials or secrets, anything labeled confidential, restricted, or privileged.
+- Legal, security incidents and vulnerabilities, credentials or secrets, anything labeled confidential, restricted, privileged, or classified.
 - Anything personal (health, family, personal finances).
 
-Practical filter: skip channels, labels, folders, repos, and events whose names contain hr, people, recruiting, hiring, interview, candidate, comp, payroll, benefits, finance, board, investor, fundraise, legal, security, incident, confidential, or customer/client prefixes. DMs and private channels may add to **counts** only, never quotes, topics, or links. 1:1s count toward totals but appear only as "1:1". When in doubt, leave it out.
+Skip entirely any channel, label, folder, repo, or event whose name suggests those topics (hr, people, recruiting, hiring, interview, candidate, comp, payroll, benefits, finance, board, investor, fundraise, legal, security, incident, confidential, or customer/client prefixes).
+
+**DMs, group DMs, and private channels:** you may read samples (step 4) to understand what I worked on, but what you learn only shows up as general themes, project names, and counts. Never quote them, link them, or pair a person with a private topic.
 
 **Other people:** only their interactions with me, framed positively. No rankings that put anyone down.
 
-**Truth:** never invent or pad numbers. If a metric can't be computed reliably, omit that section (its card disappears) or label the value "est." and say how in `source`.
+**Truth:** never invent or pad numbers or moments. If something can't be measured, leave its section out (its card disappears) or mark the value "est." and explain how in that section's `source`.
 
-## 1. Be token efficient
+## 1. Working method (how to stay accurate without drowning)
 
-1. **Never pull the HTML template into this conversation.** Download it straight into your sandbox (step 5); never print or read it.
-2. **Counts before content.** Use searches that return totals or metadata (sender, date, channel, reaction/reply counts). Never read email bodies; headers only.
-3. **Bucket by time.** Query per month or ISO week with date filters instead of paging the year item by item.
-4. **Minimal fields.** No attachments, transcripts, or diffs.
-5. **Shortlist, then open.** Fetch full content only for the 10 to 15 items you will feature.
-6. **Sample if needed.** If a source can't return counts, sample two weeks per month and extrapolate, marked "est."
-7. **Compute in code** if you have a sandbox: keep tallies in a scratch JSON file, not in the chat.
-8. **Parallelize** independent calls. **Two strikes:** if a source fails twice, skip it.
-9. **Budget:** about 60 tool calls, hard ceiling about 100. Near the ceiling, stop collecting and ship what you have.
-10. **No narration** while working.
+- **Your context window is a limited budget.** Treat it like one. The more raw tool output you pile up, the worse your recall gets.
+- **Keep a ledger.** In your sandbox, keep `ledger.md` with these headings: Counts, People, Threads, Docs, Meetings, Moments, Themes, Notes. After every tool result, write the distilled facts there in one line each (date, what, signal strength, link) and move on. Later steps read the ledger, not old tool results.
+- **Metadata first, content second.** Count with search totals and metadata. Read content only for the items the attention ranking picks (step 4).
+- **Slice by time.** Query month by month with date filters. When a tool pages results, follow the next-page token until it comes back empty. Never treat a first page (often 100 items) as the whole set.
+- **Parallelize.** Make independent calls together. If you can spawn sub-agents, give each one a source (chat, docs, calendar and email, code). Each sub-agent gets Section 0 word for word, the run settings, its budget, and the ledger format, and returns only ledger lines.
+- **Two strikes.** If a source fails twice, note it in the ledger and move on.
+- **Don't narrate** while working. One short status line per phase is plenty.
 
-## 2. Kickoff: one quick check, then go
+## 2. Setup check (before anything else)
 
-First, in your code sandbox, run the clone in step 5 (it's tiny). If it fails, stop and tell me in one plain sentence what to turn on; don't collect anything. Then check which connectors you have and resolve my identity (name, chat user ID, email, code handle). Then ask me ONE short message, multiple choice if supported, with defaults so I can reply "go":
-- Time window: Jan 1 of this year to today (default)
-- Anything else to exclude (channels, projects, people)?
-- Tone: celebratory (default), light roast, or deadpan corporate
-- Include an expenses card if an expense tool is connected? (default yes: my own totals and categories only)
-
-No answer means defaults.
-
-## 3. Learn the data shape
-
-Read `shipped/SCHEMA.md` from the clone (small). Open `shipped/sample-data.json` only if something in the schema is unclear. Match the schema exactly. Every section except `meta` is optional.
-
-## 4. Collect and compute
-
-Use ISO weeks as the common bucket.
-
-- **Chat:** messages sent per week; top 5 channels; top 5 people (DMs + mentions + shared threads); my top 5 public-channel messages by reactions + replies (permalink, channel, date, counts, top emojis, my own words, max 25 words); the longest thread I replied in (one-line paraphrase); my most-used reaction and the one I received most; send-time heatmap (7 days by 24 hours, Mon first), peak hour and day, earliest and latest send times.
-- **Calendar:** accepted meetings and hours per week; total hours and share of the work week; top co-attendees (meetings of 15 or fewer); longest meeting; most-attended recurring series; meeting-free days; busiest weekday; cities from event locations. Skip declined, OOO, all-day, and sensitive events.
-- **Email:** sent per week; top internal correspondents. Headers only.
-- **Code:** commits, PRs opened and merged, reviews given per week; top repos; biggest merged PR (additions, deletions, link); longest streak of active days; languages by share.
-- **Docs:** created and edited per week; comments; most-edited doc; doc with the most collaborators.
-- **Expenses (optional):** my own transactions only: priciest week, top 5 categories, trip count. Rounded. No card numbers, receipts, company totals, or other people's spend.
-- **Memory and past chats:** use for project names and color, never for numbers.
-
-Then compute:
-- `weekly.busy` = per-week sum of z-scores of messages + meetings + emails. `weekly.productive` = same for commits + PRs merged + docs edited (whatever exists). Pick the max week of each for `busiestWeek` / `productiveWeek`, with `multiple` = that week's activity vs. the weekly average.
-- `projects`: cluster channels, repos, calendar series, and docs into projects; `share` = normalized share of my activity. Top 5.
-- `people`: combine chat, meetings, email, and reviews. Top 5; #1 is the work bestie.
-- `badges`: 6 to 12 earned from real thresholds (e.g. Night Owl, Reaction Magnet, Review Royalty, Streak Keeper, Road Warrior, Focus Defender, Thread Whisperer; invent ones that fit) plus 2 or 3 locked ones with `progress`.
-- `persona`: one archetype name with a one-line tagline and three stat-backed reasons.
-- `months`: one highlight per month.
-- `brand`: infer my employer from my email domain. One web search and one fetch of the company site for brand colors and fonts (Google Fonts names) and a one-line `companyBlurb`. If unclear, leave `brand` out and the defaults apply.
-- Copy (captions, blurbs, kicker): second person, short, witty and kind, no em dashes.
-- Set `meta.isSample` to false and add a `source` line to each section.
-
-Before building, re-check every excerpt, name, title, and link against Section 0, and spot-check 3 numbers.
-
-## 5. Build and deliver
-
-Do this in your code sandbox. The person running this prompt may not be technical: never show them JSON, code, or commands, and never ask them to run or paste anything.
+In your code sandbox, run:
 
 ```bash
 git clone --depth 1 https://github.com/Aakash282/shipped.git
-# if git is blocked, try instead:
-# mkdir shipped && cd shipped && curl -fsSLO https://raw.githubusercontent.com/Aakash282/shipped/main/template.html -O https://raw.githubusercontent.com/Aakash282/shipped/main/build.py && cd ..
-# save your data object as data.json, then:
+```
+
+If it fails, try `curl -fsSLO` on `https://raw.githubusercontent.com/Aakash282/shipped/main/template.html` and `.../build.py` into a `shipped` folder. If both fail, or you have no sandbox, stop and tell me in one plain sentence: in Claude, turn on "Code execution and file creation" in Settings, or ask your admin to allow github.com in the code sandbox's network settings. Don't collect anything until this works.
+
+Then read `shipped/SCHEMA.md` (short). Open `shipped/sample-data.json` only if something in the schema is unclear.
+
+Then, silently: list which tools you actually have (chat, email, calendar, docs, code, expenses, memory or past chats), and work out my name, email, chat user ID, and code handle.
+
+## 3. Intake: ask exactly these questions
+
+Ask all six in one go, worded as below, in this order. Use your multiple-choice question tool if you have one (split across cards if it allows only a few questions per card). Pre-select the defaults. Don't add, drop, or reword questions, and don't ask anything else before building, except the one plain-sentence stop in step 2.
+
+1. **Which sources should I use?** (multi-select) One option per tool you found in step 2, all pre-selected except expenses. List tools I could connect but haven't as "(not connected)" so I know what's missing.
+2. **What time window?** This year so far (default) · Last 12 months · Something else (type it)
+3. **How deep should I go?** Quick (counts and a light skim) · Standard (default: reads the threads and docs that got the most attention) · Deep (most thorough, slowest)
+4. **What tone?** Celebratory (default) · Light roast · Deadpan corporate
+5. **Anything off-limits?** Channels, projects, people, or topics to leave out. (optional, free text)
+6. **Any big moments I must catch?** Launches, releases, events, wins. (optional, free text)
+
+If I don't answer within the conversation, use the defaults. Then show me a short **Run settings** summary (sources, window, depth, tone, exclusions, must-catch moments), save it as `run.json`, and start right away. Every later step follows `run.json`.
+
+Budgets by depth (tool calls are a ceiling, not a target):
+
+| | Quick | Standard | Deep |
+|---|---|---|---|
+| Tool calls, ceiling | 80 | 200 | 400 |
+| Chat threads read | 20 | 60 | 150 |
+| DM / group DM partners skimmed | 3 | 8 | 15 |
+| Docs read | 10 | 30 | 75 |
+| Company-wide announcement emails read | 5 | 15 | 30 |
+
+## 4. Collect in three layers
+
+**Layer A: complete counts (cheap, never sampled unless impossible).** For every selected source, get month-by-month (or ISO-week) totals from search counts or metadata-only listings, paging to the end.
+
+**Layer B: attention sample (what to read).** Rank items by attention signals: replies, reactions, participants, how often I came back, edits, comments, collaborators, meeting size and recurrence. Then read within the depth budget, stratified so every month gets at least 1/12 of the budget, and spend the rest on the highest-attention items overall. For each item read, write one ledger line: date, what it was about, which project, the signal, and a link. This is how you learn what actually happened, not just how much.
+
+**Layer C: moments sweep.** Find dated candidates for the big-moments timeline from:
+- announcement-type channels (names containing announce, general, all, company, launch, release, ship, wins, news),
+- keyword searches: launched, shipped, released, live, GA, go-live, milestone, kickoff, rollout, demo day, offsite, all-hands, summit, conference, award, record, first, "welcome to the team",
+- calendar events (launches, offsites, all-hands, conferences, demo days),
+- doc titles (PRD, launch plan, release notes, roadmap, strategy, retro, OKR, all-hands deck),
+- my answer to question 6.
+
+Keep a candidate only if it's in my window and corroborated by at least two signals (for example a launch thread plus a calendar event, or a doc plus an announcement), or I named it.
+
+**Per source:**
+
+- **Chat (Slack/Teams).** A: my messages per month and per week; per channel; per DM and group-DM partner; messages exchanged with my top 15 partners **per month** (needed for the rising connection). For the send-time heatmap, pull timestamps (metadata only) for two sample weeks per month. B: threads I took part in, ranked by replies plus reactions, stratified by month; my most-reacted public messages; the top posts in announcement channels. Skim DMs and group DMs with my top partners in one early and one late month, for themes only.
+- **Docs (Google Drive or similar).** A: list month by month with a query like `modifiedTime >= '<month start>' and modifiedTime < '<next month>' and ('me' in writers or owner = 'me')`, metadata only (no content snippets), largest page size, following `nextPageToken` until empty. Dedupe by file ID. Count docs I created with `creator = 'me'` and `createdTime` per month. Note that Drive only exposes a file's last edit time, so per-week doc activity is "est." B: rank by comments, collaborators, my views, and title signals (PRD, launch, strategy, roadmap, retro, release notes); read the top docs within budget using brief snippets; for slide decks, the title and first slides are enough.
+- **Calendar.** A: every event per month, paged; count accepted ones. B: recurring series, the biggest meetings, the longest meeting, meeting-free days, co-attendees (meetings of 15 or fewer people). C: offsites, launches, all-hands, conferences, travel cities.
+- **Email.** A: sent and received counts per month from search totals; top internal correspondents from headers. Read no message bodies, except company-wide announcement emails (sent to all-company lists) within budget, and only for moments.
+- **Code (GitHub/GitLab), only if connected.** Commits, PRs opened and merged, reviews per week; top repos; biggest merged PR; most-discussed PR; streak; languages; CI runs and deploys I triggered. If no code tool is connected, set `meta.codePending` to true and do step 9 at the end.
+- **Expenses (only if I said yes).** My own transactions only: priciest week, top 5 categories, trip count, rounded totals.
+- **Memory and past chats.** Project names, themes, and moments I mentioned. Never use them for numbers.
+
+## 5. Compute (fixed rules, so reruns match)
+
+- `weekly.busy`: per ISO week, the sum of z-scores of messages sent + meetings + emails sent. `weekly.productive`: the same for commits + PRs merged + docs created or edited (whatever exists). For `busiestWeek` and `productiveWeek`, take the max of each; `multiple` is that week's raw activity divided by the weekly average. Break ties with the later week.
+- `projects`: cluster channels, repos, calendar series, docs, and ledger themes into projects. `share` is the project's normalized share of my activity across sources. Use the names people actually use. Top 5.
+- `people`: chat + shared meetings (15 or fewer people) + email + reviews, in either direction. Top 5; #1 is the work bestie.
+- `risingConnection`: among people with at least 100 interactions in the last three full months of the window, pick the biggest rise from the first three months to the last three. Require at least 3x growth; if nobody qualifies, leave it out. Include the monthly `series`.
+- `milestones`: 6 to 12 corroborated moments in date order, each with a `kind`, a short title, and a one-line blurb. Prefer moments where I played a part.
+- `months`: one highlight per month, taken from milestones or that month's highest-attention ledger line.
+- `greatestHits`: my top public-channel messages, in my own words (25 words max).
+- `badges`: 6 to 12 earned from real thresholds (e.g. Night Owl, Reaction Magnet, Review Royalty, Streak Keeper, Road Warrior, Focus Defender, Thread Whisperer, Launch Captain; invent ones that fit), plus 2 or 3 locked ones with `progress`.
+- `persona`: one archetype name, a one-line tagline, and three reasons backed by stats.
+- **Units:** percentages are whole numbers with `"suffix": "%"`; money gets a currency `prefix`; hours say "hours" in the label.
+- **Copy:** in the tone I picked, second person, short, witty and kind. No em dashes. Set `meta.isSample` to false and give every section a `source` line.
+
+## 6. Brand and design pass
+
+1. Search my docs for brand material: titles containing brand guidelines, brand guide, style guide, brand book, design system, visual identity, or logo usage. Read brief snippets for hex colors and font names.
+2. If that finds nothing clear, do one or two web searches (`<company> brand guidelines`, `<company> press kit`) and fetch the best result or the company homepage to pull hex colors and fonts. Also write a one-line `companyBlurb`.
+3. Map what you find: `primary` = main brand color, `accent` = the most vivid secondary color, `accent2` = a third color clearly different from both, `dark` = the brand's near-black, `light` = its near-white. Fonts must be Google Fonts. If the brand font isn't one, use the closest Google Font (e.g. a geometric sans becomes Space Grotesk or Inter).
+4. If you find nothing reliable, leave `brand` out; the defaults are designed to look good.
+
+Readability is enforced twice: `build.py` warns when colors are too similar, not dark or light enough, or numbers are missing units; and the page itself darkens or lightens any card background until text meets contrast standards. If `build.py` prints `WARN` lines, fix the data and rebuild until it prints none, or only the mid-tone note.
+
+## 7. Build
+
+Re-check every excerpt, name, title, and link against Section 0. Spot-check three numbers against their sources. Then:
+
+```bash
 python3 shipped/build.py data.json "Shipped.html"
 ```
 
-`Shipped.html` is the finished, self-contained page. Give it to me as a file I can open, and if your app can show or publish HTML privately, show it to me there too. Do not edit or rewrite the HTML yourself.
+Fix any `WARN` lines and rebuild. If you can render the page, glance at it for overflow or empty cards.
 
-If you have no code sandbox, or it cannot reach github.com, stop before collecting anything and tell me in one plain sentence what to turn on (in Claude: "Code execution and file creation" in Settings) or what to ask my admin to allow (github.com in the code sandbox's network settings). Don't hand me data to assemble myself.
+## 8. Deliver, then tune together
 
-When you deliver, say briefly in plain words: my 3 headline stats, any parts you left out and why, any tool that didn't work, and what kinds of material you skipped for privacy. Remind me to look it over before sharing and that links only work for people who already have access. Do not offer to send or post it.
+Give me `Shipped.html` as a file I can open. If your app can show or publish HTML privately, show it there too. Then, in plain words: my 3 headline stats, anything you left out and why, any tool that didn't work, and the kinds of material you skipped for privacy. Remind me to look it over before sharing, and that links only work for people who already have access. Don't offer to send or post it.
+
+Then ask (multiple choice if you can, free text always allowed): **"Want to tune it? Ask as many times as you like."**
+- Drop something (a topic, person, channel, or moment)
+- Fix or add a highlight
+- Change the tone, persona, or a card's wording
+- It's perfect
+
+For each request, edit `data.json`, rebuild, and give me the new file (`Shipped v2.html`, `v3`, ...). Use the ledger; only search again if I ask for something it doesn't cover. Keep going until I say it's done.
+
+## 9. Code add-on handoff (only if code wasn't collected)
+
+If no code tool was connected, finish everything above first. Then tell me, in plain words: my code stats aren't included because this chat can't reach my code tools, and I can add them by:
+1. downloading `Shipped.html`,
+2. opening a coding agent where I'm signed in to GitHub (Claude Code, Codex, Cursor, or similar),
+3. pasting this message:
+
+```
+Add my code stats to my Shipped page. Follow the instructions at
+https://raw.githubusercontent.com/Aakash282/shipped/main/CODE_PROMPT.md
+My page is at ~/Downloads/Shipped.html (change this if you saved it elsewhere).
+```
