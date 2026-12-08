@@ -1,6 +1,6 @@
 # Data schema
 
-One JSON object. Only `meta` is required. **Units are never implied: percentages use `"suffix": "%"` with the value as a whole number (36, not 0.36), money uses `"prefix": "$"`.** `build.py` prints `WARN` lines for common mistakes; fix them and rebuild. **Every other section is optional: leave it out (or `null`) and its card disappears.** `sample-data.json` is a complete worked example. Numbers are plain numbers (no commas). Any `url` can be `null`. Any section can carry a `source` string, shown as the "How we counted" footnote.
+One JSON object. Only `meta` is required. **Units are never implied: percentages use `"suffix": "%"` with the value as a whole number (36, not 0.36), money uses `"prefix": "$"`.** Estimates are rounded and, in `numbers`, carry `"prefix": "~"`. Links must start with `http://` or `https://`. `build.py` prints `WARN` lines for mistakes (fix and rebuild) and `CHECK` lines for words that may be sensitive (review each). **Every other section is optional: leave it out (or `null`) and its card disappears.** `sample-data.json` is a complete worked example. Numbers are plain numbers (no commas). Any `url` can be `null`. Any section can carry a `source` string, shown as the "How we counted" footnote.
 
 ```jsonc
 {
@@ -19,7 +19,7 @@ One JSON object. Only `meta` is required. **Units are never implied: percentages
   "productiveWeek": { "...same as busiestWeek, index into weekly.productive", "highlights": [ { "kind": "PR", "title": "", "url": "" } ] },
   "projects": { "items": [ { "name": "", "share": 0.34, "channels": 0, "repos": 0, "meetings": 0, "docs": 0, "blurb": "", "url": "" } ] },  // top 5, #1 gets a hero card
   "people":   { "items": [ { "name": "", "initials": "", "role": "", "total": 0, "blurb": "",
-                             "breakdown": { "chat": 0, "meetings": 0, "email": 0, "reviews": 0 } } ] },              // top 5, #1 = work bestie
+                             "breakdown": { "chat": 0, "meetings": 0, "email": 0, "reviews": 0 } } ] },              // top 5 in ranked order, #1 = work bestie; total and breakdown are plain counts
   "risingConnection": { "name": "", "initials": "", "role": "", "unit": "messages", "early": 0, "earlyLabel": "Jan to Mar",
                         "late": 0, "lateLabel": "Sep to Nov", "series": [0], "seriesLabels": ["J"], "blurb": "" },  // series = per month
   "greatestHits": { "items": [ { "channel": "#x", "date": "Sep 17", "excerpt": "user's own words, max 25 words",

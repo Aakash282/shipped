@@ -10,6 +10,40 @@ import base64, json, os, re, struct, sys, urllib.request
 RAW = "https://raw.githubusercontent.com/Aakash282/shipped/main/template.html"
 TAG = re.compile(r'(<script id="shipped-data" type="application/json">)(.*?)(</script>)', re.S)
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
+SENSITIVE = re.compile(
+    r"\b(salar(y|ies)|compensation|payroll|bonus(es)?|equity grant|stock options?|layoffs?|laid off|terminat(ed|ion)|fired|"
+    r"performance review|perf review|\bpip\b|promotion case|interview(s|ed|ing)?|candidates?|offer letter|recruit(ing|er|ment)|hiring|"
+    r"lawsuit|litigation|legal hold|subpoena|\bnda\b|confidential|privileged|classified|"
+    r"valuation|fundrais(e|ing)|series [a-f]\b|term sheet|cap table|acquisition|m&a|board deck|board meeting|revenue|\barr\b|bookings|"
+    r"diagnos(is|ed)|medical|sick leave|maternity|paternity|therapy|"
+    r"password|api key|secret key|access token|vulnerabilit(y|ies)|breach)\b", re.I)
+
+
+def walk(node, path=""):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from walk(v, f"{path}.{k}" if path else k)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            yield from walk(v, f"{path}[{i}]")
+    elif isinstance(node, str):
+        yield path, node
+
+
+def privacy(d):
+    """CHECK lines: words that often signal HR, finance, legal, health or security content. A human-style second look."""
+    out = []
+    for path, text in walk(d):
+        if path.endswith("source") or path.startswith("brand.") or path.endswith("criterion"):
+            continue
+        if path.endswith("url") or path.endswith(".logo"):
+            if path.endswith("url") and text and not re.match(r"https?://", text):
+                out.append(f"WARN {path} is not an http(s) link; it will not be shown")
+            continue
+        m = SENSITIVE.search(text)
+        if m:
+            out.append(f"CHECK '{m.group(0)}' appears in {path}: remove or reword it unless it is clearly harmless")
+    return out
 
 
 def lum(h):
@@ -85,6 +119,8 @@ def check(d):
         if not isinstance(it.get("value"), (int, float)):
             w.append(f"numbers.items[{i}].value must be a number")
         lab = str(it.get("label", "")).lower()
+        if isinstance(it.get("value"), float) and 0 < it["value"] < 1:
+            w.append(f"numbers.items[{i}] value {it['value']} looks like a fraction; use a whole-number percentage with suffix '%'")
         if re.search(r"\bof (your|the)\b|percent|share|\brate\b", lab) and not it.get("suffix"):
             w.append(f"numbers.items[{i}] '{it.get('label')}' looks like a percentage but has no suffix '%'")
         if re.search(r"\bhours?\b", lab) is None and re.search(r"\b(spend|spent|cost)\b", lab) and not it.get("prefix"):
@@ -127,6 +163,8 @@ def main(a):
     out = a[1] if len(a) > 1 else "Shipped.html"
     for line in embed_logo(data, os.path.dirname(os.path.abspath(a[0]))) + check(data):
         print("WARN", line)
+    for line in privacy(data):
+        print(line)
     local = os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.html")
     tpl = open(local, encoding="utf-8").read() if os.path.exists(local) else urllib.request.urlopen(RAW).read().decode("utf-8")
     blob = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")

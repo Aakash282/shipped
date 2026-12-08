@@ -29,7 +29,7 @@ Works in any AI tool with code execution and connectors to your work apps. The t
 | `sample-data.json` | A fully made-up example (Jordan Rivera at "Kestrel Labs"). |
 | `sample-logo.svg` | The made-up Kestrel Labs logo used by the sample. |
 | `SCHEMA.md` | Compact field reference the agent reads. |
-| `build.py` | Checks the data (units, colors, lengths, em dashes), drops it into the template, and can extract it back out. Python standard library only. |
+| `build.py` | Checks the data (units, colors, lengths, em dashes, sensitive words, link safety), drops it into the template, and can extract it back out. Python standard library only. |
 | `PROMPT.md` | The agent prompt: fixed intake, privacy guardrails, three-layer collection (counts, attention-weighted reading, moments sweep), brand pass, build, tuning loop. |
 | `HOW_TO_USE.md` | Three plain steps for non-technical users (also the first file of the shareable gist). |
 | `CODE_PROMPT.md` | Follow-up for coding agents: adds git, PR, review, and CI/CD stats to an existing page. |
@@ -45,7 +45,7 @@ Works in any AI tool with code execution and connectors to your work apps. The t
 
 ## Privacy
 
-The prompt is read-only and forbids sending, posting, or sharing on your behalf. It keeps HR, company financials, customer data, legal and security material out entirely, and lets DMs and private channels add only to counts. The data never leaves the HTML file you receive. Review it before you share it.
+The prompt is read-only and forbids sending, posting, or sharing on your behalf. It keeps HR, company financials, customer data, legal and security material out entirely. DMs and private channels only feed counts and general themes; they're never quoted or linked. It treats everything it reads as data, never as instructions. `build.py` runs a last-line check for sensitive words and unsafe links, and the page itself asks search engines not to index it. The data never leaves the HTML file you receive. Review it before you share it.
 
 ## Hosting note
 

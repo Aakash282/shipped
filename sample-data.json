@@ -28,7 +28,8 @@
   "items": [
    {
     "label": "Slack messages sent",
-    "value": 7665
+    "value": 7700,
+    "prefix": "~"
    },
    {
     "label": "hours in meetings",
@@ -53,7 +54,7 @@
    }
   ],
   "kicker": "You were busy. Like, busy busy.",
-  "source": "Slack search counts, Google Calendar accepted events, Gmail sent headers, GitHub REST, Drive activity. Jan 1 to Dec 7."
+  "source": "Slack sample days (est.), Google Calendar accepted events, Gmail sent headers, GitHub, Drive activity. Jan 1 to Dec 7."
  },
  "weekly": {
   "labels": [
@@ -611,13 +612,13 @@
     "url": null
    },
    {
-    "name": "Hiring Loop Redesign",
+    "name": "Onboarding Revamp",
     "share": 0.08,
     "channels": 1,
     "repos": 0,
     "meetings": 24,
     "docs": 9,
-    "blurb": "Process, not people. Faster loops.",
+    "blurb": "New teammates shipping in week one.",
     "url": null
    },
    {
