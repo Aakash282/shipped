@@ -204,13 +204,13 @@ Keep a candidate only if it's in my window and corroborated by at least two sign
 [[files]]
 5. **Logo** (only if I chose "Name and logo"). Find the official logo with a transparent background: SVG first, otherwise a PNG with transparency. Prefer the horizontal version (mark plus name), in full color or dark, because it sits on a light chip; if only a white version exists, set `brand.logoTheme` to `"light"`.
    - In my docs: search titles containing "logo" with an SVG or PNG file type. Download one only if it's under about 200 KB, save it in your sandbox, and set `brand.logo` to that file's path.
-   - Otherwise on the web: the company's own brand or press page, the logo file in its homepage header, or Wikimedia Commons. Set `brand.logo` to the direct https link to the file.
+   - Otherwise from the company's own website only (a site on the same domain as my work email, or the official site that domain redirects to): its brand or press page, or the logo file in its homepage header. Set `brand.logo` to the direct https link to the file. Never take a logo from anywhere else: no image search, logo libraries, wikis, or other third-party sites.
    - Try at most three candidates. Never use a JPG, a screenshot, or a watermarked image. `build.py` copies the logo into the page itself; if it can't load it or it has no transparent background, it drops it and the page shows the company name instead, which is fine.
 
 Readability is enforced twice: `build.py` warns when colors are too similar, the logo isn't usable, my name is missing, not dark or light enough, or numbers are missing units; and the page itself darkens or lightens any card background until text meets contrast standards. Step 7 covers what to do with its output.
 [[/files]]
 [[solo]]
-5. **Logo** (only if I chose "Name and logo"). Use it only if you can get the official logo as an SVG or transparent PNG under about 100 KB (from my docs or the company's own site) and place it inside the page as a `data:` image. Otherwise show the company name in text, which is fine.
+5. **Logo** (only if I chose "Name and logo"). Use it only if you can get the official logo as an SVG or transparent PNG under about 100 KB, from my own file storage or the company's own website (never a third-party site), and place it inside the page as a `data:` image. Otherwise show the company name in text, which is fine.
 
 Readability is your job in this version: on every card, text against its background must reach a contrast ratio of at least 4.5 to 1. Darken or lighten a background until it does.
 [[/solo]]
@@ -267,7 +267,7 @@ The finished page is sealed: it carries a browser rule that blocks every outside
 
 ## 8. Deliver, then tune together
 
-Give me `Shipped.html` as a file I can open. If your app can show or publish HTML privately, show it there too. In a coding agent, save it to my Downloads folder and open it in my default browser. Then, in plain words: my 3 headline stats, anything you left out and why, any tool that didn't work, and the kinds of material you skipped for privacy. Tell me which numbers are estimates. Remind me to look it over before sharing, that the Privacy button blurs names for screen sharing, and that links only work for people who already have access. Don't offer to send or post it.
+Give me `Shipped.html` as a file I can open. If your app can show or publish HTML privately, show it there too. In a coding agent, save it to my Downloads folder and open it in my default browser. Then, in plain words: my 3 headline stats, anything you left out and why, any tool that didn't work, and the kinds of material you skipped for privacy. Tell me which numbers are estimates. Remind me that it's meant for sharing with teammates, not for posting publicly, since it names projects and people; to look it over before sharing; that the Privacy button blurs names for screen sharing; and that links only work for people who already have access. Don't offer to send or post it.
 
 Then ask (multiple choice if you can, free text always allowed): **"Want to tune it? Ask as many times as you like."**
 - Drop something (a topic, person, channel, or moment)

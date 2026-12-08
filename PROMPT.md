@@ -51,17 +51,17 @@ Skip entirely any channel, label, folder, repo, or event whose name suggests tho
 This prompt uses four small files from a public repo, pinned to one exact version so they can't change after someone has reviewed them. In your code sandbox, fetch exactly that version:
 
 ```bash
-mkdir -p shipped && cd shipped && git init -q && git fetch -q --depth 1 https://github.com/Aakash282/shipped.git 471119fc2835e7ae26f9a93f6fdb765d3cac4114 && git checkout -q FETCH_HEAD && cd ..
+mkdir -p shipped && cd shipped && git init -q && git fetch -q --depth 1 https://github.com/Aakash282/shipped.git 3e07553f28feece322e783e9258701134b99c3dc && git checkout -q FETCH_HEAD && cd ..
 ```
 
-If git is blocked, download the same four files with `curl -fsSLO` from `https://raw.githubusercontent.com/Aakash282/shipped/471119fc2835e7ae26f9a93f6fdb765d3cac4114/` (`template.html`, `build.py`, `SCHEMA.md`, `CODE_PROMPT.md`) into a `shipped` folder. Don't pass these files through a web-reading tool; they must arrive byte for byte.
+If git is blocked, download the same four files with `curl -fsSLO` from `https://raw.githubusercontent.com/Aakash282/shipped/3e07553f28feece322e783e9258701134b99c3dc/` (`template.html`, `build.py`, `SCHEMA.md`, `CODE_PROMPT.md`) into a `shipped` folder. Don't pass these files through a web-reading tool; they must arrive byte for byte.
 
 If neither works, or you have no code sandbox, stop and tell me in one plain sentence what to do: turn on code execution or file creation in this AI tool's settings, ask my admin to let its code sandbox reach github.com, or use one of the no-download versions of this prompt at https://aakash282.github.io/shipped/#ways. Don't collect anything until this works.
 
 **Check the files before using them.** In the `shipped` folder run `sha256sum template.html build.py SCHEMA.md CODE_PROMPT.md` (or `shasum -a 256` on a Mac) and compare with these fingerprints:
 
 ```
-533876cbf6e8d2c40836c06e8275fed24a53cec80856cc9f84bfca9ae36de74b  template.html
+5a97d193007eda7d1ea233a70d453ce666c1f645da8e5260f4c75f60612f30ae  template.html
 d7dd7baad451ea7ba61ce9cc8be1465568824f94439b00b25a816de59615b4cd  build.py
 c30cedbd011bf3e433e120aece4d3a1fec03725a42bf305c29813b056ac04029  SCHEMA.md
 01452ed04bffd0e427d02987388d538ad6704e530cb5907caa11c6191b2c8022  CODE_PROMPT.md
@@ -177,7 +177,7 @@ Keep a candidate only if it's in my window and corroborated by at least two sign
 4. If you find nothing reliable, leave `brand` out; the defaults are designed to look good.
 5. **Logo** (only if I chose "Name and logo"). Find the official logo with a transparent background: SVG first, otherwise a PNG with transparency. Prefer the horizontal version (mark plus name), in full color or dark, because it sits on a light chip; if only a white version exists, set `brand.logoTheme` to `"light"`.
    - In my docs: search titles containing "logo" with an SVG or PNG file type. Download one only if it's under about 200 KB, save it in your sandbox, and set `brand.logo` to that file's path.
-   - Otherwise on the web: the company's own brand or press page, the logo file in its homepage header, or Wikimedia Commons. Set `brand.logo` to the direct https link to the file.
+   - Otherwise from the company's own website only (a site on the same domain as my work email, or the official site that domain redirects to): its brand or press page, or the logo file in its homepage header. Set `brand.logo` to the direct https link to the file. Never take a logo from anywhere else: no image search, logo libraries, wikis, or other third-party sites.
    - Try at most three candidates. Never use a JPG, a screenshot, or a watermarked image. `build.py` copies the logo into the page itself; if it can't load it or it has no transparent background, it drops it and the page shows the company name instead, which is fine.
 
 Readability is enforced twice: `build.py` warns when colors are too similar, the logo isn't usable, my name is missing, not dark or light enough, or numbers are missing units; and the page itself darkens or lightens any card background until text meets contrast standards. Step 7 covers what to do with its output.
@@ -205,7 +205,7 @@ The finished page is sealed: it carries a browser rule that blocks every outside
 
 ## 8. Deliver, then tune together
 
-Give me `Shipped.html` as a file I can open. If your app can show or publish HTML privately, show it there too. In a coding agent, save it to my Downloads folder and open it in my default browser. Then, in plain words: my 3 headline stats, anything you left out and why, any tool that didn't work, and the kinds of material you skipped for privacy. Tell me which numbers are estimates. Remind me to look it over before sharing, that the Privacy button blurs names for screen sharing, and that links only work for people who already have access. Don't offer to send or post it.
+Give me `Shipped.html` as a file I can open. If your app can show or publish HTML privately, show it there too. In a coding agent, save it to my Downloads folder and open it in my default browser. Then, in plain words: my 3 headline stats, anything you left out and why, any tool that didn't work, and the kinds of material you skipped for privacy. Tell me which numbers are estimates. Remind me that it's meant for sharing with teammates, not for posting publicly, since it names projects and people; to look it over before sharing; that the Privacy button blurs names for screen sharing; and that links only work for people who already have access. Don't offer to send or post it.
 
 Then ask (multiple choice if you can, free text always allowed): **"Want to tune it? Ask as many times as you like."**
 - Drop something (a topic, person, channel, or moment)
@@ -224,7 +224,7 @@ If you had neither a shell with `gh` or `git` nor a code connector, finish every
 
 ```
 Add my code stats to my Shipped page. Follow the instructions at
-https://raw.githubusercontent.com/Aakash282/shipped/471119fc2835e7ae26f9a93f6fdb765d3cac4114/CODE_PROMPT.md
-Use the Shipped files from commit 471119fc2835e7ae26f9a93f6fdb765d3cac4114.
+https://raw.githubusercontent.com/Aakash282/shipped/3e07553f28feece322e783e9258701134b99c3dc/CODE_PROMPT.md
+Use the Shipped files from commit 3e07553f28feece322e783e9258701134b99c3dc.
 My page is at ~/Downloads/Shipped.html (change this if you saved it elsewhere).
 ```

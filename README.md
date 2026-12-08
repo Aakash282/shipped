@@ -39,7 +39,7 @@ Works in any AI tool with code execution and connectors to your work apps. The t
 | `CODE_PROMPT.md` | Follow-up for coding agents: adds git, PR, review, and CI/CD stats to an existing page. |
 | `shipped-kit.zip` | The four kit files above (`template.html`, `build.py`, `SCHEMA.md`, `CODE_PROMPT.md`), for the review-first way. |
 | `sync.py` | Maintainer helper: regenerates the three prompts (pinning them to the latest kit commit and its fingerprints), the kit zip, and `demo.html`. |
-| `index.html`, `og.jpg` | The landing page (GitHub Pages) and its link-preview image. |
+| `index.html`, `og.jpg`, `fonts/` | The landing page (GitHub Pages), its link-preview image, and its self-hosted fonts. It loads nothing from third parties. |
 | `demo.html`, `sample-data.json`, `sample-logo.svg` | The demo and its fully made-up data (Jordan Rivera at "Kestrel Labs"). |
 
 **Maintaining it:** change kit files, commit, then run `python3 sync.py` and commit again. The prompts pin to the last commit that touched the kit files, so the order matters.

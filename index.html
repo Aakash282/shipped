@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shipped: your year at work, in one prompt</title>
 <meta name="description" content="Paste one prompt into the AI tool you use at work. It uses the apps your AI is already connected to and hands you back a fun, visual year in review.">
@@ -19,11 +20,9 @@
 <meta name="twitter:title" content="Shipped: your year at work, in one prompt">
 <meta name="twitter:description" content="Paste one prompt into the AI tool you use at work. It uses the apps your AI is already connected to and hands you back a fun, visual year in review.">
 <meta name="twitter:image" content="https://aakash282.github.io/shipped/og.jpg">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
 <style>
+@font-face{font-family:'Space Grotesk';font-weight:300 700;font-display:swap;src:url(fonts/space-grotesk.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format('woff2')}
 :root{--p:#5B3DF5;--a:#FF4F8B;--a2:#2EE6A8;--dark:#0E0A24;--light:#F7F4FF;--fd:'Space Grotesk',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);background:var(--dark);color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -197,7 +196,7 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
       <div class="tile t3"><div><small>Rising connection</small><b>38 → 412 messages</b><p>Who you talk to far more now than in January.</p></div><div class="bars" style="color:var(--a2)"><i class="on" style="height:8%"></i><i class="on" style="height:12%"></i><i class="on" style="height:20%"></i><i class="on" style="height:34%"></i><i class="on" style="height:52%"></i><i class="on" style="height:76%"></i><i class="on" style="height:100%"></i></div></div>
       <div class="tile t4"><div><small>The big moments</small><b>Launches, releases, wins</b><p>A timeline of what actually happened, each one backed by two sources.</p></div><div class="emo">🚀📦🏁🏆</div></div>
       <div class="tile t5"><div><small>Badges</small><b>Thread Whisperer</b><p>Earned from real thresholds. Some stay locked until next year.</p></div><div class="emo">🧵🔥👀🧳</div></div>
-      <div class="tile t6"><div><small>Your work persona</small><b>The Launch Conductor</b><p>One archetype, three stats to back it up, and a card made for sharing.</p></div><div class="emo">✨🎤</div></div>
+      <div class="tile t6"><div><small>Your work persona</small><b>The Launch Conductor</b><p>One archetype, three stats to back it up, and a card made for your team chat.</p></div><div class="emo">✨🎤</div></div>
     </div>
   </div>
 </section>
@@ -209,7 +208,7 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
     <div class="steps">
       <div class="step"><b>Open your work AI</b><p>Whichever one you use, chat assistant or coding agent. It uses the apps it's already connected to. Make sure it can run code or create files.</p></div>
       <div class="step"><b>Paste the prompt</b><p>It asks seven quick questions: which sources, what time window, how deep, what tone, anything off-limits, moments to catch, and whether to show your company.</p></div>
-      <div class="step"><b>Get your page</b><p>One file with your name on it. Ask for changes as many times as you like, then share the card if you want to.</p></div>
+      <div class="step"><b>Get your page</b><p>One file with your name on it. Ask for changes as many times as you like, then share it with your team if you want to.</p></div>
     </div>
     <div class="apps"><em>Works with</em><span>Slack</span><span>Microsoft Teams</span><span>Zoom</span><span>Gmail</span><span>Outlook</span><span>Google Calendar</span><span>Google Drive</span><span>Docs</span><span>Sheets</span><span>Slides</span><span>OneDrive</span><span>SharePoint</span><span>Notion</span><span>Confluence</span><span>GitHub</span><span>GitLab</span><span>Ramp</span><span>Expensify</span><em>and more</em></div>
   </div>
@@ -241,7 +240,7 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
     <div class="note" aria-live="polite"></div>
     <details><summary>Read the auto-pull prompt</summary><pre id="promptText">Loading…</pre></details>
     <p class="small"><b>Need a deeper review?</b> <a href="https://github.com/Aakash282/shipped/fork">Fork the repo</a> into your own GitHub, review it at your own pace, and run it from your fork. It's public domain, and the README explains how to point the prompts at your copy.</p>
-    <p class="small">Your page is yours to share. Give it a quick look first: you know your workplace better than any prompt does.</p>
+    <p class="small">Your page is made for sharing with teammates, not for posting publicly: it names projects and people. Give it a quick look first. If you work in a regulated industry, use your own judgment and your company's rules before running it.</p>
   </div>
 </section>
 
@@ -261,8 +260,8 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
 
 <section class="cta2">
   <div class="wrap">
-    <h2>Make yours and share with coworkers and friends!</h2>
-    <div class="ctas" style="justify-content:center"><button class="btn dark copy">Copy the prompt</button><button class="btn ghost" id="share">Share this page</button></div>
+    <h2>Make yours, then share it with your teammates.</h2>
+    <div class="ctas" style="justify-content:center"><button class="btn dark copy">Copy the prompt</button><button class="btn ghost" id="share">Send to a teammate</button></div>
     <div class="note" aria-live="polite"></div>
   </div>
 </section>

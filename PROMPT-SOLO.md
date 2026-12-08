@@ -152,7 +152,7 @@ Keep a candidate only if it's in my window and corroborated by at least two sign
 2. If that finds nothing clear, do one or two web searches (`<company> brand guidelines`, `<company> press kit`) and fetch the best result or the company homepage to pull hex colors and fonts. Also write a one-line `companyBlurb`.
 3. Map what you find: `primary` = main brand color, `accent` = the most vivid secondary color, `accent2` = a third color clearly different from both, `dark` = the brand's near-black, `light` = its near-white. If you find the brand's font names, set `fontDisplay` and `fontBody` to them: the page uses them when they're installed on the viewer's device and falls back to its built-in fonts otherwise. Never load fonts from the internet.
 4. If you find nothing reliable, leave `brand` out; the defaults are designed to look good.
-5. **Logo** (only if I chose "Name and logo"). Use it only if you can get the official logo as an SVG or transparent PNG under about 100 KB (from my docs or the company's own site) and place it inside the page as a `data:` image. Otherwise show the company name in text, which is fine.
+5. **Logo** (only if I chose "Name and logo"). Use it only if you can get the official logo as an SVG or transparent PNG under about 100 KB, from my own file storage or the company's own website (never a third-party site), and place it inside the page as a `data:` image. Otherwise show the company name in text, which is fine.
 
 Readability is your job in this version: on every card, text against its background must reach a contrast ratio of at least 4.5 to 1. Darken or lighten a background until it does.
 
@@ -197,7 +197,7 @@ Re-check every excerpt, name, title, and link against Section 0. Spot-check thre
 
 ## 8. Deliver, then tune together
 
-Give me `Shipped.html` as a file I can open. If your app can show or publish HTML privately, show it there too. In a coding agent, save it to my Downloads folder and open it in my default browser. Then, in plain words: my 3 headline stats, anything you left out and why, any tool that didn't work, and the kinds of material you skipped for privacy. Tell me which numbers are estimates. Remind me to look it over before sharing, that the Privacy button blurs names for screen sharing, and that links only work for people who already have access. Don't offer to send or post it.
+Give me `Shipped.html` as a file I can open. If your app can show or publish HTML privately, show it there too. In a coding agent, save it to my Downloads folder and open it in my default browser. Then, in plain words: my 3 headline stats, anything you left out and why, any tool that didn't work, and the kinds of material you skipped for privacy. Tell me which numbers are estimates. Remind me that it's meant for sharing with teammates, not for posting publicly, since it names projects and people; to look it over before sharing; that the Privacy button blurs names for screen sharing; and that links only work for people who already have access. Don't offer to send or post it.
 
 Then ask (multiple choice if you can, free text always allowed): **"Want to tune it? Ask as many times as you like."**
 - Drop something (a topic, person, channel, or moment)
