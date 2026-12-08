@@ -53,6 +53,21 @@ section{padding:clamp(56px,8vw,100px) 0}
 .note{font-size:13px;opacity:.9;margin-top:12px;min-height:1.3em}
 .ticks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:13px;opacity:.85}
 .more{display:inline-block;margin-top:14px;font-size:14px;opacity:.9;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.split{display:inline-flex}.split .copy{border-radius:999px 0 0 999px;padding-right:18px}.split .caret{border-radius:0 999px 999px 0;padding:16px 16px 16px 12px;border-left:1.5px solid rgba(14,10,36,.22);font-size:15px}
+.split .caret[aria-expanded="true"]{background:#fff}
+.tray{margin-top:14px;max-width:520px;background:rgba(14,10,36,.72);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:8px;backdrop-filter:blur(14px);box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+.tray[hidden]{display:none}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 12px 12px 14px;border-radius:16px}
+.opt:hover{background:rgba(255,255,255,.07)}
+.opt b{display:block;font:600 16px var(--fd);letter-spacing:-.01em}
+.opt b i{font:600 10px var(--fb);font-style:normal;letter-spacing:.08em;text-transform:uppercase;background:var(--a2);color:var(--dark);padding:3px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.opt span{font-size:13px;opacity:.8;line-height:1.35}
+.opt .two{display:flex;gap:6px;opacity:1}
+.btn.mini{padding:9px 14px;font-size:13.5px;background:#fff;color:var(--dark);white-space:nowrap}
+.btn.mini.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.tray .foot{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 14px 8px;font-size:13px;border-top:1px solid rgba(255,255,255,.12);margin-top:4px}
+.tray .foot a{opacity:.85;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+@media (max-width:520px){.opt{flex-direction:column;align-items:flex-start}}
 .ticks span:before{content:'✓ ';color:var(--a2);font-weight:700}
 
 /* device frame: laptop on wide screens, phone on narrow ones */
@@ -144,12 +159,17 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
       <h1>Your year at work, <em>shipped.</em></h1>
       <p class="lede">Paste one prompt into the AI tool you use at work. It works with whatever your AI is already connected to, like Slack or Teams, email, calendar and docs, and hands you back a page like this one.</p>
       <div class="ctas">
-        <button class="btn primary copy">Copy the prompt</button>
+        <div class="split"><button class="btn primary copy">Copy the prompt</button><button class="btn primary caret" id="trayBtn" aria-expanded="false" aria-controls="tray" aria-label="More ways to run it">▾</button></div>
         <a class="btn ghost" href="demo.html" target="_blank" rel="noopener">Open the demo ↗</a>
+      </div>
+      <div class="tray" id="tray" hidden>
+        <div class="opt"><div><b>Auto-pull template <i>Simplest</i></b><span>Your AI fetches the template from GitHub, locked to one reviewed version.</span></div><button class="btn mini copy" data-src="PROMPT.md">Copy</button></div>
+        <div class="opt"><div><b>Review the template first</b><span>Download the kit, look it over, attach it to your chat. Nothing is fetched.</span></div><span class="two"><a class="btn mini alt" href="shipped-kit.zip" download>Get kit</a><button class="btn mini copy" data-src="PROMPT-KIT.md">Copy</button></span></div>
+        <div class="opt"><div><b>Let your AI build it</b><span>Zero downloads. Your AI writes the page itself. Simpler look.</span></div><button class="btn mini copy" data-src="PROMPT-SOLO.md">Copy</button></div>
+        <div class="foot"><a href="#ways">Compare the options ↓</a><a href="https://github.com/Aakash282/shipped/fork" target="_blank" rel="noopener">Fork the repo for your own review ↗</a></div>
       </div>
       <div class="note" aria-live="polite"></div>
       <div class="ticks"><span>Free</span><span>Open source</span><span>Read-only</span><span>No sign-up</span></div>
-      <a class="more" href="#ways">Security-minded? See two more ways to run it ↓</a>
     </div>
     <div>
       <div class="device laptop" id="frame">
@@ -202,19 +222,19 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
 
     <h2 style="margin-top:clamp(48px,7vw,80px);font-size:clamp(28px,3.6vw,44px)">Three ways to run it. Pick your comfort level.</h2>
     <div class="ways">
-      <div class="way rec"><small>Recommended</small><b>One paste</b><p>Your AI fetches the page template and a small build tool from GitHub, then fills in your data.</p>
+      <div class="way rec"><small>Simplest</small><b>Auto-pull template</b><p>Your AI fetches the page template and a small build tool from GitHub, then fills in your data.</p>
         <ul><li>Best-looking result, least effort</li><li>Locked to one reviewed version, so the files can't change under you</li><li>Your AI checks each file's fingerprint before using it</li></ul>
         <div class="acts"><button class="btn solid copy" data-src="PROMPT.md">Copy the prompt</button></div></div>
-      <div class="way"><small>Review it first</small><b>Bring your own copy</b><p>Download the kit, look it over or have IT look, then attach it to your chat with the prompt.</p>
-        <ul><li>Same result as the recommended way</li><li>Nothing is fetched while it runs</li><li>Four small files: the template, the build tool and two reference notes</li></ul>
+      <div class="way"><small>Nothing fetched</small><b>Review the template first</b><p>Download the kit, look it over or have IT look, then attach it to your chat with the prompt.</p>
+        <ul><li>Same result as auto-pull</li><li>Nothing is fetched while it runs</li><li>Four small files: the template, the build tool and two reference notes</li></ul>
         <div class="acts"><a class="btn line" href="shipped-kit.zip" download>1. Download the kit</a><button class="btn solid copy" data-src="PROMPT-KIT.md">2. Copy its prompt</button></div></div>
       <div class="way"><small>Zero downloads</small><b>Let your AI build it</b><p>No files at all. The prompt includes a design brief and your AI writes the page itself.</p>
         <ul><li>Nothing fetched, no outside code runs</li><li>A simpler look that varies by AI tool</li><li>Works where downloads are blocked</li></ul>
         <div class="acts"><button class="btn solid copy" data-src="PROMPT-SOLO.md">Copy the prompt</button></div></div>
     </div>
     <div class="note" aria-live="polite"></div>
-    <details><summary>Read the recommended prompt</summary><pre id="promptText">Loading…</pre></details>
-    <p class="small">Rolling it out at a company? It's public domain: copy the <a href="https://github.com/Aakash282/shipped">repo</a> into your own GitHub, review it once, and point the prompt at your copy.</p>
+    <details><summary>Read the auto-pull prompt</summary><pre id="promptText">Loading…</pre></details>
+    <p class="small"><b>Need a deeper review?</b> <a href="https://github.com/Aakash282/shipped/fork">Fork the repo</a> into your own GitHub, review it at your own pace, and run it from your fork. It's public domain, and the README explains how to point the prompts at your copy.</p>
     <p class="small">Your page is yours to share. Give it a quick look first: you know your workplace better than any prompt does.</p>
   </div>
 </section>
@@ -228,7 +248,7 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
     <details><summary>Will it slow down Slack or my other tools?</summary><p>It's built not to. It paces its requests, backs off the moment a tool says it's busy, and samples your chat history instead of downloading it. That also means a Standard run takes a while. Pick Quick if you're in a hurry.</p></details>
     <details><summary>Are the numbers exact?</summary><p>Calendar, email, docs and code counts are real counts. Chat volume is estimated from sample days, rounded and marked with a ~. Every card says how it was counted.</p></details>
     <details><summary>What if it gets something wrong?</summary><p>Tell it. After it hands you the page it asks what to change: drop a topic or a person, add a moment it missed, change the tone. It rebuilds without starting over.</p></details>
-    <details><summary>My company doesn't allow AI tools to download code. Now what?</summary><p>Use one of the other two ways above. "Bring your own copy" lets you or your IT team review four small files before anything runs. "Let your AI build it" downloads nothing at all.</p></details>
+    <details><summary>My company doesn't allow AI tools to download code. Now what?</summary><p>Use one of the other two ways above. "Review the template first" lets you or your IT team review four small files before anything runs. "Let your AI build it" downloads nothing at all.</p></details>
     <details><summary>Does it work in a coding agent?</summary><p>Yes. Paste the same prompt into Claude Code, Codex, Cursor or Antigravity and it also adds your commits, pull requests, reviews and deploys in the same run.</p></details>
   </div>
 </section>
@@ -268,7 +288,12 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
     const src=btn.dataset.src||'PROMPT.md',t=await load(src),note=noteFor(btn);
     if(!t){if(note)note.textContent='Could not load the prompt. Open the repo on GitHub and copy '+src+' from there.';return}
     const ok=await put(t);flash(btn,ok?'Copied ✓':'Copy failed');
-    if(note)note.textContent=ok?NEXT[src]:'Copy failed. Use "Read the recommended prompt" and copy it by hand.'}));
+    if(note)note.textContent=ok?NEXT[src]:'Copy failed. Use "Read the auto-pull prompt" and copy it by hand.'}));
+  const tb=document.getElementById('trayBtn'),tray=document.getElementById('tray');
+  const setTray=o=>{tray.hidden=!o;tb.setAttribute('aria-expanded',o)};
+  tb.addEventListener('click',()=>setTray(tray.hidden));
+  addEventListener('keydown',e=>{if(e.key==='Escape')setTray(false)});
+  tray.querySelector('a[href="#ways"]').addEventListener('click',()=>setTray(false));
   const sh=document.getElementById('share');
   sh.addEventListener('click',async()=>{const d={title:'Shipped: your year at work, in one prompt',text:'Paste one prompt into your work AI and get your year in review.',url:location.origin+location.pathname};
     if(navigator.share){try{await navigator.share(d)}catch(e){}return}

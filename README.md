@@ -21,11 +21,11 @@ Works in any AI tool with code execution and connectors to your work apps. The t
 
 | Way | What happens | Prompt |
 |---|---|---|
-| **One paste** (recommended) | The agent fetches four small files from this repo, locked to one commit, and checks each file's SHA-256 fingerprint before using it. | [`PROMPT.md`](PROMPT.md) |
-| **Bring your own copy** | You download [`shipped-kit.zip`](shipped-kit.zip), review it, and attach it to the chat. Nothing is fetched at run time. Same result. | [`PROMPT-KIT.md`](PROMPT-KIT.md) |
+| **Auto-pull template** (simplest) | The agent fetches four small files from this repo, locked to one commit, and checks each file's SHA-256 fingerprint before using it. | [`PROMPT.md`](PROMPT.md) |
+| **Review the template first** | You download [`shipped-kit.zip`](shipped-kit.zip), review it, and attach it to the chat. Nothing is fetched at run time. Same result. | [`PROMPT-KIT.md`](PROMPT-KIT.md) |
 | **Let your AI build it** | No files and no outside code. The agent writes the page itself from a design brief. Simpler look. | [`PROMPT-SOLO.md`](PROMPT-SOLO.md) |
 
-Companies can also copy this repo into their own GitHub, review it once, and point the prompt at their copy.
+**Need a deeper review?** Fork this repo, review it at your own pace, then run `python3 sync.py --repo yourorg/shipped` in your fork and commit. That regenerates the three prompts so they fetch from, and are fingerprinted against, your copy.
 
 ## Files
 
@@ -37,7 +37,7 @@ Companies can also copy this repo into their own GitHub, review it once, and poi
 | `build.py` | Checks the data (units, colors, lengths, em dashes, sensitive words, link safety), embeds the logo, drops the data into the template, and can extract it back out. Python standard library only. |
 | `SCHEMA.md` | Compact field reference the agent reads. |
 | `CODE_PROMPT.md` | Follow-up for coding agents: adds git, PR, review, and CI/CD stats to an existing page. |
-| `shipped-kit.zip` | The four kit files above (`template.html`, `build.py`, `SCHEMA.md`, `CODE_PROMPT.md`), for the bring-your-own-copy way. |
+| `shipped-kit.zip` | The four kit files above (`template.html`, `build.py`, `SCHEMA.md`, `CODE_PROMPT.md`), for the review-first way. |
 | `sync.py` | Maintainer helper: regenerates the three prompts (pinning them to the latest kit commit and its fingerprints), the kit zip, and `demo.html`. |
 | `index.html`, `og.jpg` | The landing page (GitHub Pages) and its link-preview image. |
 | `demo.html`, `sample-data.json`, `sample-logo.svg` | The demo and its fully made-up data (Jordan Rivera at "Kestrel Labs"). |
@@ -66,7 +66,7 @@ The prompt is read-only and forbids sending, posting, or sharing on your behalf.
 - **Read-only and private.** The agent never posts, sends, or shares, and leaves HR, financial, customer, legal, health, and security material out. `build.py` flags sensitive words as a last check.
 - **No-download options** for people and companies that prefer them.
 
-The landing page and demo are served by GitHub Pages from the root of `main` (a `.nojekyll` file keeps the prompts served as plain text for the copy buttons). This repo must stay **public** for the recommended way to work.
+The landing page and demo are served by GitHub Pages from the root of `main` (a `.nojekyll` file keeps the prompts served as plain text for the copy buttons). This repo must stay **public** for the auto-pull way to work.
 
 Fonts: Space Grotesk and Inter are embedded in the template under the SIL Open Font License 1.1.
 

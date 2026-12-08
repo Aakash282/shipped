@@ -22,6 +22,11 @@ sha = subprocess.check_output(["git", "log", "-1", "--format=%H", "--"] + KIT, t
 sums = "\n".join(f"{hashlib.sha256(open(f, 'rb').read()).hexdigest()}  {f}" for f in KIT)
 
 src = open("prompt.src.md", encoding="utf-8").read()
+# Forks: python3 sync.py --repo yourorg/shipped  (rewrites the repo address in the generated prompts)
+if "--repo" in sys.argv:
+    slug = sys.argv[sys.argv.index("--repo") + 1]
+    owner, name = slug.split("/")
+    src = src.replace("Aakash282/shipped", slug).replace("aakash282.github.io/shipped", f"{owner.lower()}.github.io/{name}")
 MODES = {"std": {"std", "files"}, "kit": {"kit", "files"}, "solo": {"solo"}}
 def render(mode):
     keep = MODES[mode]
