@@ -52,6 +52,7 @@ section{padding:clamp(56px,8vw,100px) 0}
 .btn.done{background:#fff!important;color:var(--dark)!important}
 .note{font-size:13px;opacity:.9;margin-top:12px;min-height:1.3em}
 .ticks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:13px;opacity:.85}
+.more{display:inline-block;margin-top:14px;font-size:14px;opacity:.9;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
 .ticks span:before{content:'✓ ';color:var(--a2);font-weight:700}
 
 /* device frame: laptop on wide screens, phone on narrow ones */
@@ -100,6 +101,20 @@ section{padding:clamp(56px,8vw,100px) 0}
 .trust i{font-style:normal;font-size:26px}
 .trust b{font-family:var(--fd);font-size:19px;letter-spacing:-.01em;display:block;margin-top:10px}
 .trust p{font-size:14.5px;line-height:1.45;opacity:.8;margin-top:6px}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media (max-width:980px){.ways{grid-template-columns:1fr}}
+.way{background:#fff;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent}
+.way.rec{border-color:var(--p)}
+.way small{font:600 12px var(--fd);letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
+.way b{font-family:var(--fd);font-size:23px;letter-spacing:-.02em;line-height:1.05}
+.way p{font-size:14.5px;line-height:1.45;opacity:.82}
+.way ul{list-style:none;font-size:13.5px;line-height:1.4;opacity:.82;display:grid;gap:5px}
+.way li:before{content:'· ';font-weight:700}
+.way .acts{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.way .btn{padding:12px 18px;font-size:15px}
+.btn.line{background:transparent;color:var(--dark);border:1.5px solid rgba(14,10,36,.3)}
+.btn.solid{background:var(--p);color:#fff}
+.way .btn.done{background:var(--a2)!important;color:var(--dark)!important}
 details{margin-top:14px;background:rgba(14,10,36,.06);border-radius:18px;padding:16px 20px}
 summary{cursor:pointer;font-weight:600}
 pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:420px;overflow:auto;margin-top:14px;color:#2a2450}
@@ -134,6 +149,7 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
       </div>
       <div class="note" aria-live="polite"></div>
       <div class="ticks"><span>Free</span><span>Open source</span><span>Read-only</span><span>No sign-up</span></div>
+      <a class="more" href="#ways">Security-minded? See two more ways to run it ↓</a>
     </div>
     <div>
       <div class="device laptop" id="frame">
@@ -173,17 +189,32 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
   </div>
 </section>
 
-<section class="light">
+<section class="light" id="ways">
   <div class="wrap">
     <div class="eyebrow" style="color:var(--p)">Careful by design</div>
     <h2>Fun on the outside. Sensible underneath.</h2>
     <div class="trust">
       <div><i>👀</i><b>It only reads</b><p>It never posts, sends, edits or shares anything in your tools, and it won't share your page for you.</p></div>
       <div><i>🧹</i><b>It leaves things out</b><p>HR, pay, company finances, customer details, legal and security topics stay off the page. Private messages are never quoted.</p></div>
-      <div><i>📄</i><b>It stays with you</b><p>Your AI does the work inside the tool you already use. The result is one file that only you have.</p></div>
+      <div><i>🔒</i><b>Your page is sealed</b><p>The finished page is one file that only you have. It's built so your browser blocks it from connecting to anything.</p></div>
       <div><i>🔍</i><b>Nothing hidden</b><p>The prompt is plain text and the code is open. Read it yourself, or send it to your IT team first.</p></div>
     </div>
-    <details><summary>Read the full prompt</summary><pre id="promptText">Loading…</pre></details>
+
+    <h2 style="margin-top:clamp(48px,7vw,80px);font-size:clamp(28px,3.6vw,44px)">Three ways to run it. Pick your comfort level.</h2>
+    <div class="ways">
+      <div class="way rec"><small>Recommended</small><b>One paste</b><p>Your AI fetches the page template and a small build tool from GitHub, then fills in your data.</p>
+        <ul><li>Best-looking result, least effort</li><li>Locked to one reviewed version, so the files can't change under you</li><li>Your AI checks each file's fingerprint before using it</li></ul>
+        <div class="acts"><button class="btn solid copy" data-src="PROMPT.md">Copy the prompt</button></div></div>
+      <div class="way"><small>Review it first</small><b>Bring your own copy</b><p>Download the kit, look it over or have IT look, then attach it to your chat with the prompt.</p>
+        <ul><li>Same result as the recommended way</li><li>Nothing is fetched while it runs</li><li>Four small files: the template, the build tool and two reference notes</li></ul>
+        <div class="acts"><a class="btn line" href="shipped-kit.zip" download>1. Download the kit</a><button class="btn solid copy" data-src="PROMPT-KIT.md">2. Copy its prompt</button></div></div>
+      <div class="way"><small>Zero downloads</small><b>Let your AI build it</b><p>No files at all. The prompt includes a design brief and your AI writes the page itself.</p>
+        <ul><li>Nothing fetched, no outside code runs</li><li>A simpler look that varies by AI tool</li><li>Works where downloads are blocked</li></ul>
+        <div class="acts"><button class="btn solid copy" data-src="PROMPT-SOLO.md">Copy the prompt</button></div></div>
+    </div>
+    <div class="note" aria-live="polite"></div>
+    <details><summary>Read the recommended prompt</summary><pre id="promptText">Loading…</pre></details>
+    <p class="small">Rolling it out at a company? It's public domain: copy the <a href="https://github.com/Aakash282/shipped">repo</a> into your own GitHub, review it once, and point the prompt at your copy.</p>
     <p class="small">Your page is yours to share. Give it a quick look first: you know your workplace better than any prompt does.</p>
   </div>
 </section>
@@ -193,10 +224,11 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
     <div class="eyebrow" style="color:var(--a2)">Questions</div>
     <h2 style="margin-bottom:22px">Good to know.</h2>
     <details><summary>What do I need?</summary><p>An AI tool at work that is connected to your apps (chat, email, calendar, docs) and can run code or create files. Most work AI tools can. If yours can't, the prompt tells you in one sentence what to switch on or ask your admin for.</p></details>
-    <details><summary>Where does my data go?</summary><p>Nowhere new. Your AI tool reads your apps the same way it does when you ask it a question. The result is a single file that only you have. Nothing is sent to us, and the page asks search engines not to index it if you ever host it.</p></details>
+    <details><summary>Where does my data go?</summary><p>Nowhere new. Your AI tool reads your apps the same way it does when you ask it a question. The result is a single file that only you have. Nothing is sent to us. The page itself is sealed: your browser blocks it from making any outside connection, and it asks search engines not to index it if you ever host it.</p></details>
     <details><summary>Will it slow down Slack or my other tools?</summary><p>It's built not to. It paces its requests, backs off the moment a tool says it's busy, and samples your chat history instead of downloading it. That also means a Standard run takes a while. Pick Quick if you're in a hurry.</p></details>
     <details><summary>Are the numbers exact?</summary><p>Calendar, email, docs and code counts are real counts. Chat volume is estimated from sample days, rounded and marked with a ~. Every card says how it was counted.</p></details>
     <details><summary>What if it gets something wrong?</summary><p>Tell it. After it hands you the page it asks what to change: drop a topic or a person, add a moment it missed, change the tone. It rebuilds without starting over.</p></details>
+    <details><summary>My company doesn't allow AI tools to download code. Now what?</summary><p>Use one of the other two ways above. "Bring your own copy" lets you or your IT team review four small files before anything runs. "Let your AI build it" downloads nothing at all.</p></details>
     <details><summary>Does it work in a coding agent?</summary><p>Yes. Paste the same prompt into Claude Code, Codex, Cursor or Antigravity and it also adds your commits, pull requests, reviews and deploys in the same run.</p></details>
   </div>
 </section>
@@ -224,18 +256,19 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
     ifr.style.width=W+'px';ifr.style.height=H+'px';ifr.style.transform='scale('+k+')';scr.style.height=Math.round(H*k)+'px'}
   fit();addEventListener('resize',fit);
 
-  /* prompt: always the current PROMPT.md */
-  const sources=['PROMPT.md','https://raw.githubusercontent.com/Aakash282/shipped/main/PROMPT.md'];let text=null;
-  const ready=(async()=>{for(const u of sources){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){text=await r.text();break}}catch(e){}}
-    document.getElementById('promptText').textContent=text||'Could not load the prompt. Open it on GitHub: https://github.com/Aakash282/shipped/blob/main/PROMPT.md';return text})();
+  /* prompts: always the current files from this site */
+  const cache={},RAW='https://raw.githubusercontent.com/Aakash282/shipped/main/';
+  const load=src=>cache[src]||(cache[src]=(async()=>{for(const u of [src,RAW+src]){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok)return await r.text()}catch(e){}}return null})());
+  load('PROMPT.md').then(t=>{document.getElementById('promptText').textContent=t||'Could not load the prompt. Open it on GitHub: https://github.com/Aakash282/shipped/blob/main/PROMPT.md'});
   const put=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}};
   const flash=(btn,label)=>{const o=btn.dataset.o||(btn.dataset.o=btn.textContent);btn.textContent=label;btn.classList.add('done');setTimeout(()=>{btn.textContent=o;btn.classList.remove('done')},2600)};
   const noteFor=btn=>btn.closest('section,header')?.querySelector('.note');
+  const NEXT={'PROMPT.md':'Copied. Now open your work AI, start a new chat, and paste.','PROMPT-KIT.md':'Copied. Start a new chat in your work AI, attach shipped-kit.zip, and paste.','PROMPT-SOLO.md':'Copied. Now open your work AI, start a new chat, and paste.'};
   document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
-    const t=text||await ready,note=noteFor(btn);
-    if(!t){if(note)note.textContent='Could not load the prompt. Use "Read the full prompt" further down.';return}
+    const src=btn.dataset.src||'PROMPT.md',t=await load(src),note=noteFor(btn);
+    if(!t){if(note)note.textContent='Could not load the prompt. Open the repo on GitHub and copy '+src+' from there.';return}
     const ok=await put(t);flash(btn,ok?'Copied ✓':'Copy failed');
-    if(note)note.textContent=ok?'Copied. Now open your work AI, start a new chat, and paste.':'Use "Read the full prompt" further down and copy it by hand.'}));
+    if(note)note.textContent=ok?NEXT[src]:'Copy failed. Use "Read the recommended prompt" and copy it by hand.'}));
   const sh=document.getElementById('share');
   sh.addEventListener('click',async()=>{const d={title:'Shipped: your year at work, in one prompt',text:'Paste one prompt into your work AI and get your year in review.',url:location.origin+location.pathname};
     if(navigator.share){try{await navigator.share(d)}catch(e){}return}

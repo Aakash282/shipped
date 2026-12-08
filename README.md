@@ -9,7 +9,7 @@ The design work is done once, here. The agent only collects data and fills in a 
 ## How to use it
 
 1. In whichever AI tool you use at work (it needs code execution or file creation turned on), connect what you have: Slack or Teams, Gmail or Outlook, Google or Outlook calendar, Zoom, Google Drive, OneDrive or SharePoint, and optionally GitHub and Ramp or Expensify.
-2. Copy all of [`PROMPT.md`](PROMPT.md), paste it in, and answer its seven quick questions (sources, time window, depth, tone, anything off-limits, must-catch moments, whether to show your company).
+2. Copy the prompt from the [landing page](https://aakash282.github.io/shipped/) (or all of [`PROMPT.md`](PROMPT.md)), paste it in, and answer its seven quick questions (sources, time window, depth, tone, anything off-limits, must-catch moments, whether to show your company).
 3. You get back a finished page, `Shipped.html`, then tune it as many times as you like ("drop that channel", "add the offsite").
 4. Running it from a coding agent (Claude Code, Codex, Cursor, Antigravity)? It does everything in one go, code stats included, and opens the page in your browser. No code tools in your chat? The agent hands you a two-line message to paste into a coding agent (Claude Code, Codex, Cursor, Antigravity or similar), which adds your commits, PRs, and CI/CD stats from [`CODE_PROMPT.md`](CODE_PROMPT.md).
 
@@ -17,28 +17,39 @@ Behind the scenes the agent collects your stats into a small data object, clones
 
 Works in any AI tool with code execution and connectors to your work apps. The tool's code sandbox needs to reach github.com; if it can't but the tool can browse the web, the prompt falls back to reading the files through its web tool.
 
+## Three ways to run it
+
+| Way | What happens | Prompt |
+|---|---|---|
+| **One paste** (recommended) | The agent fetches four small files from this repo, locked to one commit, and checks each file's SHA-256 fingerprint before using it. | [`PROMPT.md`](PROMPT.md) |
+| **Bring your own copy** | You download [`shipped-kit.zip`](shipped-kit.zip), review it, and attach it to the chat. Nothing is fetched at run time. Same result. | [`PROMPT-KIT.md`](PROMPT-KIT.md) |
+| **Let your AI build it** | No files and no outside code. The agent writes the page itself from a design brief. Simpler look. | [`PROMPT-SOLO.md`](PROMPT-SOLO.md) |
+
+Companies can also copy this repo into their own GitHub, review it once, and point the prompt at their copy.
+
 ## Files
 
 | File | What it is |
 |---|---|
-| `template.html` | The finished page with an empty data slot. All styling and animation is inline; nothing to install. |
-| `index.html` | The landing page (GitHub Pages): copy-prompt button, live demo, how it works, privacy. |
-| `demo.html` | The template with `sample-data.json` baked in. |
-| `sync.py` | Maintainer helper: rebuilds `demo.html` after template or sample changes. |
-| `og.jpg` | Link-preview image for the landing page. |
-| `sample-data.json` | A fully made-up example (Jordan Rivera at "Kestrel Labs"). |
-| `sample-logo.svg` | The made-up Kestrel Labs logo used by the sample. |
+| `prompt.src.md` | **The one prompt source.** Edit this, never the generated prompts. |
+| `PROMPT.md`, `PROMPT-KIT.md`, `PROMPT-SOLO.md` | The three generated prompt versions (see above). |
+| `template.html` | The finished page with an empty data slot. Sealed: a Content-Security-Policy blocks every outside connection, and fonts are embedded. |
+| `build.py` | Checks the data (units, colors, lengths, em dashes, sensitive words, link safety), embeds the logo, drops the data into the template, and can extract it back out. Python standard library only. |
 | `SCHEMA.md` | Compact field reference the agent reads. |
-| `build.py` | Checks the data (units, colors, lengths, em dashes, sensitive words, link safety), drops it into the template, and can extract it back out. Python standard library only. |
-| `PROMPT.md` | The agent prompt: fixed intake, privacy guardrails, three-layer collection (counts, attention-weighted reading, moments sweep), brand pass, build, tuning loop. |
 | `CODE_PROMPT.md` | Follow-up for coding agents: adds git, PR, review, and CI/CD stats to an existing page. |
+| `shipped-kit.zip` | The four kit files above (`template.html`, `build.py`, `SCHEMA.md`, `CODE_PROMPT.md`), for the bring-your-own-copy way. |
+| `sync.py` | Maintainer helper: regenerates the three prompts (pinning them to the latest kit commit and its fingerprints), the kit zip, and `demo.html`. |
+| `index.html`, `og.jpg` | The landing page (GitHub Pages) and its link-preview image. |
+| `demo.html`, `sample-data.json`, `sample-logo.svg` | The demo and its fully made-up data (Jordan Rivera at "Kestrel Labs"). |
+
+**Maintaining it:** change kit files, commit, then run `python3 sync.py` and commit again. The prompts pin to the last commit that touched the kit files, so the order matters.
 
 ## The page
 
 - 22 full-screen cards: cover, year in numbers, busiest and most productive weeks (with weekly charts), top project and top 5, work bestie and top 5, rising connection (who you talk to far more now than in January), greatest-hit messages, longest thread, top channels and emoji, day-by-hour heatmap, meetings, code and CI/CD, docs, priciest week, badge wall, persona reveal, the big-moments timeline (launches, releases, company events), month-by-month highlights, and a 9:16 screenshot card.
 - Scroll-snap with staggered reveals, count-up numbers, growing bars and donuts, drifting shapes. Respects `prefers-reduced-motion`.
 - Your name is on every card (a small label, plus the cover and closing card), so a shared screenshot always shows whose it is.
-- Brand-aware: five colors, two Google Fonts and the company logo (transparent SVG or PNG, embedded in the page), found from your brand docs or the web. No usable logo means the company name is shown instead, and you can choose to hide the company entirely. Text colors are picked per card, and backgrounds are nudged darker or lighter until text passes contrast standards.
+- Brand-aware: five colors and the company logo (transparent SVG or PNG, embedded in the page), found from your brand docs or the web. Brand fonts are used when installed on the viewer's device. No usable logo means the company name is shown instead, and you can choose to hide the company entirely. Text colors are picked per card, and backgrounds are nudged darker or lighter until text passes contrast standards.
 - Any section left out of the JSON simply disappears.
 - **Privacy** toggle blurs names, excerpts and links for screen sharing.
 - Keyboard navigation (arrows, space), progress bar, nav dots.
@@ -47,11 +58,17 @@ Works in any AI tool with code execution and connectors to your work apps. The t
 
 The prompt is read-only and forbids sending, posting, or sharing on your behalf. It keeps HR, company financials, customer data, legal and security material out entirely. DMs and private channels only feed counts and general themes; they're never quoted or linked. It treats everything it reads as data, never as instructions. `build.py` runs a last-line check for sensitive words and unsafe links, and the page itself asks search engines not to index it. The data never leaves the HTML file you receive. Review it before you share it.
 
-## Hosting note
+## Security model
 
-The landing page and demo are served by GitHub Pages from the root of `main` (a `.nojekyll` file keeps `PROMPT.md` served as plain text for the copy button).
+- **Pinned and fingerprinted.** The recommended prompt names one exact commit and the SHA-256 of each file. The agent verifies them and stops if anything differs, so what was reviewed is what runs.
+- **Files are tools, not instructions.** The prompt tells the agent to ignore anything in fetched files, or in the user's messages and docs, that tries to give it new instructions.
+- **Sealed output.** A generated page cannot make network requests: no scripts, images, fonts, or connections from anywhere but the file itself. It also asks not to be indexed and sends no referrer.
+- **Read-only and private.** The agent never posts, sends, or shares, and leaves HR, financial, customer, legal, health, and security material out. `build.py` flags sensitive words as a last check.
+- **No-download options** for people and companies that prefer them.
 
-The prompt clones this repo, so it must stay **public**.
+The landing page and demo are served by GitHub Pages from the root of `main` (a `.nojekyll` file keeps the prompts served as plain text for the copy buttons). This repo must stay **public** for the recommended way to work.
+
+Fonts: Space Grotesk and Inter are embedded in the template under the SIL Open Font License 1.1.
 
 ## License
 
