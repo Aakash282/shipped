@@ -1,0 +1,1288 @@
+{
+ "meta": {
+  "isSample": true,
+  "year": 2026,
+  "firstName": "Jordan",
+  "fullName": "Jordan Rivera",
+  "role": "Staff Product Manager",
+  "company": "Kestrel Labs",
+  "companyBlurb": "Kestrel Labs builds weather-aware logistics software for regional airlines.",
+  "window": "Jan 1 to Dec 7, 2026",
+  "vibe": "celebratory",
+  "generatedAt": "2026-12-08",
+  "generatedBy": "Sample data, totally made up"
+ },
+ "brand": {
+  "primary": "#5B3DF5",
+  "accent": "#FF4F8B",
+  "accent2": "#2EE6A8",
+  "dark": "#0E0A24",
+  "light": "#F7F4FF",
+  "fontDisplay": "Space Grotesk",
+  "fontBody": "Inter"
+ },
+ "numbers": {
+  "items": [
+   {
+    "label": "Slack messages sent",
+    "value": 7665
+   },
+   {
+    "label": "hours in meetings",
+    "value": 614
+   },
+   {
+    "label": "emails sent",
+    "value": 2563
+   },
+   {
+    "label": "PRs merged",
+    "value": 163
+   },
+   {
+    "label": "docs touched",
+    "value": 238
+   },
+   {
+    "label": "people you worked with",
+    "value": 187
+   }
+  ],
+  "kicker": "You were busy. Like, busy busy.",
+  "source": "Slack search counts, Google Calendar accepted events, Gmail sent headers, GitHub REST, Drive activity. Jan 1 to Dec 7."
+ },
+ "weekly": {
+  "labels": [
+   "W01",
+   "W02",
+   "W03",
+   "W04",
+   "W05",
+   "W06",
+   "W07",
+   "W08",
+   "W09",
+   "W10",
+   "W11",
+   "W12",
+   "W13",
+   "W14",
+   "W15",
+   "W16",
+   "W17",
+   "W18",
+   "W19",
+   "W20",
+   "W21",
+   "W22",
+   "W23",
+   "W24",
+   "W25",
+   "W26",
+   "W27",
+   "W28",
+   "W29",
+   "W30",
+   "W31",
+   "W32",
+   "W33",
+   "W34",
+   "W35",
+   "W36",
+   "W37",
+   "W38",
+   "W39",
+   "W40",
+   "W41",
+   "W42",
+   "W43",
+   "W44",
+   "W45",
+   "W46",
+   "W47",
+   "W48",
+   "W49"
+  ],
+  "busy": [
+   -6.54,
+   0.31,
+   0.05,
+   0.03,
+   1.7,
+   0.94,
+   1.42,
+   0.81,
+   0.75,
+   2.27,
+   1.14,
+   1.88,
+   1.91,
+   2.28,
+   0.44,
+   0.41,
+   0.43,
+   0.14,
+   0.62,
+   -0.72,
+   -0.04,
+   -2.16,
+   -1.2,
+   -1.95,
+   -2.03,
+   -1.6,
+   -7.26,
+   -7.1,
+   -1.56,
+   -1.8,
+   -0.47,
+   -1.38,
+   -0.88,
+   -1.13,
+   0.15,
+   0.1,
+   0.7,
+   10.61,
+   2.64,
+   0.84,
+   1.44,
+   1.5,
+   2.76,
+   1.87,
+   2.11,
+   1.55,
+   0.43,
+   -6.5,
+   0.11
+  ],
+  "productive": [
+   -5.52,
+   -0.26,
+   0.6,
+   1.9,
+   0.06,
+   0.92,
+   3.3,
+   2.48,
+   0.87,
+   1.55,
+   -0.79,
+   1.55,
+   1.77,
+   1.5,
+   1.35,
+   -0.4,
+   -0.79,
+   -1.13,
+   -0.91,
+   -2.25,
+   -2.12,
+   11.43,
+   -2.73,
+   -2.18,
+   -2.51,
+   -1.79,
+   -5.39,
+   -5.39,
+   -1.65,
+   -1.67,
+   -1.51,
+   -1.72,
+   -0.28,
+   -0.21,
+   0.73,
+   1.27,
+   1.69,
+   3.3,
+   2.74,
+   2.3,
+   2.44,
+   2.77,
+   0.29,
+   1.2,
+   0.67,
+   -0.0,
+   -1.65,
+   -5.25,
+   -0.57
+  ],
+  "messages": [
+   36,
+   139,
+   189,
+   144,
+   192,
+   181,
+   154,
+   200,
+   154,
+   192,
+   154,
+   153,
+   180,
+   210,
+   141,
+   143,
+   168,
+   183,
+   148,
+   129,
+   161,
+   97,
+   144,
+   108,
+   99,
+   98,
+   28,
+   37,
+   113,
+   147,
+   159,
+   147,
+   169,
+   135,
+   140,
+   159,
+   209,
+   400,
+   180,
+   208,
+   195,
+   178,
+   223,
+   208,
+   160,
+   183,
+   171,
+   48,
+   171
+  ],
+  "meetings": [
+   6,
+   34,
+   23,
+   28,
+   34,
+   25,
+   31,
+   24,
+   34,
+   35,
+   32,
+   36,
+   27,
+   31,
+   29,
+   28,
+   25,
+   29,
+   29,
+   23,
+   24,
+   17,
+   23,
+   22,
+   26,
+   24,
+   5,
+   5,
+   25,
+   18,
+   24,
+   21,
+   22,
+   22,
+   32,
+   24,
+   26,
+   49,
+   37,
+   25,
+   30,
+   32,
+   36,
+   35,
+   34,
+   25,
+   26,
+   6,
+   30
+  ],
+  "emails": [
+   17,
+   47,
+   50,
+   53,
+   55,
+   64,
+   68,
+   58,
+   50,
+   63,
+   61,
+   66,
+   77,
+   66,
+   59,
+   60,
+   59,
+   41,
+   60,
+   55,
+   55,
+   52,
+   42,
+   42,
+   35,
+   47,
+   9,
+   9,
+   41,
+   41,
+   48,
+   42,
+   42,
+   48,
+   48,
+   58,
+   49,
+   116,
+   69,
+   54,
+   58,
+   60,
+   60,
+   51,
+   72,
+   74,
+   56,
+   14,
+   42
+  ],
+  "commits": [
+   2,
+   13,
+   13,
+   22,
+   13,
+   12,
+   26,
+   20,
+   14,
+   20,
+   12,
+   19,
+   25,
+   22,
+   18,
+   12,
+   12,
+   9,
+   14,
+   11,
+   12,
+   42,
+   7,
+   11,
+   12,
+   11,
+   3,
+   3,
+   12,
+   9,
+   13,
+   12,
+   9,
+   10,
+   14,
+   14,
+   21,
+   26,
+   19,
+   26,
+   27,
+   26,
+   17,
+   14,
+   14,
+   12,
+   12,
+   4,
+   17
+  ],
+  "prs": [
+   1,
+   4,
+   5,
+   6,
+   3,
+   6,
+   7,
+   7,
+   7,
+   5,
+   4,
+   7,
+   4,
+   6,
+   6,
+   4,
+   4,
+   5,
+   4,
+   2,
+   2,
+   13,
+   3,
+   3,
+   2,
+   3,
+   1,
+   1,
+   3,
+   3,
+   3,
+   2,
+   6,
+   5,
+   5,
+   7,
+   5,
+   7,
+   7,
+   4,
+   4,
+   5,
+   4,
+   6,
+   4,
+   4,
+   3,
+   1,
+   3
+  ],
+  "docs": [
+   1,
+   7,
+   8,
+   7,
+   9,
+   8,
+   8,
+   8,
+   6,
+   8,
+   6,
+   6,
+   8,
+   6,
+   7,
+   7,
+   6,
+   5,
+   5,
+   5,
+   5,
+   16,
+   4,
+   4,
+   4,
+   5,
+   1,
+   1,
+   5,
+   6,
+   5,
+   6,
+   6,
+   7,
+   8,
+   7,
+   8,
+   8,
+   9,
+   9,
+   9,
+   9,
+   7,
+   8,
+   9,
+   8,
+   5,
+   1,
+   6
+  ]
+ },
+ "busiestWeek": {
+  "index": 37,
+  "label": "Week 38",
+  "dateRange": "Sep 14 to 18",
+  "multiple": 2.4,
+  "stats": [
+   {
+    "label": "messages",
+    "value": 400,
+    "avg": 156
+   },
+   {
+    "label": "meetings",
+    "value": 49,
+    "avg": 26
+   },
+   {
+    "label": "emails",
+    "value": 116,
+    "avg": 52
+   }
+  ],
+  "caption": "Launch week for Tailwind 2.0. Your calendar looked like a Tetris endgame.",
+  "source": "Composite of z-scores: messages sent + meetings + emails sent, per ISO week."
+ },
+ "productiveWeek": {
+  "index": 21,
+  "label": "Week 22",
+  "dateRange": "May 25 to 29",
+  "multiple": 3.0,
+  "stats": [
+   {
+    "label": "commits",
+    "value": 42,
+    "avg": 15
+   },
+   {
+    "label": "PRs merged",
+    "value": 13,
+    "avg": 4
+   },
+   {
+    "label": "docs edited",
+    "value": 16,
+    "avg": 6
+   }
+  ],
+  "highlights": [
+   {
+    "title": "Route re-planner v2 behind a flag",
+    "url": "https://github.com/example/tailwind/pull/1412",
+    "kind": "PR"
+   },
+   {
+    "title": "Tailwind 2.0 PRD (final)",
+    "url": "https://docs.google.com/document/d/example",
+    "kind": "Doc"
+   }
+  ],
+  "caption": "Fewer meetings, more shipping. Your quietest calendar week was your loudest output week.",
+  "source": "Composite of z-scores: commits + PRs merged + docs created or edited."
+ },
+ "projects": {
+  "items": [
+   {
+    "name": "Tailwind 2.0",
+    "share": 0.34,
+    "channels": 4,
+    "repos": 3,
+    "meetings": 118,
+    "docs": 41,
+    "blurb": "The re-platform. Your year, basically.",
+    "url": "https://example.slack.com/archives/C01TAILWIND"
+   },
+   {
+    "name": "Gate Ops Dashboard",
+    "share": 0.19,
+    "channels": 2,
+    "repos": 2,
+    "meetings": 52,
+    "docs": 18,
+    "blurb": "From napkin sketch to 14 airports.",
+    "url": null
+   },
+   {
+    "name": "Forecast API",
+    "share": 0.14,
+    "channels": 2,
+    "repos": 1,
+    "meetings": 31,
+    "docs": 12,
+    "blurb": "Quietly the most reliable thing you shipped.",
+    "url": null
+   },
+   {
+    "name": "Hiring Loop Redesign",
+    "share": 0.08,
+    "channels": 1,
+    "repos": 0,
+    "meetings": 24,
+    "docs": 9,
+    "blurb": "Process, not people. Faster loops.",
+    "url": null
+   },
+   {
+    "name": "Design System Guild",
+    "share": 0.06,
+    "channels": 1,
+    "repos": 1,
+    "meetings": 20,
+    "docs": 6,
+    "blurb": "Buttons. So many buttons.",
+    "url": null
+   }
+  ],
+  "source": "Channels, repos, calendar series and docs clustered by project name; score is normalized share of your activity across sources."
+ },
+ "people": {
+  "items": [
+   {
+    "name": "Priya Natarajan",
+    "initials": "PN",
+    "role": "Eng Lead, Tailwind",
+    "total": 2311,
+    "breakdown": {
+     "chat": 1480,
+     "meetings": 212,
+     "email": 91,
+     "reviews": 528
+    },
+    "blurb": "512 DMs, 212 shared meetings, and one legendary whiteboard session."
+   },
+   {
+    "name": "Marcus Webb",
+    "initials": "MW",
+    "role": "Design Lead",
+    "total": 1544,
+    "breakdown": {
+     "chat": 1102,
+     "meetings": 188,
+     "email": 54,
+     "reviews": 200
+    }
+   },
+   {
+    "name": "Elena Sokolova",
+    "initials": "ES",
+    "role": "Data Science",
+    "total": 1203,
+    "breakdown": {
+     "chat": 801,
+     "meetings": 143,
+     "email": 88,
+     "reviews": 171
+    }
+   },
+   {
+    "name": "Theo Okafor",
+    "initials": "TO",
+    "role": "Solutions Architect",
+    "total": 987,
+    "breakdown": {
+     "chat": 640,
+     "meetings": 201,
+     "email": 146,
+     "reviews": 0
+    }
+   },
+   {
+    "name": "Hana Kimura",
+    "initials": "HK",
+    "role": "QA Lead",
+    "total": 842,
+    "breakdown": {
+     "chat": 512,
+     "meetings": 96,
+     "email": 22,
+     "reviews": 212
+    }
+   }
+  ],
+  "source": "DMs + mentions + shared threads + shared meetings (15 people or fewer) + emails + PR reviews in either direction."
+ },
+ "greatestHits": {
+  "items": [
+   {
+    "channel": "#tailwind-launch",
+    "date": "Sep 17",
+    "excerpt": "Tailwind 2.0 is live for all 14 carriers. Zero rollbacks. Thank you all, this was a team sport.",
+    "reactions": 142,
+    "replies": 58,
+    "emojis": [
+     "🚀",
+     "🎉",
+     "🙌",
+     "🐐"
+    ],
+    "url": "https://example.slack.com/archives/C01/p1"
+   },
+   {
+    "channel": "#general",
+    "date": "Apr 2",
+    "excerpt": "PSA: the coffee machine on 3 now has an API. Do not ask me how I know.",
+    "reactions": 97,
+    "replies": 41,
+    "emojis": [
+     "😂",
+     "☕",
+     "💀"
+    ],
+    "url": "https://example.slack.com/archives/C02/p2"
+   },
+   {
+    "channel": "#product",
+    "date": "Jun 11",
+    "excerpt": "Wrote up the one-page strategy for H2. TL;DR: fewer bets, bigger bets.",
+    "reactions": 76,
+    "replies": 33,
+    "emojis": [
+     "💯",
+     "🎯"
+    ],
+    "url": "https://example.slack.com/archives/C03/p3"
+   },
+   {
+    "channel": "#eng",
+    "date": "Feb 20",
+    "excerpt": "Shoutout to Hana for catching the timezone bug before it caught us.",
+    "reactions": 64,
+    "replies": 12,
+    "emojis": [
+     "🙏",
+     "🕵️"
+    ],
+    "url": "https://example.slack.com/archives/C04/p4"
+   },
+   {
+    "channel": "#design",
+    "date": "Oct 8",
+    "excerpt": "New empty states are in. Even our errors look good now.",
+    "reactions": 51,
+    "replies": 19,
+    "emojis": [
+     "✨",
+     "🎨"
+    ],
+    "url": "https://example.slack.com/archives/C05/p5"
+   }
+  ],
+  "source": "Your messages in public channels ranked by reactions + replies. Excerpts are your own words."
+ },
+ "longestThread": {
+  "channel": "#tailwind-arch",
+  "date": "Mar 9",
+  "replies": 214,
+  "participants": 17,
+  "myReplies": 38,
+  "topic": "Should the re-planner be event-driven or batch? (It became event-driven.)",
+  "url": "https://example.slack.com/archives/C06/p6",
+  "source": "Thread with the most replies that you replied in."
+ },
+ "chat": {
+  "topChannels": [
+   {
+    "name": "#tailwind-core",
+    "messages": 1840
+   },
+   {
+    "name": "#product",
+    "messages": 1120
+   },
+   {
+    "name": "#tailwind-launch",
+    "messages": 690
+   },
+   {
+    "name": "#eng",
+    "messages": 540
+   },
+   {
+    "name": "#design",
+    "messages": 410
+   }
+  ],
+  "emojiGiven": "🙏",
+  "emojiGivenCount": 1288,
+  "emojiReceived": "🔥",
+  "emojiReceivedCount": 904,
+  "source": "Slack search counts by channel; reactions from your messages."
+ },
+ "rhythm": {
+  "heatmap": [
+   [
+    0,
+    0,
+    0,
+    2,
+    2,
+    4,
+    5,
+    15,
+    29,
+    45,
+    61,
+    64,
+    55,
+    53,
+    52,
+    51,
+    42,
+    25,
+    10,
+    4,
+    4,
+    9,
+    14,
+    9
+   ],
+   [
+    2,
+    0,
+    1,
+    1,
+    0,
+    2,
+    6,
+    14,
+    27,
+    48,
+    61,
+    64,
+    55,
+    51,
+    51,
+    52,
+    40,
+    23,
+    11,
+    6,
+    5,
+    9,
+    14,
+    11
+   ],
+   [
+    1,
+    2,
+    0,
+    0,
+    2,
+    2,
+    4,
+    15,
+    29,
+    47,
+    59,
+    63,
+    55,
+    53,
+    52,
+    50,
+    41,
+    26,
+    10,
+    3,
+    4,
+    9,
+    14,
+    8
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    6,
+    13,
+    28,
+    45,
+    59,
+    61,
+    57,
+    52,
+    51,
+    51,
+    42,
+    23,
+    12,
+    4,
+    4,
+    11,
+    15,
+    10
+   ],
+   [
+    2,
+    2,
+    1,
+    2,
+    2,
+    3,
+    5,
+    14,
+    27,
+    45,
+    59,
+    63,
+    56,
+    51,
+    51,
+    52,
+    42,
+    25,
+    10,
+    4,
+    3,
+    9,
+    14,
+    9
+   ],
+   [
+    0,
+    2,
+    2,
+    1,
+    0,
+    3,
+    1,
+    2,
+    3,
+    6,
+    8,
+    8,
+    7,
+    7,
+    6,
+    6,
+    5,
+    4,
+    1,
+    0,
+    1,
+    1,
+    3,
+    2
+   ],
+   [
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    3,
+    2,
+    5,
+    7,
+    7,
+    9,
+    9,
+    7,
+    8,
+    8,
+    5,
+    4,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3
+   ]
+  ],
+  "peakHour": "10am",
+  "peakDay": "Tuesday",
+  "earliest": "5:41am",
+  "latest": "11:58pm",
+  "chronotype": "Mid-morning Sprinter",
+  "nightShare": 0.07,
+  "source": "Timestamps of your Slack messages, local time."
+ },
+ "meetings": {
+  "hours": 614,
+  "count": 1302,
+  "share": 0.36,
+  "longest": {
+   "title": "Tailwind 2.0 launch war room",
+   "hours": 6.5
+  },
+  "topSeries": {
+   "title": "Tailwind standup",
+   "count": 188
+  },
+  "meetingFreeDays": 21,
+  "busiestDay": "Wednesday",
+  "coAttendees": [
+   {
+    "name": "Priya Natarajan",
+    "count": 212
+   },
+   {
+    "name": "Theo Okafor",
+    "count": 201
+   },
+   {
+    "name": "Marcus Webb",
+    "count": 188
+   }
+  ],
+  "cities": [
+   "Denver",
+   "Seattle",
+   "New York",
+   "Dublin"
+  ],
+  "source": "Accepted calendar events; declined, OOO and all-day events excluded."
+ },
+ "code": {
+  "commits": 738,
+  "prsOpened": 181,
+  "prsMerged": 163,
+  "reviews": 412,
+  "streak": 23,
+  "languages": [
+   {
+    "name": "TypeScript",
+    "share": 0.52
+   },
+   {
+    "name": "Python",
+    "share": 0.29
+   },
+   {
+    "name": "SQL",
+    "share": 0.12
+   },
+   {
+    "name": "Other",
+    "share": 0.07
+   }
+  ],
+  "repos": [
+   {
+    "name": "tailwind-core",
+    "contributions": 402
+   },
+   {
+    "name": "gate-ops-ui",
+    "contributions": 188
+   },
+   {
+    "name": "forecast-api",
+    "contributions": 121
+   }
+  ],
+  "biggestPr": {
+   "title": "Event-driven re-planner",
+   "url": "https://github.com/example/tailwind/pull/1209",
+   "additions": 4120,
+   "deletions": 2876
+  },
+  "mostDiscussedPr": {
+   "title": "Rename everything to match the domain model",
+   "url": "https://github.com/example/tailwind/pull/988",
+   "comments": 96
+  },
+  "reviewBuddies": [
+   {
+    "name": "Priya Natarajan",
+    "count": 198
+   },
+   {
+    "name": "Hana Kimura",
+    "count": 121
+   },
+   {
+    "name": "Marcus Webb",
+    "count": 64
+   }
+  ],
+  "source": "GitHub REST: commits authored, PRs, reviews. Jan 1 to Dec 7."
+ },
+ "docs": {
+  "created": 64,
+  "edited": 238,
+  "comments": 511,
+  "mostEdited": {
+   "title": "Tailwind 2.0 PRD",
+   "url": "https://docs.google.com/document/d/example1",
+   "edits": 312
+  },
+  "mostCollaborative": {
+   "title": "H2 Strategy One-Pager",
+   "url": "https://docs.google.com/document/d/example2",
+   "collaborators": 23
+  },
+  "source": "Drive files you own or edited; comment counts from Drive."
+ },
+ "expenses": {
+  "currency": "$",
+  "priciestWeek": {
+   "label": "Week 41",
+   "dateRange": "Oct 5 to 9",
+   "total": 3480,
+   "reason": "Dublin customer summit trip"
+  },
+  "categories": [
+   {
+    "name": "Flights",
+    "total": 7920
+   },
+   {
+    "name": "Hotels",
+    "total": 5310
+   },
+   {
+    "name": "Meals",
+    "total": 1640
+   },
+   {
+    "name": "Ground transport",
+    "total": 890
+   },
+   {
+    "name": "Software",
+    "total": 610
+   }
+  ],
+  "trips": 7,
+  "source": "Your own card transactions only, rounded."
+ },
+ "badges": {
+  "items": [
+   {
+    "icon": "🚀",
+    "name": "Launch Captain",
+    "criterion": "Shipped a launch post with 100+ reactions",
+    "stat": "142 reactions",
+    "earned": true
+   },
+   {
+    "icon": "🧵",
+    "name": "Thread Whisperer",
+    "criterion": "Replied in a 200+ reply thread",
+    "stat": "214 replies",
+    "earned": true
+   },
+   {
+    "icon": "👀",
+    "name": "Review Royalty",
+    "criterion": "More reviews given than PRs opened",
+    "stat": "412 vs 181",
+    "earned": true
+   },
+   {
+    "icon": "🔥",
+    "name": "Streak Keeper",
+    "criterion": "20+ consecutive active days",
+    "stat": "23 days",
+    "earned": true
+   },
+   {
+    "icon": "🧳",
+    "name": "Road Warrior",
+    "criterion": "Worked from 4+ cities",
+    "stat": "4 cities",
+    "earned": true
+   },
+   {
+    "icon": "🙏",
+    "name": "Gratitude Machine",
+    "criterion": "1,000+ 🙏 reactions given",
+    "stat": "1,288",
+    "earned": true
+   },
+   {
+    "icon": "🧱",
+    "name": "Calendar Tetris",
+    "criterion": "A week with 40+ meetings",
+    "stat": "49 meetings",
+    "earned": true
+   },
+   {
+    "icon": "🦉",
+    "name": "Night Owl",
+    "criterion": "10% of messages after 9pm",
+    "stat": "7%",
+    "earned": false,
+    "progress": {
+     "current": 7,
+     "target": 10
+    }
+   },
+   {
+    "icon": "🛡️",
+    "name": "Focus Defender",
+    "criterion": "30 meeting-free days",
+    "stat": "21 days",
+    "earned": false,
+    "progress": {
+     "current": 21,
+     "target": 30
+    }
+   }
+  ],
+  "source": "Thresholds applied to the stats in this report."
+ },
+ "persona": {
+  "name": "The Launch Conductor",
+  "tagline": "You turn chaos into a run of show.",
+  "reasons": [
+   "2.4x your normal week during launch",
+   "214-reply thread, and you landed the decision",
+   "Top collaborator spans eng, design, data and field"
+  ]
+ },
+ "months": {
+  "items": [
+   {
+    "month": "Jan",
+    "highlight": "Kicked off Tailwind 2.0"
+   },
+   {
+    "month": "Feb",
+    "highlight": "Timezone bug, caught"
+   },
+   {
+    "month": "Mar",
+    "highlight": "The 214-reply thread"
+   },
+   {
+    "month": "Apr",
+    "highlight": "Coffee machine API discourse"
+   },
+   {
+    "month": "May",
+    "highlight": "Most productive week"
+   },
+   {
+    "month": "Jun",
+    "highlight": "H2 strategy one-pager"
+   },
+   {
+    "month": "Jul",
+    "highlight": "Gate Ops live at 6 airports"
+   },
+   {
+    "month": "Aug",
+    "highlight": "Seattle offsite"
+   },
+   {
+    "month": "Sep",
+    "highlight": "Tailwind 2.0 launch"
+   },
+   {
+    "month": "Oct",
+    "highlight": "Dublin summit"
+   },
+   {
+    "month": "Nov",
+    "highlight": "Forecast API hits 99.99%"
+   },
+   {
+    "month": "Dec",
+    "highlight": "You read this. Nice."
+   }
+  ]
+ },
+ "closing": {
+  "line": "Same time next year?"
+ }
+}
