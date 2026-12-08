@@ -10,7 +10,8 @@
   "window": "Jan 1 to Dec 7, 2026",
   "vibe": "celebratory",
   "generatedAt": "2026-12-08",
-  "generatedBy": "Sample data, totally made up"
+  "generatedBy": "Sample data, totally made up",
+  "showCompany": true
  },
  "brand": {
   "primary": "#5B3DF5",
@@ -19,7 +20,9 @@
   "dark": "#0E0A24",
   "light": "#F7F4FF",
   "fontDisplay": "Space Grotesk",
-  "fontBody": "Inter"
+  "fontBody": "Inter",
+  "logo": "sample-logo.svg",
+  "logoTheme": "dark"
  },
  "numbers": {
   "items": [

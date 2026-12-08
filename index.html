@@ -15,6 +15,14 @@
 .ms b{display:block;font-family:var(--fd);font-size:clamp(17px,2vw,24px);letter-spacing:-.02em;line-height:1.15;margin-top:2px}
 .ms span{display:block;font-size:13px;opacity:.8;margin-top:3px;line-height:1.3}
 .credit{text-align:center;margin-top:14px;font-size:12px;opacity:.5}
+#owner{position:fixed;top:14px;left:14px;z-index:60;font:600 12px var(--fb);padding:8px 12px;border-radius:999px;background:rgba(14,10,36,.55);border:1px solid rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(10px);max-width:calc(100vw - 130px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#owner~#ribbon,#owner+#ribbon{top:54px}
+.logo{display:inline-flex;align-items:center;border-radius:14px;padding:10px 14px}
+.logo.on-light{background:var(--light)}
+.logo.on-dark{background:var(--dark)}
+.logo img{display:block;height:34px;width:auto;max-width:220px;object-fit:contain}
+.logo.lg-share{padding:7px 10px;border-radius:10px}.logo.lg-share img{height:22px;max-width:150px}
+.wordmark{font-family:var(--fd);font-weight:700;letter-spacing:-.02em;font-size:18px}
 .credit a{text-decoration:none;border-bottom:1px solid currentColor}
 .credit a:hover{opacity:1}
 @media (max-width:860px){.tl.two{grid-template-columns:1fr}.tl.two:before{display:block}}
@@ -34,7 +42,8 @@
   "window": "Jan 1 to Dec 7, 2026",
   "vibe": "celebratory",
   "generatedAt": "2026-12-08",
-  "generatedBy": "Sample data, totally made up"
+  "generatedBy": "Sample data, totally made up",
+  "showCompany": true
  },
  "brand": {
   "primary": "#5B3DF5",
@@ -43,7 +52,9 @@
   "dark": "#0E0A24",
   "light": "#F7F4FF",
   "fontDisplay": "Space Grotesk",
-  "fontBody": "Inter"
+  "fontBody": "Inter",
+  "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgNjAiPjxwYXRoIGQ9Ik04IDQ0IEwzMCAxMiBMNDAgMzAgTDUyIDE4IEw0NiA0NCBaIiBmaWxsPSIjNUIzREY1Ii8+PGNpcmNsZSBjeD0iNDYiIGN5PSIxNCIgcj0iNSIgZmlsbD0iI0ZGNEY4QiIvPjx0ZXh0IHg9IjY0IiB5PSI0MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwRTBBMjQiIGxldHRlci1zcGFjaW5nPSItMC41Ij5LZXN0cmVsIExhYnM8L3RleHQ+PC9zdmc+Cg==",
+  "logoTheme": "dark"
  },
  "numbers": {
   "items": [
@@ -1478,11 +1489,13 @@ function build(D){
   const M=D.meta||{}, S=[];
   const add=(theme,html,source)=>S.push({theme,html,source});
   const first=M.firstName||(M.fullName||'').split(' ')[0]||'You';
+  const showCo=M.showCompany!==false&&!!M.company, BR=D.brand||{};
+  const logo=cls=>showCo&&BR.logo?`<span class="logo ${cls} ${BR.logoTheme==='light'?'on-dark':'on-light'}"><img src="${esc(BR.logo)}" alt="${esc(M.company)}"></span>`:'';
 
-  add('p',`<div class="eyebrow" data-a="up">${esc(M.company||'')} · ${esc(M.year||'')}</div>
+  add('p',`${logo('lg-cover')?`<div data-a="up" style="margin-bottom:22px">${logo('lg-cover')}</div>`:''}<div class="eyebrow" data-a="up">${showCo?esc(M.company)+' · ':''}${esc(M.year||'')}</div>
     <h1 data-a="blur">${esc(first)},<br>your <span class="hl">${esc(M.year||'')}</span>,<br>shipped.</h1>
-    <p class="lede" data-a="up">${esc(M.companyBlurb||'')} Here is what your year there looked like, in numbers, peaks and people.</p>
-    <div class="row" data-a="up"><span class="pill">${esc(M.window||'')}</span>${M.role?`<span class="pill">${esc(M.role)}</span>`:''}<span class="pill">Scroll ↓</span></div>`);
+    <p class="lede" data-a="up">${showCo?esc(M.companyBlurb||'')+' Here is what your year there looked like':'Here is what your year looked like'}, in numbers, peaks and people.</p>
+    <div class="row" data-a="up">${M.fullName?`<span class="pill">${esc(M.fullName)}</span>`:''}${M.role?`<span class="pill">${esc(M.role)}</span>`:''}<span class="pill">${esc(M.window||'')}</span><span class="pill">Scroll ↓</span></div>`);
 
   if(has(D.numbers)) add('dark',`<div class="eyebrow" data-a="up">The year in numbers</div><h2 data-a="left">${esc(D.numbers.kicker||'Your year, by the numbers.')}</h2>
     <div class="grid numgrid">${D.numbers.items.map(x=>`<div class="box" data-a="up"><div class="num hl">${cnt(x.value,x.prefix||'',x.suffix||'')}</div><div class="lbl">${esc(x.label)}</div></div>`).join('')}</div>`, D.numbers.source);
@@ -1585,7 +1598,7 @@ function build(D){
 
   // closing share card
   const nums=(D.numbers?.items||[]).slice(0,4);
-  add('dark',`<div class="share" data-a="scale"><div><div class="eyebrow" style="opacity:.9;margin-bottom:10px">Shipped · ${esc(M.company||'')}</div><div class="disp" style="font-size:clamp(46px,10vw,76px);font-weight:700">${esc(M.year||'')}</div><div style="font-weight:600;margin-top:8px">${esc(M.fullName||first)}</div></div>
+  add('dark',`<div class="share" data-a="scale"><div>${logo('lg-share')?`<div style="margin-bottom:14px">${logo('lg-share')}</div>`:''}<div class="eyebrow" style="opacity:.9;margin-bottom:10px">Shipped${showCo?' · '+esc(M.company):''}</div><div class="disp" style="font-size:clamp(46px,10vw,76px);font-weight:700">${esc(M.year||'')}</div><div style="font-weight:600;margin-top:8px">${esc(M.fullName||first)}</div></div>
     ${D.persona?`<div><div style="font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.1em">Persona</div><div class="disp" style="font-size:clamp(24px,5vw,34px);font-weight:700;margin-top:4px">${esc(D.persona.name)}</div></div>`:''}
     <div class="sg">${nums.map(x=>`<div><b>${esc(x.prefix||'')}${nf(x.value)}${esc(x.suffix||'')}</b><span>${esc(x.label)}</span></div>`).join('')}</div>
     <div class="sg">${D.projects?`<div><span>Top project</span><b style="font-size:18px" data-p>${esc(D.projects.items[0].name)}</b></div>`:''}${D.people?`<div><span>Work bestie</span><b style="font-size:18px" data-p>${esc(D.people.items[0].name)}</b></div>`:''}</div>
@@ -1606,7 +1619,7 @@ function render(D){
   R.setProperty('--fd',`'${B.fontDisplay}', system-ui, sans-serif`);R.setProperty('--fb',`'${B.fontBody}', system-ui, sans-serif`);
   const slug=f=>f.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-');
   [...new Set([B.fontDisplay,B.fontBody])].forEach(f=>[400,500,600,700].forEach(w=>{const id='ff-'+slug(f)+w;if(document.getElementById(id))return;const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href=`https://cdn.jsdelivr.net/npm/@fontsource/${slug(f)}@5/${w}.css`;document.head.appendChild(l)}));
-  document.title=`${D.meta?.firstName||''} ${D.meta?.year||''}, shipped`.trim();
+  document.title=`${D.meta?.fullName||D.meta?.firstName||''}: ${D.meta?.year||''}, shipped`.replace(/^: /,'');
 
   const themes={p:B.primary,a:B.accent,a2:B.accent2,dark:B.dark,light:B.light};
   const S=build(D);
@@ -1619,7 +1632,10 @@ function render(D){
   }).join('');
   app.querySelectorAll('.inner').forEach(inner=>inner.querySelectorAll('[data-a]').forEach((el,i)=>el.style.setProperty('--i',i)));
   document.getElementById('ribbon')?.remove();
+  document.getElementById('owner')?.remove();
+  if(D.meta?.fullName){const o=document.createElement('div');o.id='owner';o.textContent=`${D.meta.fullName} · ${D.meta.year||''} shipped`;document.body.appendChild(o)}
   if(D.meta?.isSample){const r=document.createElement('div');r.id='ribbon';r.textContent='Sample data · made up';document.body.appendChild(r)}
+  app.querySelectorAll('.logo img').forEach(img=>img.addEventListener('error',()=>{const w=document.createElement('span');w.className='wordmark';w.textContent=img.alt;img.parentNode.replaceWith(w)}));
 
   const dots=document.getElementById('dots');dots.innerHTML=S.map((_,i)=>`<button aria-label="Go to card ${i+1}" data-i="${i}"></button>`).join('');
   dots.onclick=e=>{const i=e.target.dataset.i;if(i!=null)document.getElementById('s'+i).scrollIntoView()};

@@ -5,7 +5,7 @@ Standard library only.
   python3 build.py data.json "Shipped.html"        # check + build (fix any WARN lines, then rebuild)
   python3 build.py --extract Shipped.html data.json  # pull the data back out of a built page
 """
-import json, os, re, sys, urllib.request
+import base64, json, os, re, struct, sys, urllib.request
 
 RAW = "https://raw.githubusercontent.com/Aakash282/shipped/main/template.html"
 TAG = re.compile(r'(<script id="shipped-data" type="application/json">)(.*?)(</script>)', re.S)
@@ -23,10 +23,48 @@ def contrast(a, b):
     return (x + 0.05) / (y + 0.05)
 
 
+def embed_logo(d, base):
+    """Turn brand.logo (local path or https URL) into a data: URI so the page works offline.
+    Drops it (page then shows the company name) if it can't be fetched or has no transparent background."""
+    b = d.get("brand") or {}
+    src = b.get("logo")
+    if not src or str(src).startswith("data:"):
+        return []
+    try:
+        if re.match(r"https?://", src):
+            req = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=10) as r:
+                raw, ctype = r.read(400_001), r.headers.get_content_type()
+        else:
+            path = src if os.path.isabs(src) else os.path.join(base, src)
+            raw = open(path, "rb").read()
+            ctype = {".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp"}.get(os.path.splitext(path)[1].lower(), "")
+    except Exception as e:
+        b.pop("logo", None)
+        return [f"logo could not be loaded ({e.__class__.__name__}); showing the company name instead"]
+    if raw.lstrip()[:5] in (b"<svg ", b"<?xml") or b"<svg" in raw[:400]:
+        ctype = "image/svg+xml"
+    if len(raw) > 400_000:
+        b.pop("logo", None)
+        return ["logo is over 400 KB; use a smaller SVG or PNG (showing the company name instead)"]
+    if ctype == "image/png":
+        has_alpha = raw[25:26] in (b"\x04", b"\x06") or b"tRNS" in raw[:4096]
+        if not has_alpha:
+            b.pop("logo", None)
+            return ["logo PNG has no transparent background; showing the company name instead"]
+    elif ctype not in ("image/svg+xml", "image/webp"):
+        b.pop("logo", None)
+        return [f"logo type '{ctype or 'unknown'}' can't be transparent (use SVG or PNG); showing the company name instead"]
+    b["logo"] = f"data:{ctype};base64," + base64.b64encode(raw).decode()
+    return []
+
+
 def check(d):
     w = []
     if not isinstance(d.get("meta"), dict):
         w.append("meta is missing")
+    elif not (d["meta"].get("fullName") or "").strip():
+        w.append("meta.fullName is missing; the page must show whose it is")
     b = d.get("brand") or {}
     cols = {k: b[k] for k in ("primary", "accent", "accent2", "dark", "light") if k in b}
     for k, v in cols.items():
@@ -87,7 +125,7 @@ def main(a):
         sys.exit(__doc__)
     data = json.load(open(a[0], encoding="utf-8"))
     out = a[1] if len(a) > 1 else "Shipped.html"
-    for line in check(data):
+    for line in embed_logo(data, os.path.dirname(os.path.abspath(a[0]))) + check(data):
         print("WARN", line)
     local = os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.html")
     tpl = open(local, encoding="utf-8").read() if os.path.exists(local) else urllib.request.urlopen(RAW).read().decode("utf-8")

@@ -9,7 +9,7 @@ The design work is done once, here. The agent only collects data and fills in a 
 ## How to use it
 
 1. In Claude (or another agent with code execution), connect your work tools: Slack, email, calendar, GitHub, docs, and optionally Ramp or Expensify.
-2. Paste [`PROMPT.md`](PROMPT.md) (everything below its line) and answer its six quick questions (sources, time window, depth, tone, anything off-limits, must-catch moments).
+2. Paste [`PROMPT.md`](PROMPT.md) (everything below its line) and answer its seven quick questions (sources, time window, depth, tone, anything off-limits, must-catch moments, whether to show your company).
 3. You get back a finished page, `Shipped.html`, then tune it as many times as you like ("drop that channel", "add the offsite").
 4. No code tools in your chat? The agent hands you a two-line message to paste into Claude Code or another coding agent, which adds your commits, PRs, and CI/CD stats from [`CODE_PROMPT.md`](CODE_PROMPT.md).
 
@@ -24,6 +24,7 @@ Requires code execution (in Claude: "Code execution and file creation" turned on
 | `template.html` | The finished page with an empty data slot. All styling and animation is inline; nothing to install. |
 | `index.html` | The template with `sample-data.json` baked in (the demo). |
 | `sample-data.json` | A fully made-up example (Jordan Rivera at "Kestrel Labs"). |
+| `sample-logo.svg` | The made-up Kestrel Labs logo used by the sample. |
 | `SCHEMA.md` | Compact field reference the agent reads. |
 | `build.py` | Checks the data (units, colors, lengths, em dashes), drops it into the template, and can extract it back out. Python standard library only. |
 | `PROMPT.md` | The agent prompt: fixed intake, privacy guardrails, three-layer collection (counts, attention-weighted reading, moments sweep), brand pass, build, tuning loop. |
@@ -32,7 +33,8 @@ Requires code execution (in Claude: "Code execution and file creation" turned on
 
 - 22 full-screen cards: cover, year in numbers, busiest and most productive weeks (with weekly charts), top project and top 5, work bestie and top 5, rising connection (who you talk to far more now than in January), greatest-hit messages, longest thread, top channels and emoji, day-by-hour heatmap, meetings, code and CI/CD, docs, priciest week, badge wall, persona reveal, the big-moments timeline (launches, releases, company events), month-by-month highlights, and a 9:16 screenshot card.
 - Scroll-snap with staggered reveals, count-up numbers, growing bars and donuts, drifting shapes. Respects `prefers-reduced-motion`.
-- Brand-aware: five colors and two Google Fonts in `brand`, found from your brand docs or the web. Text colors are picked per card, and backgrounds are nudged darker or lighter until text passes contrast standards.
+- Your name is on every card (a small label, plus the cover and closing card), so a shared screenshot always shows whose it is.
+- Brand-aware: five colors, two Google Fonts and the company logo (transparent SVG or PNG, embedded in the page), found from your brand docs or the web. No usable logo means the company name is shown instead, and you can choose to hide the company entirely. Text colors are picked per card, and backgrounds are nudged darker or lighter until text passes contrast standards.
 - Any section left out of the JSON simply disappears.
 - **Privacy** toggle blurs names, excerpts and links for screen sharing.
 - Keyboard navigation (arrows, space), progress bar, nav dots.

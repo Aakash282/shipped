@@ -57,7 +57,7 @@ Then, silently: list which tools you actually have (chat, email, calendar, docs,
 
 ## 3. Intake: ask exactly these questions
 
-Ask all six in one go, worded as below, in this order. Use your multiple-choice question tool if you have one (split across cards if it allows only a few questions per card). Pre-select the defaults. Don't add, drop, or reword questions, and don't ask anything else before building, except the one plain-sentence stop in step 2.
+Ask all seven in one go, worded as below, in this order. Use your multiple-choice question tool if you have one (split across cards if it allows only a few questions per card). Pre-select the defaults. Don't add, drop, or reword questions, and don't ask anything else before building, except the one plain-sentence stop in step 2.
 
 1. **Which sources should I use?** (multi-select) One option per tool you found in step 2, all pre-selected except expenses. List tools I could connect but haven't as "(not connected)" so I know what's missing.
 2. **What time window?** This year so far (default) · Last 12 months · Something else (type it)
@@ -65,8 +65,9 @@ Ask all six in one go, worded as below, in this order. Use your multiple-choice 
 4. **What tone?** Celebratory (default) · Light roast · Deadpan corporate
 5. **Anything off-limits?** Channels, projects, people, or topics to leave out. (optional, free text)
 6. **Any big moments I must catch?** Launches, releases, events, wins. (optional, free text)
+7. **Show your company on the page?** Name and logo (default) · Name only · Neither, keep it about me
 
-If I don't answer within the conversation, use the defaults. Then show me a short **Run settings** summary (sources, window, depth, tone, exclusions, must-catch moments), save it as `run.json`, and start right away. Every later step follows `run.json`.
+If I don't answer within the conversation, use the defaults. Then show me a short **Run settings** summary (the name that will appear on the page, sources, window, depth, tone, exclusions, must-catch moments, company display), save it as `run.json`, and start right away. Every later step follows `run.json`.
 
 Budgets by depth (tool calls are a ceiling, not a target):
 
@@ -115,6 +116,8 @@ Keep a candidate only if it's in my window and corroborated by at least two sign
 - `badges`: 6 to 12 earned from real thresholds (e.g. Night Owl, Reaction Magnet, Review Royalty, Streak Keeper, Road Warrior, Focus Defender, Thread Whisperer, Launch Captain; invent ones that fit), plus 2 or 3 locked ones with `progress`.
 - `persona`: one archetype name, a one-line tagline, and three reasons backed by stats.
 - **Units:** percentages are whole numbers with `"suffix": "%"`; money gets a currency `prefix`; hours say "hours" in the label.
+- **Whose page this is:** `meta.fullName` must be my name as my company directory shows it (and `meta.firstName`). It appears on the cover, the closing card, the browser tab, and a small label on every card, so any screenshot shows whose it is.
+- **Company display (question 7):** set `meta.showCompany` to false for "Neither", and then leave the company name, `companyBlurb`, and logo out of all copy. For "Name only", leave `brand.logo` out.
 - **Copy:** in the tone I picked, second person, short, witty and kind. No em dashes. Set `meta.isSample` to false and give every section a `source` line.
 
 ## 6. Brand and design pass
@@ -123,8 +126,12 @@ Keep a candidate only if it's in my window and corroborated by at least two sign
 2. If that finds nothing clear, do one or two web searches (`<company> brand guidelines`, `<company> press kit`) and fetch the best result or the company homepage to pull hex colors and fonts. Also write a one-line `companyBlurb`.
 3. Map what you find: `primary` = main brand color, `accent` = the most vivid secondary color, `accent2` = a third color clearly different from both, `dark` = the brand's near-black, `light` = its near-white. Fonts must be Google Fonts. If the brand font isn't one, use the closest Google Font (e.g. a geometric sans becomes Space Grotesk or Inter).
 4. If you find nothing reliable, leave `brand` out; the defaults are designed to look good.
+5. **Logo** (only if I chose "Name and logo"). Find the official logo with a transparent background: SVG first, otherwise a PNG with transparency. Prefer the horizontal version (mark plus name), in full color or dark, because it sits on a light chip; if only a white version exists, set `brand.logoTheme` to `"light"`.
+   - In my docs: search titles containing "logo" with an SVG or PNG file type. Download one only if it's under about 200 KB, save it in your sandbox, and set `brand.logo` to that file's path.
+   - Otherwise on the web: the company's brand or press page, the logo file in its homepage header, or Wikimedia Commons. Set `brand.logo` to the direct https link to the file.
+   - Try at most three candidates. Never use a JPG, a screenshot, or a watermarked image. `build.py` embeds the logo in the page; if it can't load it or it has no transparent background, it drops it and the page shows the company name instead, which is fine.
 
-Readability is enforced twice: `build.py` warns when colors are too similar, not dark or light enough, or numbers are missing units; and the page itself darkens or lightens any card background until text meets contrast standards. If `build.py` prints `WARN` lines, fix the data and rebuild until it prints none, or only the mid-tone note.
+Readability is enforced twice: `build.py` warns when colors are too similar, the logo isn't usable, my name is missing, not dark or light enough, or numbers are missing units; and the page itself darkens or lightens any card background until text meets contrast standards. If `build.py` prints `WARN` lines, fix the data and rebuild until it prints none, or only the mid-tone note.
 
 ## 7. Build
 

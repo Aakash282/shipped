@@ -4,11 +4,14 @@ One JSON object. Only `meta` is required. **Units are never implied: percentages
 
 ```jsonc
 {
-  "meta": { "year": 2026, "firstName": "", "fullName": "", "role": "", "company": "",
+  "meta": { "year": 2026, "firstName": "", "fullName": "REQUIRED: shown on every card", "role": "", "company": "",
+            "showCompany": true,                       // false hides company name, blurb and logo everywhere
             "companyBlurb": "one sentence on what the company does", "window": "Jan 1 to Dec 7, 2026",
             "isSample": false },                       // isSample:true shows a "Sample data" ribbon
   "brand": { "primary": "#hex", "accent": "#hex", "accent2": "#hex", "dark": "#hex", "light": "#hex",
-             "fontDisplay": "Google Font name", "fontBody": "Google Font name" },   // card text colors are auto-picked for contrast
+             "fontDisplay": "Google Font name", "fontBody": "Google Font name",
+             "logo": "path/to/logo.svg or https://...", "logoTheme": "dark" },  // SVG or transparent PNG; "light" = white logo
+             // card text colors are auto-picked for contrast; build.py embeds the logo or drops it (then the name shows)
   "numbers": { "kicker": "headline", "items": [ { "label": "", "value": 0, "prefix": "", "suffix": "" } ] },  // 3 to 6 items; first 4 also go on the closing card
   "weekly": { "labels": ["W01", "..."], "busy": [0], "productive": [0] },  // per-week composite scores, same length as labels
   "busiestWeek":    { "index": 0, "label": "Week 38", "dateRange": "Sep 14 to 18", "multiple": 2.4, "caption": "",
