@@ -1604,7 +1604,7 @@ function build(D){
     ${D.persona?`<div><div style="font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.1em">Persona</div><div class="disp" style="font-size:clamp(24px,5vw,34px);font-weight:700;margin-top:4px">${esc(D.persona.name)}</div></div>`:''}
     <div class="sg">${nums.map(x=>`<div><b>${esc(x.prefix||'')}${nf(x.value)}${esc(x.suffix||'')}</b><span>${esc(x.label)}</span></div>`).join('')}</div>
     <div class="sg">${D.projects?`<div><span>Top project</span><b style="font-size:18px" data-p>${esc(D.projects.items[0].name)}</b></div>`:''}${D.people?`<div><span>Work bestie</span><b style="font-size:18px" data-p>${esc(D.people.items[0].name)}</b></div>`:''}</div>
-    <div>${D.badges?`<div style="font-size:30px;letter-spacing:4px">${D.badges.items.filter(b=>b.earned).slice(0,6).map(b=>esc(b.icon)).join('')}</div>`:''}<div class="credit">Copy the prompt to make your own: <a href="${PROMPT_URL}" target="_blank" rel="noopener">${esc(PROMPT_LABEL)}</a></div></div></div>
+    <div>${D.badges?`<div style="font-size:30px;letter-spacing:4px">${D.badges.items.filter(b=>b.earned).slice(0,6).map(b=>esc(b.icon)).join('')}</div>`:''}<div class="credit">Make yours with one prompt: <a href="${PROMPT_URL}" target="_blank" rel="noopener">${esc(PROMPT_LABEL)}</a></div></div></div>
     <p class="lede" data-a="up" style="text-align:center;margin:24px auto 0;font-size:16px">${esc(D.closing?.line||'Same time next year?')} Screenshot the card. Review before sharing.</p>`);
 
   return S;
