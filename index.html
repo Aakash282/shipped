@@ -54,9 +54,15 @@ section{padding:clamp(56px,8vw,100px) 0}
 .ticks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:13px;opacity:.85}
 .more{display:inline-block;margin-top:14px;font-size:14px;opacity:.9;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
 .split{display:inline-flex}.split .copy{border-radius:999px 0 0 999px;padding-right:18px}.split .caret{border-radius:0 999px 999px 0;padding:16px 16px 16px 12px;border-left:1.5px solid rgba(14,10,36,.22);font-size:15px}
-.split .caret[aria-expanded="true"]{background:#fff}
-.tray{margin-top:14px;max-width:520px;background:rgba(14,10,36,.72);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:8px;backdrop-filter:blur(14px);box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
-.tray[hidden]{display:none}
+.split .caret span{display:inline-block;transition:transform .45s var(--ease)}
+.split .caret[aria-expanded="true"] span{transform:rotate(180deg)}
+.tray{display:grid;grid-template-rows:0fr;max-width:520px;opacity:0;transform:translateY(-8px);transition:grid-template-rows .5s var(--ease),opacity .3s ease,transform .5s var(--ease)}
+.tray.open{grid-template-rows:1fr;opacity:1;transform:none}
+.tray>.clip{overflow:hidden;min-height:0}
+.panel{margin-top:14px;background:rgba(14,10,36,.72);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:8px;backdrop-filter:blur(14px)}
+.tray .opt{opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .45s var(--ease),background .2s}
+.tray.open .opt{opacity:1;transform:none}
+.tray.open .opt:nth-child(2){transition-delay:.06s}.tray.open .opt:nth-child(3){transition-delay:.12s}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 12px 12px 14px;border-radius:16px}
 .opt:hover{background:rgba(255,255,255,.07)}
 .opt b{display:block;font:600 16px var(--fd);letter-spacing:-.01em}
@@ -159,15 +165,15 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
       <h1>Your year at work, <em>shipped.</em></h1>
       <p class="lede">Paste one prompt into the AI tool you use at work. It works with whatever your AI is already connected to, like Slack or Teams, email, calendar and docs, and hands you back a page like this one.</p>
       <div class="ctas">
-        <div class="split"><button class="btn primary copy">Copy the prompt</button><button class="btn primary caret" id="trayBtn" aria-expanded="false" aria-controls="tray" aria-label="More ways to run it">▾</button></div>
+        <div class="split"><button class="btn primary copy">Copy the prompt</button><button class="btn primary caret" id="trayBtn" aria-expanded="false" aria-controls="tray" aria-label="More ways to run it"><span>▾</span></button></div>
         <a class="btn ghost" href="demo.html" target="_blank" rel="noopener">Open the demo ↗</a>
       </div>
-      <div class="tray" id="tray" hidden>
+      <div class="tray" id="tray" inert><div class="clip"><div class="panel">
         <div class="opt"><div><b>Auto-pull template <i>Simplest</i></b><span>Your AI fetches the template from GitHub, locked to one reviewed version.</span></div><button class="btn mini copy" data-src="PROMPT.md">Copy</button></div>
         <div class="opt"><div><b>Review the template first</b><span>Download the kit, look it over, attach it to your chat. Nothing is fetched.</span></div><span class="two"><a class="btn mini alt" href="shipped-kit.zip" download>Get kit</a><button class="btn mini copy" data-src="PROMPT-KIT.md">Copy</button></span></div>
         <div class="opt"><div><b>Let your AI build it</b><span>Zero downloads. Your AI writes the page itself. Simpler look.</span></div><button class="btn mini copy" data-src="PROMPT-SOLO.md">Copy</button></div>
         <div class="foot"><a href="#ways">Compare the options ↓</a><a href="https://github.com/Aakash282/shipped/fork" target="_blank" rel="noopener">Fork the repo for your own review ↗</a></div>
-      </div>
+      </div></div></div>
       <div class="note" aria-live="polite"></div>
       <div class="ticks"><span>Free</span><span>Open source</span><span>Read-only</span><span>No sign-up</span></div>
     </div>
@@ -290,8 +296,8 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
     const ok=await put(t);flash(btn,ok?'Copied ✓':'Copy failed');
     if(note)note.textContent=ok?NEXT[src]:'Copy failed. Use "Read the auto-pull prompt" and copy it by hand.'}));
   const tb=document.getElementById('trayBtn'),tray=document.getElementById('tray');
-  const setTray=o=>{tray.hidden=!o;tb.setAttribute('aria-expanded',o)};
-  tb.addEventListener('click',()=>setTray(tray.hidden));
+  const setTray=o=>{tray.classList.toggle('open',o);tray.inert=!o;tb.setAttribute('aria-expanded',o)};
+  tb.addEventListener('click',()=>setTray(!tray.classList.contains('open')));
   addEventListener('keydown',e=>{if(e.key==='Escape')setTray(false)});
   tray.querySelector('a[href="#ways"]').addEventListener('click',()=>setTray(false));
   const sh=document.getElementById('share');
