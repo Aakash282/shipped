@@ -1,6 +1,6 @@
 # Shipped code add-on (for coding agents)
 
-You are adding code and CI/CD stats to an existing Shipped page: a year-in-review HTML file the user already made with a chat agent. Work in the user's terminal, where they're signed in to GitHub (`gh`) or their git host. Keep it short and quiet; the user may not be technical.
+You are adding code and CI/CD stats to an existing Shipped page: a year-in-review HTML file the user already made with a chat agent that couldn't reach their code tools. (Coding agents running the main prompt use steps 3 to 5 below directly, in the same run.) Work in the user's terminal, where they're signed in to GitHub (`gh`) or their git host. Keep it short and quiet; the user may not be technical.
 
 ## Rules
 

@@ -27,21 +27,23 @@ Skip entirely any channel, label, folder, repo, or event whose name suggests tho
 
 ## 1. Working method (how to stay accurate without drowning)
 
-- **Your context window is a limited budget.** Treat it like one. The more raw tool output you pile up, the worse your recall gets.
+- **Your context window is a limited budget.** Treat it like one. The more raw tool output you pile up, the worse your recall gets. Ask for small pages (about 30 messages per read), turn off extras like message blocks and surrounding context, and if you can't use sub-agents, keep the depth budgets below as a hard limit.
 - **Keep a ledger.** In your sandbox, keep `ledger.md` with these headings: Counts, People, Threads, Docs, Meetings, Moments, Themes, Notes. After every tool result, write the distilled facts there in one line each (date, what, signal strength, link) and move on. Later steps read the ledger, not old tool results.
-- **Metadata first, content second.** Count with search totals and metadata. Read content only for the items the attention ranking picks (step 4).
+- **Metadata first, content second.** Count with totals where a tool gives them. Where it doesn't (Slack search, for one, returns no totals), count from history reads or estimate from the fixed samples in the chat plan. Read content only for the items the attention ranking picks (step 4).
 - **What I chose to write beats what I was invited to.** Chat is the strongest signal of where my attention went, so it carries the most weight for people, projects, and moments. Meetings count by participation, not invitations, and recurring ones are capped (step 5). Ignore bots, integrations, and automated senders (Jira, GitHub, calendar, HR, or expense notifications), newsletters, focus blocks, holds, OOO events, and broadcast meetings larger than 50 people.
-- **Slice by time.** Query month by month with date filters. When a tool pages results, follow the next-page token until it comes back empty. Never treat a first page (often 100 items) as the whole set.
+- **Slice by time.** Query month by month with date filters (chat follows its own sampling plan in step 4). When a tool pages results, follow the next-page token until it comes back empty. Never treat a first page (often 100 items) as the whole set.
 - **Parallelize across services, never within one.** Calls to different services (say, chat and calendar) can run together; calls to the same service go one at a time. If you can spawn sub-agents, give each one a source (chat, docs, calendar and email, meetings, code). Each sub-agent gets Section 0 word for word, the run settings, its budget, and the ledger format, and returns only ledger lines.
 - **Two strikes.** If a source fails twice for any reason other than rate limits, note it in the ledger and move on.
 - **Be a polite neighbor: never slow down my tools or my coworkers'.** Many work connectors share one rate limit across everyone at the company using the same AI app, and some have daily caps. So:
-  - Make at most about 10 calls per minute to any single service (Slack, Teams, Google, Microsoft 365, Zoom), and pause briefly between calls to the same one.
+  - Pace yourself per service (Slack, Teams, Google, Microsoft 365, Zoom): at most about 8 searches per minute, and at most about 20 reads per minute (reading a channel, DM, thread, or file). Pause briefly between calls to the same service.
   - If a call comes back rate-limited (a "429", "too many requests", "rate limited", or "retry after" message), stop calling that service. Wait as long as it says, or 60 seconds if it doesn't say, then try once more. Double the wait each time it happens again. After the third time, stop using that source for this run, mark its numbers "est." from what you already have, and tell me at the end.
-  - Never bulk-export, mirror, or page through every message or file. Use search totals for counts and read only what the attention ranking picks.
+  - Never bulk-export, mirror, or page through every message or file. Use totals where a tool gives them, the fixed samples where it doesn't, and read only what the attention ranking picks.
   - Respect each tool's per-source cap in the depth table below, even if the total budget has room left.
 - **Don't narrate** while working. One short status line per phase is plenty.
 
 ## 2. Setup check (before anything else)
+
+**If you're a coding agent on my computer** (Claude Code, Codex, Cursor, Antigravity, or similar), your terminal is the sandbox and this whole prompt runs in one go, code stats included. Clone into a temporary folder (for example `/tmp/shipped`) and adjust the paths below. Use whatever work connectors you have (MCP servers for Slack, Teams, Google, Microsoft 365, Zoom) the same way a chat assistant would. Never change my repos or files; write only inside that temporary folder, plus the final page.
 
 In your code sandbox, run:
 
@@ -56,11 +58,11 @@ If that fails, try in order:
 
 Then read `shipped/SCHEMA.md` (short). Open `shipped/sample-data.json` only if something in the schema is unclear.
 
-Then, silently: list which tools you actually have, whatever the vendor: chat (Slack, Microsoft Teams, Zoom Team Chat), email (Gmail, Outlook), calendar (Google Calendar, Outlook), meetings (Zoom, Teams meetings), docs (Google Drive, OneDrive, SharePoint, Notion, Confluence), code, expenses, and memory or past chats. Then and work out my name, email, chat user ID, and code handle.
+Then, silently: list which tools you actually have, whatever the vendor: chat (Slack, Microsoft Teams, Zoom Team Chat), email (Gmail, Outlook), calendar (Google Calendar, Outlook), meetings (Zoom, Teams meetings), docs (Google Drive, OneDrive, SharePoint, Notion, Confluence), code, expenses, and memory or past chats. Then work out my name, email, chat user ID, and code handle.
 
 ## 2b. Start from what you already know about me (silently, before the questions)
 
-You probably already have context on me: saved memories, custom instructions, project notes, past conversations you can search, and files I've shared with you. That's the cheapest and best starting point, so mine it first, before any work-tool calls:
+You probably already have context on me: saved memories, custom instructions, project notes, past conversations you can search, files I've shared with you, and (in a coding agent) instruction files like CLAUDE.md or AGENTS.md and my recent repos. That's the cheapest and best starting point, so mine it first, before any work-tool calls:
 
 - Pull out my role and team; the projects, products, initiatives, and codenames I've worked on; the people I work with most and what they do; launches, releases, events, and wins I've mentioned, with dates where you have them; recurring meetings; and the internal terms I use.
 - Write them to the ledger under a **Known** heading, tagged "from memory".
@@ -89,17 +91,19 @@ Budgets by depth (tool calls are a ceiling, not a target):
 
 | | Quick | Standard | Deep |
 |---|---|---|---|
-| Tool calls, ceiling | 80 | 200 | 400 |
-| Chat threads read | 20 | 60 | 150 |
-| DM / group DM partners skimmed | 3 | 8 | 15 |
+| Tool calls, ceiling | 100 | 250 | 500 |
+| Chat sample days per month (step 4, chat plan 1) | 1 | 2 | 4 |
+| Chat channels read in depth | 4 | 8 | 15 |
+| Chat threads read | 10 | 25 | 60 |
+| DM and group-DM partners read | 4 | 8 | 15 |
 | Docs read | 10 | 30 | 75 |
 | Company-wide announcement emails read | 5 | 15 | 30 |
 | Meeting recordings or AI summaries read | 3 | 10 | 25 |
-| Calls to any one service, ceiling | 25 | 60 | 120 |
+| Calls to any one service, ceiling | 40 | 110 | 220 |
 
 ## 4. Collect in three layers
 
-**Layer A: complete counts (cheap, never sampled unless impossible).** For every selected source, get month-by-month (or ISO-week) totals from search counts or metadata-only listings, paging to the end.
+**Layer A: counts.** For every selected source, get month-by-month (or ISO-week) totals: from a tool's totals where it gives them, otherwise from metadata-only listings paged to the end. Chat is the exception: follow the chat plan's samples and reads below, because paging every message would jam the tools.
 
 **Layer B: attention sample (what to read).** Rank items by attention signals: replies, reactions, participants, how often I came back, edits, comments, collaborators, meeting size and recurrence. Then read within the depth budget, stratified so every month gets at least 1/12 of the budget, and spend the rest on the highest-attention items overall. For each item read, write one ledger line: date, what it was about, which project, the signal, and a link. This is how you learn what actually happened, not just how much.
 
@@ -114,26 +118,27 @@ Keep a candidate only if it's in my window and corroborated by at least two sign
 
 **Per source:**
 
-- **Chat (Slack, Microsoft Teams, or Zoom Team Chat). This is the richest source, so fetch it in this order:**
-  1. *Monthly totals:* my messages sent per month (one count query each). Split into weeks only for the busiest month and its neighbors.
-  2. *One sample, reused three ways:* pull my own messages for two sample weeks per month, with metadata and the text snippets the search already returns. From that one pull: (a) the send-time heatmap, (b) the candidate list of channels, DMs, and group DMs I actually use, and (c) a one-line theme per conversation, written to the ledger. Don't fetch the same messages again later.
-  3. *Candidates:* merge (b) with the people from step 2b and the frequent calendar co-attendees, then keep the top 25 people and top 15 channels.
-  4. *Counts per candidate:* one count query each for messages exchanged with each person (both directions, DMs plus small group DMs of 8 or fewer) and for my messages per channel. For the 15 strongest people, add two more counts each (the first three months and the last three) for the rising connection. Fetch a full monthly series only for the winner.
-  5. *Reading:* threads I took part in, ranked by replies plus reactions and spread across months; my most-reacted public messages; top posts in announcement channels. Skim DMs and group DMs with my top 8 partners in one early and one late month, for themes only.
+- **Chat (Slack, Microsoft Teams, or Zoom Team Chat). The richest source and the easiest to jam, so follow this plan exactly.** The tools shape it: Slack's search returns at most 20 results per call, gives no total count, searches only public channels unless you use the search that covers private channels and DMs, and allows only about 10 searches per minute per user. Reading a channel, DM, or thread is cheaper (about 50 per minute) and shows reply counts and reactions. So search to *find* things, and read to *count* and to see *what happened*. Teams and Zoom work the same way through their channel, chat, and reply tools.
+  1. *Find my conversations.* Search my own messages across all conversation types (public and private channels, DMs, group DMs) on fixed sample days: the first Tuesday and third Thursday of each month (Quick: just the first Tuesday; Deep: also the second Wednesday and fourth Monday). If a sample day was a holiday or I was off, use the next working day. Page each day to the end. If the search ignores an author filter like `from:me`, filter by author yourself. From these results take: my send times (heatmap), the channels and DMs I post in, a one-line theme per conversation, and messages per sampled day.
+  2. *Estimate volume honestly.* My messages per month = average per sampled day × working days in the month. Mark these "est." and say how in `source`.
+  3. *Read where the action is: channels.* Choose channels by how often I posted in the samples, channels named for **Known** projects (step 2b), and announcement-type channels (names containing announce, general, all, company, launch, release, ship, wins, news). For each chosen channel, read its history in four quarterly windows, one page of about 30 top-level messages per window. If the read tool can't start from a date, don't page backward through the whole channel; instead run one search per quarter scoped to that channel (for example `in:#channel` with `after:` and `before:`). For each message keep only the author, date, reply count, reaction count, top emojis, permalink, and a one-line gist. Keep full text only for my own greatest-hit candidates.
+  4. *Threads.* From those reads and my samples, rank threads by replies + reactions, prefer the ones I replied in, and read the top ones within budget (up to about 30 replies each) to learn what was decided, launched, or celebrated.
+  5. *People.* For my top DM and group-DM partners (from step 1, the **Known** people, and frequent co-attendees), read each conversation in two windows, the first three months and the last three months of my window, counting messages each way and noting themes only. That gives the chat volume for collaborator scores and the early-versus-late numbers for the rising connection. For the winner, add one read per remaining month for the series.
+  6. *Greatest hits.* My own messages with the most reactions + replies, from the channel reads and samples, plus one search per quarter for my messages with reactions (`has:reaction`).
 - **Docs (Google Drive, OneDrive, SharePoint, or similar).** A: list month by month with a date-filtered search (for Google Drive, a query like `modifiedTime >= '<month start>' and modifiedTime < '<next month>' and ('me' in writers or owner = 'me')`; for OneDrive or SharePoint, the connector's search filtered on last-modified date and files I created or edited), metadata only (no content snippets), largest page size, following the next-page token until empty. Dedupe by file ID. Count docs I created with `creator = 'me'` and `createdTime` per month. Note that Drive only exposes a file's last edit time, so per-week doc activity is "est." B: rank by comments, collaborators, my views, and title signals (PRD, launch, strategy, roadmap, retro, release notes); read the top docs within budget using brief snippets; for slide decks, the title and first slides are enough.
 - **Calendar (Google Calendar or Outlook).** A: every event per month, paged; count accepted ones. B: recurring series, the biggest meetings, the longest meeting, meeting-free days, co-attendees (meetings of 15 or fewer people). C: offsites, launches, all-hands, conferences, travel cities.
 - **Meetings (Zoom, Teams meetings), if connected.** A: meetings attended and hours per month, de-duplicated against the calendar; most frequent co-attendees. B: within budget, read recordings' AI summaries or transcripts of the highest-attention meetings (large, recurring, or launch-related) for themes and moments only. Skip 1:1s and anything with a sensitive title, and never quote them.
 - **Email (Gmail or Outlook).** A: sent and received counts per month from search totals; top internal correspondents from headers. Read no message bodies, except company-wide announcement emails (sent to all-company lists) within budget, and only for moments.
-- **Code (GitHub/GitLab), only if connected.** Commits, PRs opened and merged, reviews per week; top repos; biggest merged PR; most-discussed PR; streak; languages; CI runs and deploys I triggered. If no code tool is connected, set `meta.codePending` to true and do step 9 at the end.
+- **Code.** If you have a shell where `gh` (GitHub CLI) or `git` works, as coding agents do, collect code stats now, in this same run, by following steps 3 to 5 of `shipped/CODE_PROMPT.md` (skip its steps about finding and extracting a page; you're building the data directly). Otherwise use a connected GitHub or GitLab tool for the same stats. Only if neither exists, set `meta.codePending` to true and do step 9 at the end.
 - **Expenses (only if I said yes).** My own transactions only: priciest week, top 5 categories, trip count, rounded totals.
 - **Memory and past chats.** Already mined in step 2b. Come back to them while clustering projects (step 5) to use the names I actually use. Never use them for numbers.
 
 ## 5. Compute (fixed rules, so reruns match)
 
-- `weekly.busy`: per ISO week, the sum of z-scores of messages sent + meetings + emails sent. `weekly.productive`: the same for commits + PRs merged + docs created or edited (whatever exists). For `busiestWeek` and `productiveWeek`, take the max of each; `multiple` is that week's raw activity divided by the weekly average. Break ties with the later week.
+- `weekly.busy`: per ISO week, the sum of z-scores of messages sent + meetings + emails sent. Chat is sampled, so for messages use each week's monthly estimate and let meetings and email pick the candidate week; then verify it with one search of my messages in that week, paged to the end, and use the real count on the card. `weekly.productive`: the same z-score sum for commits + PRs merged + docs created or edited (whatever exists). For `busiestWeek` and `productiveWeek`, take the max of each; `multiple` is that week's raw activity divided by the weekly average. Break ties with the later week.
 - `projects`: cluster channels, threads, repos, calendar series, docs, and ledger themes into projects, using the names I actually use. Score = 0.45 × share of my chat messages + 0.20 × share of docs + 0.20 × share of meeting hours + 0.15 × share of code activity, where each share is the project's portion of that source; if a source is missing, divide its weight among the others. Don't count recurring admin meetings (staff meetings, 1:1s, all-hands) toward any project. Top 5.
 - `people`: score = 0.60 × share of chat messages exchanged + 0.20 × share of meeting time together + 0.10 × share of emails exchanged + 0.10 × share of code reviews, each share measured across my top 25 candidates. Count meeting time only for meetings of 15 or fewer, and cap any recurring series (1:1s included) at one hour per month, so a standing 1:1 can't outweigh daily chat. If a source is missing, divide its weight among the others. Top 5; #1 is the work bestie, and must be in my top 10 chat partners whenever chat is connected.
-- `risingConnection`: use chat messages exchanged (from step 4, chat item 4). Among people with at least 100 messages with me in the last three full months of the window, pick the biggest rise from the first three months to the last three. Require at least 3x growth; if nobody qualifies, leave it out. Include the monthly `series` for the winner.
+- `risingConnection`: use chat messages exchanged (from step 4, chat plan item 5). Among people with at least 100 messages with me in the last three full months of the window, pick the biggest rise from the first three months to the last three. Require at least 3x growth; if nobody qualifies, leave it out. Include the monthly `series` for the winner.
 - `milestones`: 6 to 12 corroborated moments in date order, each with a `kind`, a short title, and a one-line blurb. Prefer moments where I played a part.
 - `months`: one highlight per month, taken from milestones or that month's highest-attention ledger line.
 - `greatestHits`: my top public-channel messages, in my own words (25 words max).
@@ -178,7 +183,7 @@ Fix any `WARN` lines and rebuild. If you can render the page, glance at it for o
 
 ## 8. Deliver, then tune together
 
-Give me `Shipped.html` as a file I can open. If your app can show or publish HTML privately, show it there too. Then, in plain words: my 3 headline stats, anything you left out and why, any tool that didn't work, and the kinds of material you skipped for privacy. Remind me to look it over before sharing, and that links only work for people who already have access. Don't offer to send or post it.
+Give me `Shipped.html` as a file I can open. If your app can show or publish HTML privately, show it there too. In a coding agent, save it to my Downloads folder and open it in my default browser. Then, in plain words: my 3 headline stats, anything you left out and why, any tool that didn't work, and the kinds of material you skipped for privacy. Remind me to look it over before sharing, and that links only work for people who already have access. Don't offer to send or post it.
 
 Then ask (multiple choice if you can, free text always allowed): **"Want to tune it? Ask as many times as you like."**
 - Drop something (a topic, person, channel, or moment)
@@ -190,7 +195,7 @@ For each request, edit `data.json`, rebuild, and give me the new file (`Shipped 
 
 ## 9. Code add-on handoff (only if code wasn't collected)
 
-If no code tool was connected, finish everything above first. Then tell me, in plain words: my code stats aren't included because this chat can't reach my code tools, and I can add them by:
+If you had neither a shell with `gh` or `git` nor a code connector, finish everything above first. Then tell me, in plain words: my code stats aren't included because this chat can't reach my code tools, and I can add them by:
 1. downloading `Shipped.html`,
 2. opening a coding agent where I'm signed in to GitHub (Claude Code, Codex, Cursor, Antigravity, or similar),
 3. pasting this message:
