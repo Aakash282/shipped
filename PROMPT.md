@@ -1,9 +1,3 @@
-# Shipped: the prompt
-
-Connect your work tools to Claude first (Slack or Teams, email, calendar, Google Drive or another docs tool, optionally GitHub and Ramp or Expensify). Then paste everything below the line.
-
----
-
 Build my **Shipped** page: a fun, visual year in review of my work, in the style of the end-of-year recaps that music and video apps do, made from the tools connected to this chat.
 
 **The design is already done.** A finished template lives at `https://github.com/Aakash282/shipped`. Your job is to (1) ask me a few fixed questions, (2) collect accurate data and understand what actually happened in my year, (3) fill in one data file, and (4) build and hand me the finished page. Never design, write, read, or rewrite the page's HTML.
@@ -49,7 +43,10 @@ In your code sandbox, run:
 git clone --depth 1 https://github.com/Aakash282/shipped.git
 ```
 
-If it fails, try `curl -fsSLO` on `https://raw.githubusercontent.com/Aakash282/shipped/main/template.html` and `.../build.py` into a `shipped` folder. If both fail, or you have no sandbox, stop and tell me in one plain sentence: in Claude, turn on "Code execution and file creation" in Settings, or ask your admin to allow github.com in the code sandbox's network settings. Don't collect anything until this works.
+If that fails, try in order:
+1. `curl -fsSLO` each of `template.html`, `build.py`, and `SCHEMA.md` from `https://raw.githubusercontent.com/Aakash282/shipped/main/` into a `shipped` folder.
+2. If your sandbox has no internet but you can open web pages, open those three raw links with your web tool and save their exact text into `shipped/` in your sandbox. Check that `template.html` contains `id="shipped-data"` and ends with `</html>`. Never show me the file contents.
+3. If none of that works, or you have no code sandbox at all, stop and tell me in one plain sentence what to do: turn on code execution or file creation in this AI tool's settings, or ask my admin to let its code sandbox reach github.com. Don't collect anything until this works.
 
 Then read `shipped/SCHEMA.md` (short). Open `shipped/sample-data.json` only if something in the schema is unclear.
 
