@@ -9,8 +9,8 @@ One JSON object. Only `meta` is required. **Units are never implied: percentages
             "companyBlurb": "one sentence on what the company does", "window": "Jan 1 to Dec 7, 2026",
             "isSample": false },                       // isSample:true shows a "Sample data" ribbon
   "brand": { "primary": "#hex", "accent": "#hex", "accent2": "#hex", "dark": "#hex", "light": "#hex",
-             "fontDisplay": "Google Font name", "fontBody": "Google Font name",
-             "logo": "path/to/logo.svg or https://...", "logoTheme": "dark" },  // SVG or transparent PNG; "light" = white logo
+             "fontDisplay": "brand headline font", "fontBody": "brand body font",   // optional; used only if installed on the viewer's device, else the embedded Space Grotesk / Inter
+             "logo": "path/to/logo.svg or https://...", "logoTheme": "dark" },  // SVG or transparent PNG; "light" = white logo. build.py embeds it; the finished page loads nothing from the network
              // card text colors are auto-picked for contrast; build.py embeds the logo or drops it (then the name shows)
   "numbers": { "kicker": "headline", "items": [ { "label": "", "value": 0, "prefix": "", "suffix": "" } ] },  // 3 to 6 items; first 4 also go on the closing card
   "weekly": { "labels": ["W01", "..."], "busy": [0], "productive": [0] },  // per-week composite scores, same length as labels

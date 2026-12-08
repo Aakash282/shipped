@@ -15,6 +15,7 @@ You are adding code and CI/CD stats to an existing Shipped page: a year-in-revie
 
 1. **Find the page.** Use the path the user gave (default `~/Downloads/Shipped.html`). If it isn't there, look for the newest `Shipped*.html` in `~/Downloads` and `~/Desktop`, then ask once.
 2. **Get the tools.**
+   If the message that sent you here names a commit, use exactly that one: `git init /tmp/shipped && cd /tmp/shipped && git fetch --depth 1 https://github.com/Aakash282/shipped.git <commit> && git checkout FETCH_HEAD`. If the user attached the Shipped kit, unzip it to `/tmp/shipped` and download nothing. Otherwise:
    ```bash
    git clone --depth 1 https://github.com/Aakash282/shipped.git /tmp/shipped
    python3 /tmp/shipped/build.py --extract "<page path>" /tmp/shipped/data.json
