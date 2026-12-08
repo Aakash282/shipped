@@ -53,6 +53,6 @@ The landing page and demo are served by GitHub Pages from the root of `main` (a 
 
 The prompt clones this repo, so it must stay **public**.
 
-## License and credit
+## License
 
-[MIT](LICENSE) © 2026 Aakash Indurkhya. Free to use, change and share; please keep the copyright notice. Provided as-is, without warranty.
+Public domain under [The Unlicense](LICENSE). Use it, change it, share it, no strings attached. Provided as-is, without warranty.
