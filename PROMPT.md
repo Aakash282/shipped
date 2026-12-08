@@ -30,6 +30,7 @@ Skip entirely any channel, label, folder, repo, or event whose name suggests tho
 - **Your context window is a limited budget.** Treat it like one. The more raw tool output you pile up, the worse your recall gets.
 - **Keep a ledger.** In your sandbox, keep `ledger.md` with these headings: Counts, People, Threads, Docs, Meetings, Moments, Themes, Notes. After every tool result, write the distilled facts there in one line each (date, what, signal strength, link) and move on. Later steps read the ledger, not old tool results.
 - **Metadata first, content second.** Count with search totals and metadata. Read content only for the items the attention ranking picks (step 4).
+- **What I chose to write beats what I was invited to.** Chat is the strongest signal of where my attention went, so it carries the most weight for people, projects, and moments. Meetings count by participation, not invitations, and recurring ones are capped (step 5). Ignore bots, integrations, and automated senders (Jira, GitHub, calendar, HR, or expense notifications), newsletters, focus blocks, holds, OOO events, and broadcast meetings larger than 50 people.
 - **Slice by time.** Query month by month with date filters. When a tool pages results, follow the next-page token until it comes back empty. Never treat a first page (often 100 items) as the whole set.
 - **Parallelize across services, never within one.** Calls to different services (say, chat and calendar) can run together; calls to the same service go one at a time. If you can spawn sub-agents, give each one a source (chat, docs, calendar and email, meetings, code). Each sub-agent gets Section 0 word for word, the run settings, its budget, and the ledger format, and returns only ledger lines.
 - **Two strikes.** If a source fails twice for any reason other than rate limits, note it in the ledger and move on.
@@ -113,7 +114,12 @@ Keep a candidate only if it's in my window and corroborated by at least two sign
 
 **Per source:**
 
-- **Chat (Slack, Microsoft Teams, or Zoom Team Chat).** Treat Teams channels like Slack channels and Teams chats like DMs. A: my messages per month and per week; per channel; per DM and group-DM partner; messages exchanged with my top 15 partners **per month** (needed for the rising connection). For the send-time heatmap, pull timestamps (metadata only) for two sample weeks per month. B: threads I took part in, ranked by replies plus reactions, stratified by month; my most-reacted public messages; the top posts in announcement channels. Skim DMs and group DMs with my top partners in one early and one late month, for themes only.
+- **Chat (Slack, Microsoft Teams, or Zoom Team Chat). This is the richest source, so fetch it in this order:**
+  1. *Monthly totals:* my messages sent per month (one count query each). Split into weeks only for the busiest month and its neighbors.
+  2. *One sample, reused three ways:* pull my own messages for two sample weeks per month, with metadata and the text snippets the search already returns. From that one pull: (a) the send-time heatmap, (b) the candidate list of channels, DMs, and group DMs I actually use, and (c) a one-line theme per conversation, written to the ledger. Don't fetch the same messages again later.
+  3. *Candidates:* merge (b) with the people from step 2b and the frequent calendar co-attendees, then keep the top 25 people and top 15 channels.
+  4. *Counts per candidate:* one count query each for messages exchanged with each person (both directions, DMs plus small group DMs of 8 or fewer) and for my messages per channel. For the 15 strongest people, add two more counts each (the first three months and the last three) for the rising connection. Fetch a full monthly series only for the winner.
+  5. *Reading:* threads I took part in, ranked by replies plus reactions and spread across months; my most-reacted public messages; top posts in announcement channels. Skim DMs and group DMs with my top 8 partners in one early and one late month, for themes only.
 - **Docs (Google Drive, OneDrive, SharePoint, or similar).** A: list month by month with a date-filtered search (for Google Drive, a query like `modifiedTime >= '<month start>' and modifiedTime < '<next month>' and ('me' in writers or owner = 'me')`; for OneDrive or SharePoint, the connector's search filtered on last-modified date and files I created or edited), metadata only (no content snippets), largest page size, following the next-page token until empty. Dedupe by file ID. Count docs I created with `creator = 'me'` and `createdTime` per month. Note that Drive only exposes a file's last edit time, so per-week doc activity is "est." B: rank by comments, collaborators, my views, and title signals (PRD, launch, strategy, roadmap, retro, release notes); read the top docs within budget using brief snippets; for slide decks, the title and first slides are enough.
 - **Calendar (Google Calendar or Outlook).** A: every event per month, paged; count accepted ones. B: recurring series, the biggest meetings, the longest meeting, meeting-free days, co-attendees (meetings of 15 or fewer people). C: offsites, launches, all-hands, conferences, travel cities.
 - **Meetings (Zoom, Teams meetings), if connected.** A: meetings attended and hours per month, de-duplicated against the calendar; most frequent co-attendees. B: within budget, read recordings' AI summaries or transcripts of the highest-attention meetings (large, recurring, or launch-related) for themes and moments only. Skip 1:1s and anything with a sensitive title, and never quote them.
@@ -125,9 +131,9 @@ Keep a candidate only if it's in my window and corroborated by at least two sign
 ## 5. Compute (fixed rules, so reruns match)
 
 - `weekly.busy`: per ISO week, the sum of z-scores of messages sent + meetings + emails sent. `weekly.productive`: the same for commits + PRs merged + docs created or edited (whatever exists). For `busiestWeek` and `productiveWeek`, take the max of each; `multiple` is that week's raw activity divided by the weekly average. Break ties with the later week.
-- `projects`: cluster channels, repos, calendar series, docs, and ledger themes into projects. `share` is the project's normalized share of my activity across sources. Use the names people actually use. Top 5.
-- `people`: chat + shared meetings (15 or fewer people) + email + reviews, in either direction. Top 5; #1 is the work bestie.
-- `risingConnection`: among people with at least 100 interactions in the last three full months of the window, pick the biggest rise from the first three months to the last three. Require at least 3x growth; if nobody qualifies, leave it out. Include the monthly `series`.
+- `projects`: cluster channels, threads, repos, calendar series, docs, and ledger themes into projects, using the names I actually use. Score = 0.45 × share of my chat messages + 0.20 × share of docs + 0.20 × share of meeting hours + 0.15 × share of code activity, where each share is the project's portion of that source; if a source is missing, divide its weight among the others. Don't count recurring admin meetings (staff meetings, 1:1s, all-hands) toward any project. Top 5.
+- `people`: score = 0.60 × share of chat messages exchanged + 0.20 × share of meeting time together + 0.10 × share of emails exchanged + 0.10 × share of code reviews, each share measured across my top 25 candidates. Count meeting time only for meetings of 15 or fewer, and cap any recurring series (1:1s included) at one hour per month, so a standing 1:1 can't outweigh daily chat. If a source is missing, divide its weight among the others. Top 5; #1 is the work bestie, and must be in my top 10 chat partners whenever chat is connected.
+- `risingConnection`: use chat messages exchanged (from step 4, chat item 4). Among people with at least 100 messages with me in the last three full months of the window, pick the biggest rise from the first three months to the last three. Require at least 3x growth; if nobody qualifies, leave it out. Include the monthly `series` for the winner.
 - `milestones`: 6 to 12 corroborated moments in date order, each with a `kind`, a short title, and a one-line blurb. Prefer moments where I played a part.
 - `months`: one highlight per month, taken from milestones or that month's highest-attention ledger line.
 - `greatestHits`: my top public-channel messages, in my own words (25 words max).
@@ -152,6 +158,15 @@ Keep a candidate only if it's in my window and corroborated by at least two sign
 Readability is enforced twice: `build.py` warns when colors are too similar, the logo isn't usable, my name is missing, not dark or light enough, or numbers are missing units; and the page itself darkens or lightens any card background until text meets contrast standards. If `build.py` prints `WARN` lines, fix the data and rebuild until it prints none, or only the mid-tone note.
 
 ## 7. Build
+
+**Gut check before building.** Results tend to drift toward whatever was easiest to count (calendar invites, recurring meetings, bulk email) instead of what mattered. Before you build, confirm:
+- The #1 project is where a large share of my chat went, not just the biggest calendar series.
+- The work bestie and top 5 people are mostly people I actually message, not people I only share standing meetings with.
+- The greatest hits, the longest thread, the persona, and at least half the months draw on chat ledger lines.
+- No bot, automated sender, broadcast meeting, or OOO block shows up anywhere.
+- Nothing big from the **Known** list is missing without a reason.
+
+If chat was connected but a card doesn't reflect it, recompute that card from the ledger. Note anything still uncertain in its `source` line.
 
 Re-check every excerpt, name, title, and link against Section 0. Spot-check three numbers against their sources. Then:
 
