@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Work Wrapped</title>
+<title>Shipped</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -153,15 +153,15 @@ body.private [data-p]{filter:blur(9px);user-select:none}
 </div>
 <main id="app"></main>
 <div id="loader"><div class="m">
-  <h3 style="font-family:var(--fd)">Load your Work Wrapped data</h3>
+  <h3 style="font-family:var(--fd)">Load your Shipped data</h3>
   <p class="lbl" style="opacity:.8">Paste the JSON your agent produced, or drop a .json file here. Nothing leaves this page.</p>
   <textarea id="ta" placeholder='{"meta":{...}}'></textarea>
   <div id="err"></div>
   <div class="b"><input type="file" id="file" accept=".json,application/json" style="margin-right:auto;color:#aaa;font-size:12px"><button id="cancel" style="background:#2a2450;color:#fff">Cancel</button><button id="go" style="background:var(--a);color:#fff">Render</button></div>
 </div></div>
 
-<!-- WRAPPED_DATA_START: replace the JSON between these script tags with your data (escape "</" as "<\/") -->
-<script id="wrapped-data" type="application/json">
+<!-- SHIPPED_DATA_START: replace the JSON between these script tags with your data (escape "</" as "<\/") -->
+<script id="shipped-data" type="application/json">
 {
  "meta": {
   "isSample": true,
@@ -1451,7 +1451,7 @@ body.private [data-p]{filter:blur(9px);user-select:none}
  }
 }
 </script>
-<!-- WRAPPED_DATA_END -->
+<!-- SHIPPED_DATA_END -->
 
 <script>
 (function(){
@@ -1508,7 +1508,7 @@ function build(D){
   const first=M.firstName||(M.fullName||'').split(' ')[0]||'You';
 
   add('p',`<div class="eyebrow" data-a="up">${esc(M.company||'')} · ${esc(M.year||'')}</div>
-    <h1 data-a="blur">${esc(first)},<br>your <span class="hl">${esc(M.year||'')}</span><br>is wrapped.</h1>
+    <h1 data-a="blur">${esc(first)},<br>your <span class="hl">${esc(M.year||'')}</span>,<br>shipped.</h1>
     <p class="lede" data-a="up">${esc(M.companyBlurb||'')} Here is what your year there looked like, in numbers, peaks and people.</p>
     <div class="row" data-a="up"><span class="pill">${esc(M.window||'')}</span>${M.role?`<span class="pill">${esc(M.role)}</span>`:''}<span class="pill">Scroll ↓</span></div>`);
 
@@ -1601,7 +1601,7 @@ function build(D){
 
   // closing share card
   const nums=(D.numbers?.items||[]).slice(0,4);
-  add('dark',`<div class="share" data-a="scale"><div><div class="eyebrow" style="opacity:.9;margin-bottom:10px">${esc(M.company||'')} Work Wrapped</div><div class="disp" style="font-size:clamp(46px,10vw,76px);font-weight:700">${esc(M.year||'')}</div><div style="font-weight:600;margin-top:8px">${esc(M.fullName||first)}</div></div>
+  add('dark',`<div class="share" data-a="scale"><div><div class="eyebrow" style="opacity:.9;margin-bottom:10px">Shipped · ${esc(M.company||'')}</div><div class="disp" style="font-size:clamp(46px,10vw,76px);font-weight:700">${esc(M.year||'')}</div><div style="font-weight:600;margin-top:8px">${esc(M.fullName||first)}</div></div>
     ${D.persona?`<div><div style="font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.1em">Persona</div><div class="disp" style="font-size:clamp(24px,5vw,34px);font-weight:700;margin-top:4px">${esc(D.persona.name)}</div></div>`:''}
     <div class="sg">${nums.map(x=>`<div><b>${nf(x.value)}</b><span>${esc(x.label)}</span></div>`).join('')}</div>
     <div class="sg">${D.projects?`<div><span>Top project</span><b style="font-size:18px" data-p>${esc(D.projects.items[0].name)}</b></div>`:''}${D.people?`<div><span>Work bestie</span><b style="font-size:18px" data-p>${esc(D.people.items[0].name)}</b></div>`:''}</div>
@@ -1622,7 +1622,7 @@ function render(D){
   const fams=[...new Set([B.fontDisplay,B.fontBody])].map(f=>'family='+encodeURIComponent(f).replace(/%20/g,'+')+':wght@400;500;600;700').join('&');
   let fl=document.getElementById('gf');if(!fl){fl=document.createElement('link');fl.id='gf';fl.rel='stylesheet';document.head.appendChild(fl)}
   fl.href=`https://fonts.googleapis.com/css2?${fams}&display=swap`;
-  document.title=`${D.meta?.firstName||''} ${D.meta?.year||''} Work Wrapped`.trim();
+  document.title=`${D.meta?.firstName||''} ${D.meta?.year||''}, shipped`.trim();
 
   const themes={p:B.primary,a:B.accent,a2:B.accent2,dark:B.dark,light:B.light};
   const S=build(D);
@@ -1674,7 +1674,7 @@ async function fromHash(){
 }
 (async()=>{
   let D=null;try{D=await fromHash()}catch(e){console.warn('Bad #data fragment',e)}
-  if(!D){try{D=JSON.parse(document.getElementById('wrapped-data').textContent)}catch(e){D=null}}
+  if(!D){try{D=JSON.parse(document.getElementById('shipped-data').textContent)}catch(e){D=null}}
   if(!D||!D.meta){render({meta:{firstName:'Hello',year:new Date().getFullYear(),companyBlurb:'No data loaded yet.'}});L.classList.add('open');return}
   render(D);
 })();

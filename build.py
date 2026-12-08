@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Inject Work Wrapped data into the HTML template. Standard library only.
+"""Inject Shipped data into the HTML template. Standard library only.
 
 Usage:
-  python3 build.py data.json                      # writes work-wrapped.html next to data.json
+  python3 build.py data.json                      # writes shipped.html next to data.json
   python3 build.py data.json out.html             # custom output path
   python3 build.py data.json out.html --template template.html
-  python3 build.py data.json --link https://<user>.github.io/work-wrapped/template.html
+  python3 build.py data.json --link https://<user>.github.io/shipped/template.html
       # prints a shareable-to-yourself URL with the data compressed into the #fragment
       # (the fragment never reaches the server; anyone with the URL can see the data)
 """
 import base64, json, os, re, sys, zlib, urllib.request
 
-DEFAULT_TEMPLATE = "https://raw.githubusercontent.com/Aakash282/work-wrapped/main/template.html"
-PATTERN = re.compile(r'(<script id="wrapped-data" type="application/json">)(.*?)(</script>)', re.S)
+DEFAULT_TEMPLATE = "https://raw.githubusercontent.com/Aakash282/shipped/main/template.html"
+PATTERN = re.compile(r'(<script id="shipped-data" type="application/json">)(.*?)(</script>)', re.S)
 
 
 def load_template(src):
@@ -41,13 +41,13 @@ def main(argv):
         payload = base64.urlsafe_b64encode(c.compress(raw) + c.flush()).decode().rstrip("=")
         print(f"{opts['--link']}#d={payload}")
         return
-    out = args[1] if len(args) > 1 else os.path.join(os.path.dirname(os.path.abspath(data_path)), "work-wrapped.html")
+    out = args[1] if len(args) > 1 else os.path.join(os.path.dirname(os.path.abspath(data_path)), "shipped.html")
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.html")
     tpl = load_template(opts.get("--template") or (here if os.path.exists(here) else DEFAULT_TEMPLATE))
     blob = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
     html, n = PATTERN.subn(lambda m: m.group(1) + "\n" + blob + "\n" + m.group(3), tpl, count=1)
     if n != 1:
-        sys.exit("Could not find the wrapped-data script tag in the template.")
+        sys.exit("Could not find the shipped-data script tag in the template.")
     open(out, "w", encoding="utf-8").write(html)
     print(f"Wrote {out} ({len(html)//1024} KB)")
 

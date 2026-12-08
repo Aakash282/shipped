@@ -1,12 +1,12 @@
-# Work Wrapped: the prompt
+# Shipped: the prompt
 
 Connect what you have (Slack or Teams, email, calendar, GitHub or GitLab, Drive or Notion, optionally Ramp or Expensify), then paste everything below the line into Claude or another agent.
 
 ---
 
-Build my **Work Wrapped**: a Spotify Wrapped style year in review of my work, from the tools connected to this chat.
+Build my **Shipped**: a fun, visual year in review of my work, in the style of the end-of-year recaps music and video apps do, from the tools connected to this chat.
 
-**The design is already done.** A finished HTML template lives at `https://github.com/Aakash282/work-wrapped`. Your only job is to collect accurate data, shape it into one JSON object, and drop it into that template. Do not design, write, or rewrite any HTML, CSS, or JS.
+**The design is already done.** A finished HTML template lives at `https://github.com/Aakash282/shipped`. Your only job is to collect accurate data, shape it into one JSON object, and drop it into that template. Do not design, write, or rewrite any HTML, CSS, or JS.
 
 ## 0. Ground rules (these override everything else)
 
@@ -52,7 +52,7 @@ No answer means defaults.
 
 ## 3. Learn the data shape
 
-Read `https://raw.githubusercontent.com/Aakash282/work-wrapped/main/SCHEMA.md` (small). Open `sample-data.json` from the same folder only if something in the schema is unclear. Match the schema exactly. Every section except `meta` is optional.
+Read `https://raw.githubusercontent.com/Aakash282/shipped/main/SCHEMA.md` (small). Open `sample-data.json` from the same folder only if something in the schema is unclear. Match the schema exactly. Every section except `meta` is optional.
 
 ## 4. Collect and compute
 
@@ -84,12 +84,12 @@ Before building, re-check every excerpt, name, title, and link against Section 0
 **A. You have a sandbox with network access (best):**
 ```bash
 mkdir -p ww && cd ww
-curl -fsSLO https://raw.githubusercontent.com/Aakash282/work-wrapped/main/template.html
-curl -fsSLO https://raw.githubusercontent.com/Aakash282/work-wrapped/main/build.py
+curl -fsSLO https://raw.githubusercontent.com/Aakash282/shipped/main/template.html
+curl -fsSLO https://raw.githubusercontent.com/Aakash282/shipped/main/build.py
 # write your JSON to data.json, then:
-python3 build.py data.json "Work Wrapped.html"
+python3 build.py data.json "Shipped.html"
 ```
-Give me `Work Wrapped.html` as a file (or a private artifact made from that file, without rewriting it).
+Give me `Shipped.html` as a file (or a private artifact made from that file, without rewriting it).
 
 **B. You have a sandbox but cannot reach GitHub:** write `data.json` and give it to me as a file. Tell me to open the template, click **Load data**, and drop the file in.
 

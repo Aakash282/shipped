@@ -41,6 +41,6 @@ One JSON object. Only `meta` is required. **Every other section is optional: lea
 ```
 
 Three ways to get data into the page:
-1. **Embed** (best): `python3 build.py data.json out.html` swaps the JSON inside `<script id="wrapped-data">`.
+1. **Embed** (best): `python3 build.py data.json out.html` swaps the JSON inside `<script id="shipped-data">`.
 2. **Paste**: open `template.html`, click **Load data**, paste or drop the JSON.
 3. **Link**: `python3 build.py data.json --link <url-of-template.html>` puts compressed data in the URL fragment. The fragment is never sent to the server, but anyone holding the link can read the data.
