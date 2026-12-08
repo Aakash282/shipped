@@ -21,7 +21,9 @@
 .credit a{display:block;font-weight:600}
 @media (max-width:380px){body .share{aspect-ratio:auto;max-height:none;gap:18px}}
 #owner{position:fixed;top:14px;left:14px;z-index:60;font:600 12px var(--fb);padding:8px 12px;border-radius:999px;background:rgba(14,10,36,.55);border:1px solid rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(10px);max-width:calc(100vw - 130px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#owner~#ribbon,#owner+#ribbon{top:54px}
+#owner b{background:#FFD43B;color:#111;border-radius:999px;padding:2px 8px;margin-right:7px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+body.embed #tools,body.embed #owner,body.embed #dots,body.embed .src{display:none}
+body.embed .card{padding-top:48px}
 .logo{display:inline-flex;align-items:center;border-radius:14px;padding:10px 14px}
 .logo.on-light{background:var(--light)}
 .logo.on-dark{background:var(--dark)}
@@ -248,8 +250,7 @@ function render(D){
   app.querySelectorAll('.inner').forEach(inner=>inner.querySelectorAll('[data-a]').forEach((el,i)=>el.style.setProperty('--i',i)));
   document.getElementById('ribbon')?.remove();
   document.getElementById('owner')?.remove();
-  if(D.meta?.fullName){const o=document.createElement('div');o.id='owner';o.textContent=`${D.meta.fullName} · ${D.meta.year||''} shipped`;document.body.appendChild(o)}
-  if(D.meta?.isSample){const r=document.createElement('div');r.id='ribbon';r.textContent='Sample data · made up';document.body.appendChild(r)}
+  if(D.meta?.fullName||D.meta?.isSample){const o=document.createElement('div');o.id='owner';o.innerHTML=(D.meta.isSample?'<b>Sample</b>':'')+esc(D.meta.fullName?`${D.meta.fullName} · ${D.meta.year||''} shipped`:'made-up data');document.body.appendChild(o)}
   app.querySelectorAll('.logo img').forEach(img=>img.addEventListener('error',()=>{const w=document.createElement('span');w.className='wordmark';w.textContent=img.alt;img.parentNode.replaceWith(w)}));
 
   const dots=document.getElementById('dots');dots.innerHTML=S.map((_,i)=>`<button aria-label="Go to card ${i+1}" data-i="${i}"></button>`).join('');
@@ -279,6 +280,11 @@ const bP=document.getElementById('bPriv');bP.onclick=()=>{const on=document.body
   if(!D){try{D=JSON.parse(document.getElementById('shipped-data').textContent)}catch(e){D=null}}
   if(!D||!D.meta){render({meta:{firstName:'Hello',year:new Date().getFullYear(),companyBlurb:'This is an empty Shipped template. Run the prompt to fill it in.'}});return}
   render(D);
+  const q=new URLSearchParams(location.search);
+  if(q.has('embed')){document.body.classList.add('embed');
+    if(q.get('embed')==='auto'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let i=0,stop=false;
+      ['wheel','touchstart','pointerdown','keydown'].forEach(e=>addEventListener(e,()=>{stop=true},{once:true,passive:true}));
+      setInterval(()=>{if(stop||document.hidden)return;const c=document.querySelectorAll('.card');i=(i+1)%c.length;document.documentElement.scrollTo({top:c[i].offsetTop,behavior:i?'smooth':'instant'})},3400)}}
 })();
 }
 if(document.body)start();else addEventListener('DOMContentLoaded',start);

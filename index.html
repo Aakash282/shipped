@@ -28,72 +28,101 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);background:var(--dark);color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
-.hero{position:relative;overflow:hidden;background:var(--p);padding:clamp(56px,9vw,110px) 0 clamp(56px,8vw,96px)}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.6;animation:drift 16s ease-in-out infinite alternate;pointer-events:none}
-.ring{position:absolute;border-radius:50%;border:clamp(18px,3vw,36px) solid var(--a2);animation:spin 40s linear infinite;pointer-events:none}
-@keyframes drift{to{translate:40px -30px}}@keyframes spin{to{rotate:360deg}}
-.grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
-@media (max-width:880px){.grid{grid-template-columns:1fr}}
-.eyebrow{font-family:var(--fd);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.85}
-h1{font-family:var(--fd);font-weight:700;letter-spacing:-.045em;line-height:.9;font-size:clamp(52px,9vw,124px);margin-top:16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.eyebrow{font-family:var(--fd);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.85;margin-bottom:10px}
+h1{font-family:var(--fd);font-weight:700;letter-spacing:-.045em;line-height:.9;font-size:clamp(50px,7.2vw,108px);margin-top:16px}
 h1 em{font-style:normal;color:var(--a2)}
-.lede{font-size:clamp(18px,2vw,22px);line-height:1.4;max-width:34ch;margin-top:22px;opacity:.95}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:10px;font:600 17px var(--fb);padding:16px 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s}
+h2{font-family:var(--fd);font-weight:700;letter-spacing:-.035em;line-height:.95;font-size:clamp(34px,5vw,62px)}
+section{padding:clamp(56px,8vw,100px) 0}
+.small{font-size:15px;opacity:.85;line-height:1.5;margin-top:14px;max-width:58ch}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--p);padding:clamp(48px,7vw,92px) 0 clamp(56px,7vw,92px)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.6;animation:drift 16s ease-in-out infinite alternate;pointer-events:none}
+.ring{position:absolute;border-radius:50%;border:clamp(16px,2.6vw,34px) solid var(--a2);animation:spin 40s linear infinite;pointer-events:none}
+@keyframes drift{to{translate:40px -30px}}@keyframes spin{to{rotate:360deg}}
+.grid{position:relative;z-index:2;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,60px);align-items:center}
+.lede{font-size:clamp(17px,1.7vw,21px);line-height:1.45;max-width:36ch;margin-top:22px;opacity:.95}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 17px var(--fb);padding:16px 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .3s var(--ease)}
 .btn:hover{transform:translateY(-2px)}
 .btn.primary{background:var(--a2);color:var(--dark);box-shadow:0 16px 40px -12px rgba(0,0,0,.45)}
 .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
-.btn.done{background:#fff;color:var(--dark)}
-.note{font-size:13px;opacity:.85;margin-top:12px;min-height:1.2em}
-.phone{justify-self:center;width:min(330px,82vw);aspect-ratio:330/660;border-radius:42px;padding:10px;background:#0b0820;box-shadow:0 40px 100px -30px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.12);position:relative}
-.phone iframe{width:100%;height:100%;border:0;border-radius:32px;background:var(--dark)}
-.phone .tag{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:13px;opacity:.85}
-section{padding:clamp(56px,8vw,96px) 0}
-h2{font-family:var(--fd);font-weight:700;letter-spacing:-.035em;line-height:.95;font-size:clamp(36px,5.5vw,68px)}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.done{background:#fff!important;color:var(--dark)!important}
+.note{font-size:13px;opacity:.9;margin-top:12px;min-height:1.3em}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:13px;opacity:.85}
+.ticks span:before{content:'✓ ';color:var(--a2);font-weight:700}
+
+/* device frame: laptop on wide screens, phone on narrow ones */
+.device .bezel{background:#0b0820;box-shadow:0 40px 100px -30px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.14)}
+.device .screen{position:relative;overflow:hidden;background:var(--dark)}
+.device iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.laptop .bezel{border-radius:18px 18px 4px 4px;padding:12px 12px 14px}
+.laptop .screen{border-radius:6px}
+.laptop .base{height:14px;margin:0 -5%;border-radius:2px 2px 14px 14px;background:linear-gradient(#e4e1f3,#a9a4c6);position:relative}
+.laptop .base:after{content:'';position:absolute;left:50%;top:0;width:16%;height:5px;translate:-50% 0;border-radius:0 0 8px 8px;background:#8d88ad}
+.phone{width:min(300px,76vw);margin:0 auto}
+.phone .bezel{border-radius:42px;padding:9px}
+.phone .screen{border-radius:33px}
+.phone .base{display:none}
+.cap{text-align:center;font-size:13px;opacity:.85;margin-top:14px}
+@media (max-width:880px){.grid{grid-template-columns:1fr}.lede{max-width:none}}
+
+/* what you get */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media (max-width:880px){.bento{grid-template-columns:1fr 1fr}}@media (max-width:520px){.bento{grid-template-columns:1fr}}
+.tile{border-radius:24px;padding:24px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s var(--ease)}
+.tile:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tile small{font:600 12px var(--fd);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.tile b{font-family:var(--fd);font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;line-height:1;display:block;margin-top:8px}
+.tile p{font-size:14px;opacity:.9;line-height:1.35;margin-top:8px}
+.t1{background:var(--a)}.t2{background:var(--a2);color:var(--dark)}.t3{background:var(--p)}.t4{background:#1b1638}.t5{background:var(--light);color:var(--dark)}.t6{background:linear-gradient(135deg,var(--a),var(--p) 60%,var(--a2))}
+.bars{display:flex;align-items:flex-end;gap:5px;height:54px}.bars i{flex:1;border-radius:4px;background:currentColor;opacity:.35}.bars i.on{opacity:1}
+.emo{font-size:30px;letter-spacing:4px}
+
+/* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;counter-reset:s}
 @media (max-width:880px){.steps{grid-template-columns:1fr}}
 .step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:26px;counter-increment:s}
 .step:before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--a);font:700 20px var(--fd);margin-bottom:16px}
 .step b{font-family:var(--fd);font-size:22px;letter-spacing:-.02em;display:block}
 .step p{font-size:15px;line-height:1.45;opacity:.85;margin-top:8px}
+.apps{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.apps span{font:600 13px var(--fd);padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.apps em{font-style:normal;font-size:13px;opacity:.7;align-self:center;margin-right:4px}
+
+/* trust */
 .light{background:var(--light);color:var(--dark)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
-@media (max-width:880px){.cols{grid-template-columns:1fr}}
-ul.check{list-style:none;margin-top:22px;display:grid;gap:12px}
-ul.check li{font-size:16px;line-height:1.4;padding-left:32px;position:relative}
-ul.check li:before{content:'';position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:6px;background:var(--p)}
-.light ul.check li:before{background:var(--p)}
-.dark ul.check li:before{background:var(--a2)}
-details{margin-top:26px;background:rgba(14,10,36,.06);border-radius:18px;padding:16px 20px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+@media (max-width:980px){.trust{grid-template-columns:1fr 1fr}}@media (max-width:520px){.trust{grid-template-columns:1fr}}
+.trust div{background:#fff;border-radius:22px;padding:22px;box-shadow:0 1px 0 rgba(14,10,36,.06)}
+.trust i{font-style:normal;font-size:26px}
+.trust b{font-family:var(--fd);font-size:19px;letter-spacing:-.01em;display:block;margin-top:10px}
+.trust p{font-size:14.5px;line-height:1.45;opacity:.8;margin-top:6px}
+details{margin-top:14px;background:rgba(14,10,36,.06);border-radius:18px;padding:16px 20px}
 summary{cursor:pointer;font-weight:600}
-.faq{max-width:820px}.faq details{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);margin-top:12px}.faq summary{font-family:var(--fd);font-size:19px;letter-spacing:-.01em}.faq p{font-size:15px;line-height:1.5;opacity:.88;margin-top:10px}
-.works{padding:26px 0 30px;background:#0b0820;border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden}
-.works .lab{text-align:center;padding:0 20px;line-height:1.4;font-size:13px;opacity:.7;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
-.marq{display:flex;width:max-content;animation:marq 48s linear infinite;-webkit-mask-image:none}
-.works:hover .marq{animation-play-state:paused}
-.marq div{display:flex;gap:12px;padding-right:12px}
-.marq span{font:600 15px var(--fd);padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
-.marq span:nth-child(3n+1){border-color:rgba(46,230,168,.5)}.marq span:nth-child(3n+2){border-color:rgba(255,79,139,.5)}
-.fade{position:relative}.fade:before,.fade:after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
-.fade:before{left:0;background:linear-gradient(90deg,#0b0820,transparent)}.fade:after{right:0;background:linear-gradient(270deg,#0b0820,transparent)}
-@keyframes marq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.marq{width:auto;flex-wrap:wrap;justify-content:center}.marq div{flex-wrap:wrap;justify-content:center;gap:10px;padding:0 20px}.marq div+div{display:none}}
 pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:420px;overflow:auto;margin-top:14px;color:#2a2450}
+.faq{max-width:820px}.faq details{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}.faq summary{font-family:var(--fd);font-size:19px;letter-spacing:-.01em}.faq p{font-size:15px;line-height:1.5;opacity:.88;margin-top:10px}
+
 .cta2{background:var(--a);text-align:center}
-.cta2 .btn.primary{background:var(--dark);color:#fff}
-footer{padding:28px 0 40px;font-size:13px;opacity:.7}
+footer{padding:28px 0 96px;font-size:13px;opacity:.7;line-height:1.6}
 footer a{text-decoration:none;border-bottom:1px solid currentColor}
-.small{font-size:14px;opacity:.85;line-height:1.5;margin-top:14px;max-width:60ch}
+
+/* floating copy bar */
+#bar{position:fixed;left:50%;bottom:18px;translate:-50% 140%;z-index:40;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(14,10,36,.86);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);box-shadow:0 20px 50px -15px rgba(0,0,0,.6);transition:translate .5s var(--ease);font-size:14px;white-space:nowrap}
+#bar.show{translate:-50% 0}
+#bar .btn{padding:10px 16px;font-size:14px}
+@media (max-width:520px){#bar span{display:none}#bar{padding:8px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="blob" style="width:44vw;height:44vw;left:-12vw;top:-16vw;background:var(--a)"></div>
   <div class="blob" style="width:36vw;height:36vw;right:-10vw;bottom:-18vw;background:var(--a2)"></div>
-  <div class="ring" style="width:26vw;height:26vw;right:-8vw;top:-8vw"></div>
+  <div class="ring" style="width:22vw;height:22vw;right:-7vw;top:-7vw"></div>
   <div class="wrap grid">
     <div>
       <div class="eyebrow">Shipped</div>
@@ -101,61 +130,68 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
       <p class="lede">Paste one prompt into the AI tool you use at work. It works with whatever your AI is already connected to, like Slack or Teams, email, calendar and docs, and hands you back a page like this one.</p>
       <div class="ctas">
         <button class="btn primary copy">Copy the prompt</button>
-        <a class="btn ghost" href="demo.html" target="_blank" rel="noopener">See the full demo ↗</a>
+        <a class="btn ghost" href="demo.html" target="_blank" rel="noopener">Open the demo ↗</a>
       </div>
       <div class="note" aria-live="polite"></div>
+      <div class="ticks"><span>Free</span><span>Open source</span><span>Read-only</span><span>No sign-up</span></div>
     </div>
-    <div class="phone">
-      <iframe src="demo.html" title="Shipped demo with made-up data" loading="lazy"></iframe>
-      <div class="tag">Live demo · made-up data · scroll inside</div>
+    <div>
+      <div class="device laptop" id="frame">
+        <div class="bezel"><div class="screen"><iframe src="demo.html?embed=auto" title="Shipped demo with made-up data"></iframe></div></div>
+        <div class="base"></div>
+      </div>
+      <div class="cap">Live demo with made-up data. Scroll it, or let it play.</div>
     </div>
   </div>
 </header>
 
-<div class="works" aria-label="Works with the apps your AI is connected to">
-  <div class="lab">Works with whatever your AI is connected to</div>
-  <div class="fade"><div class="marq"><div><span>Slack</span><span>Microsoft Teams</span><span>Zoom</span><span>Gmail</span><span>Outlook</span><span>Google Calendar</span><span>Google Drive</span><span>Docs</span><span>Sheets</span><span>Slides</span><span>OneDrive</span><span>SharePoint</span><span>Notion</span><span>Confluence</span><span>GitHub</span><span>GitLab</span><span>Ramp</span><span>Expensify</span></div><div aria-hidden="true"><span>Slack</span><span>Microsoft Teams</span><span>Zoom</span><span>Gmail</span><span>Outlook</span><span>Google Calendar</span><span>Google Drive</span><span>Docs</span><span>Sheets</span><span>Slides</span><span>OneDrive</span><span>SharePoint</span><span>Notion</span><span>Confluence</span><span>GitHub</span><span>GitLab</span><span>Ramp</span><span>Expensify</span></div></div></div>
-</div>
-
 <section>
   <div class="wrap">
-    <div class="eyebrow" style="color:var(--a2)">How it works</div>
-    <h2>Three steps. No code.</h2>
-    <div class="steps">
-      <div class="step"><b>Open your work AI</b><p>Whichever one you use at work, chat assistant or coding agent (Claude Code, Codex, Cursor, Antigravity). Connect what you have: Slack or Teams, Gmail or Outlook, Google or Outlook calendar, Zoom, Drive, OneDrive or SharePoint (GitHub and expenses are optional). Make sure code execution or file creation is on.</p></div>
-      <div class="step"><b>Paste the prompt</b><p>Tap Copy the prompt, start a new chat, paste. It asks seven quick questions: sources, time window, depth, tone, anything off-limits, moments to catch, and whether to show your company.</p></div>
-      <div class="step"><b>Get your page</b><p>A finished page with your name on it: busiest week, top projects, work bestie, big moments, badges, a persona and a shareable card. Ask for changes as many times as you like.</p></div>
+    <div class="eyebrow" style="color:var(--a2)">What you get</div>
+    <h2>22 cards about your year. Here are six.</h2>
+    <div class="bento">
+      <div class="tile t1"><div><small>Busiest week</small><b>2.4x your average</b><p>The week your calendar looked like a Tetris endgame.</p></div><div class="bars"><i style="height:30%"></i><i style="height:42%"></i><i style="height:36%"></i><i style="height:48%"></i><i class="on" style="height:100%"></i><i style="height:44%"></i><i style="height:34%"></i><i style="height:40%"></i></div></div>
+      <div class="tile t2"><div><small>Work bestie</small><b>The person you actually talk to</b><p>Ranked by messages first, meetings second.</p></div><div class="emo">💬🤝</div></div>
+      <div class="tile t3"><div><small>Rising connection</small><b>38 → 412 messages</b><p>Who you talk to far more now than in January.</p></div><div class="bars" style="color:var(--a2)"><i class="on" style="height:8%"></i><i class="on" style="height:12%"></i><i class="on" style="height:20%"></i><i class="on" style="height:34%"></i><i class="on" style="height:52%"></i><i class="on" style="height:76%"></i><i class="on" style="height:100%"></i></div></div>
+      <div class="tile t4"><div><small>The big moments</small><b>Launches, releases, wins</b><p>A timeline of what actually happened, each one backed by two sources.</p></div><div class="emo">🚀📦🏁🏆</div></div>
+      <div class="tile t5"><div><small>Badges</small><b>Thread Whisperer</b><p>Earned from real thresholds. Some stay locked until next year.</p></div><div class="emo">🧵🔥👀🧳</div></div>
+      <div class="tile t6"><div><small>Your work persona</small><b>The Launch Conductor</b><p>One archetype, three stats to back it up, and a card made for sharing.</p></div><div class="emo">✨🎤</div></div>
     </div>
   </div>
 </section>
 
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--a2)">How it works</div>
+    <h2>Three steps. No code.</h2>
+    <div class="steps">
+      <div class="step"><b>Open your work AI</b><p>Whichever one you use, chat assistant or coding agent. It uses the apps it's already connected to. Make sure it can run code or create files.</p></div>
+      <div class="step"><b>Paste the prompt</b><p>It asks seven quick questions: which sources, what time window, how deep, what tone, anything off-limits, moments to catch, and whether to show your company.</p></div>
+      <div class="step"><b>Get your page</b><p>One file with your name on it. Ask for changes as many times as you like, then share the card if you want to.</p></div>
+    </div>
+    <div class="apps"><em>Works with</em><span>Slack</span><span>Microsoft Teams</span><span>Zoom</span><span>Gmail</span><span>Outlook</span><span>Google Calendar</span><span>Google Drive</span><span>Docs</span><span>Sheets</span><span>Slides</span><span>OneDrive</span><span>SharePoint</span><span>Notion</span><span>Confluence</span><span>GitHub</span><span>GitLab</span><span>Ramp</span><span>Expensify</span><em>and more</em></div>
+  </div>
+</section>
+
 <section class="light">
-  <div class="wrap cols">
-    <div>
-      <div class="eyebrow" style="color:var(--p)">Private by design</div>
-      <h2>Read-only. Yours only.</h2>
-      <ul class="check">
-        <li>It never posts, sends, shares or changes anything in your tools.</li>
-        <li>HR, compensation, company financials, customer data, legal and security material are left out entirely.</li>
-        <li>Private messages only count toward totals and themes. They are never quoted or linked.</li>
-        <li>The page is a single file you keep. Nothing is uploaded anywhere.</li>
-      </ul>
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--p)">Careful by design</div>
+    <h2>Fun on the outside. Sensible underneath.</h2>
+    <div class="trust">
+      <div><i>👀</i><b>It only reads</b><p>It never posts, sends, edits or shares anything in your tools, and it won't share your page for you.</p></div>
+      <div><i>🧹</i><b>It leaves things out</b><p>HR, pay, company finances, customer details, legal and security topics stay off the page. Private messages are never quoted.</p></div>
+      <div><i>📄</i><b>It stays with you</b><p>Your AI does the work inside the tool you already use. The result is one file that only you have.</p></div>
+      <div><i>🔍</i><b>Nothing hidden</b><p>The prompt is plain text and the code is open. Read it yourself, or send it to your IT team first.</p></div>
     </div>
-    <div>
-      <div class="eyebrow" style="color:var(--p)">The prompt</div>
-      <h2>See it first.</h2>
-      <p class="small">It's plain text. Read exactly what it asks your AI to do before you paste it.</p>
-      <div class="ctas"><button class="btn primary copy" style="background:var(--p);color:#fff">Copy the prompt</button></div>
-      <div class="note" aria-live="polite"></div>
-      <details><summary>Show the full prompt</summary><pre id="promptText">Loading…</pre></details>
-    </div>
+    <details><summary>Read the full prompt</summary><pre id="promptText">Loading…</pre></details>
+    <p class="small">Your page is yours to share. Give it a quick look first: you know your workplace better than any prompt does.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap faq">
     <div class="eyebrow" style="color:var(--a2)">Questions</div>
-    <h2>Good to know.</h2>
+    <h2 style="margin-bottom:22px">Good to know.</h2>
     <details><summary>What do I need?</summary><p>An AI tool at work that is connected to your apps (chat, email, calendar, docs) and can run code or create files. Most work AI tools can. If yours can't, the prompt tells you in one sentence what to switch on or ask your admin for.</p></details>
     <details><summary>Where does my data go?</summary><p>Nowhere new. Your AI tool reads your apps the same way it does when you ask it a question. The result is a single file that only you have. Nothing is sent to us, and the page asks search engines not to index it if you ever host it.</p></details>
     <details><summary>Will it slow down Slack or my other tools?</summary><p>It's built not to. It paces its requests, backs off the moment a tool says it's busy, and samples your chat history instead of downloading it. That also means a Standard run takes a while. Pick Quick if you're in a hurry.</p></details>
@@ -167,34 +203,47 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
 
 <section class="cta2">
   <div class="wrap">
-    <h2>Make yours.</h2>
-    <div class="ctas" style="justify-content:center"><button class="btn primary copy">Copy the prompt</button><a class="btn ghost" href="demo.html" target="_blank" rel="noopener">See the full demo ↗</a></div>
+    <h2>Make yours. Then make your team do theirs.</h2>
+    <div class="ctas" style="justify-content:center"><button class="btn dark copy">Copy the prompt</button><button class="btn ghost" id="share">Send to a coworker</button></div>
     <div class="note" aria-live="polite"></div>
   </div>
 </section>
 
 <footer class="wrap">
-  Already made your page in a chat AI with no code access? Add your commits, PRs and CI/CD stats from a coding agent with the <a href="https://github.com/Aakash282/shipped/blob/main/CODE_PROMPT.md">code add-on</a>. · <a href="https://github.com/Aakash282/shipped">Source on GitHub</a><br><br>Free to use, public domain (<a href="https://github.com/Aakash282/shipped/blob/main/LICENSE">Unlicense</a>) · Not affiliated with or endorsed by any of the products named on this page, or any company shown in a generated page. All product names are trademarks of their owners.
+  Made your page in a chat AI with no code access? Add your commits, PRs and deploys from a coding agent with the <a href="https://github.com/Aakash282/shipped/blob/main/CODE_PROMPT.md">code add-on</a>. · <a href="https://github.com/Aakash282/shipped">Source on GitHub</a><br><br>Free to use, public domain (<a href="https://github.com/Aakash282/shipped/blob/main/LICENSE">Unlicense</a>) · Not affiliated with or endorsed by any of the products named on this page, or any company shown in a generated page. All product names are trademarks of their owners.
 </footer>
+
+<div id="bar"><span>Your year at work, in one prompt</span><button class="btn primary copy">Copy the prompt</button></div>
 
 <script>
 (function(){
-  const sources=['PROMPT.md','https://raw.githubusercontent.com/Aakash282/shipped/main/PROMPT.md'];
-  let text=null;
-  const load=async()=>{for(const u of sources){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){text=await r.text();break}}catch(e){}}
-    document.getElementById('promptText').textContent=text||'Could not load the prompt. Open it on GitHub: https://github.com/Aakash282/shipped/blob/main/PROMPT.md';return text};
-  const ready=load();
-  const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}};
+  /* device frame: laptop on wide screens, phone on narrow ones; the demo renders at real size and is scaled to fit */
+  const fr=document.getElementById('frame'),scr=fr.querySelector('.screen'),ifr=fr.querySelector('iframe');
+  function fit(){const lap=matchMedia('(min-width:881px)').matches;fr.className='device '+(lap?'laptop':'phone');
+    const W=lap?1280:390,H=lap?800:800,k=scr.clientWidth/W;
+    ifr.style.width=W+'px';ifr.style.height=H+'px';ifr.style.transform='scale('+k+')';scr.style.height=Math.round(H*k)+'px'}
+  fit();addEventListener('resize',fit);
+
+  /* prompt: always the current PROMPT.md */
+  const sources=['PROMPT.md','https://raw.githubusercontent.com/Aakash282/shipped/main/PROMPT.md'];let text=null;
+  const ready=(async()=>{for(const u of sources){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){text=await r.text();break}}catch(e){}}
+    document.getElementById('promptText').textContent=text||'Could not load the prompt. Open it on GitHub: https://github.com/Aakash282/shipped/blob/main/PROMPT.md';return text})();
+  const put=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}};
+  const flash=(btn,label)=>{const o=btn.dataset.o||(btn.dataset.o=btn.textContent);btn.textContent=label;btn.classList.add('done');setTimeout(()=>{btn.textContent=o;btn.classList.remove('done')},2600)};
+  const noteFor=btn=>btn.closest('section,header')?.querySelector('.note');
   document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
-    const note=btn.closest('div').parentElement.querySelector('.note');
-    const t=text||await ready;
-    if(!t){note.textContent='Could not load the prompt. Open it on GitHub instead.';return}
-    const ok=await copy(t);
-    const orig=btn.textContent;
-    btn.textContent=ok?'Copied ✓':'Copy failed';btn.classList.toggle('done',ok);
-    note.textContent=ok?'Now open your work AI tool, start a new chat, and paste.':'Use "Show the full prompt" below and copy it by hand.';
-    setTimeout(()=>{btn.textContent=orig;btn.classList.remove('done')},2600);
-  }));
+    const t=text||await ready,note=noteFor(btn);
+    if(!t){if(note)note.textContent='Could not load the prompt. Use "Read the full prompt" further down.';return}
+    const ok=await put(t);flash(btn,ok?'Copied ✓':'Copy failed');
+    if(note)note.textContent=ok?'Copied. Now open your work AI, start a new chat, and paste.':'Use "Read the full prompt" further down and copy it by hand.'}));
+  const sh=document.getElementById('share');
+  sh.addEventListener('click',async()=>{const d={title:'Shipped: your year at work, in one prompt',text:'Paste one prompt into your work AI and get your year in review.',url:location.origin+location.pathname};
+    if(navigator.share){try{await navigator.share(d)}catch(e){}return}
+    const ok=await put(d.url);flash(sh,ok?'Link copied ✓':'Copy failed')});
+
+  /* floating copy bar once the hero is out of view */
+  const bar=document.getElementById('bar');
+  new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting)).observe(document.getElementById('top'));
 })();
 </script>
 </body>
