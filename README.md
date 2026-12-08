@@ -8,7 +8,7 @@ The design work is done once, here. The agent only collects data and fills in a 
 
 ## How to use it
 
-1. In whichever AI tool you use at work (it needs code execution or file creation turned on), connect your work tools: Slack or Teams, email, calendar, docs, and optionally GitHub and Ramp or Expensify.
+1. In whichever AI tool you use at work (it needs code execution or file creation turned on), connect what you have: Slack or Teams, Gmail or Outlook, Google or Outlook calendar, Zoom, Google Drive, OneDrive or SharePoint, and optionally GitHub and Ramp or Expensify.
 2. Copy all of [`PROMPT.md`](PROMPT.md), paste it in, and answer its seven quick questions (sources, time window, depth, tone, anything off-limits, must-catch moments, whether to show your company).
 3. You get back a finished page, `Shipped.html`, then tune it as many times as you like ("drop that channel", "add the offsite").
 4. No code tools in your chat? The agent hands you a two-line message to paste into a coding agent (Claude Code, Codex, Cursor, Antigravity or similar), which adds your commits, PRs, and CI/CD stats from [`CODE_PROMPT.md`](CODE_PROMPT.md).

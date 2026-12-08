@@ -1,11 +1,11 @@
 # Shipped: your year at work, in one prompt
 
-A fun, visual year in review of your work, made by the AI tool you use at work from your own Slack or Teams, email, calendar and docs.
+A fun, visual year in review of your work, made by the AI tool you use at work from your own Slack or Teams, email, calendar, meetings and docs.
 
 **See what you get:** https://aakash282.github.io/shipped/demo.html (made-up data)
 **Copy the prompt with one tap:** https://aakash282.github.io/shipped/
 
-1. **Open the AI tool you use at work** and connect your work apps (Slack or Teams, email, calendar, docs; GitHub and Ramp or Expensify are optional). Make sure code execution or file creation is turned on.
+1. **Open the AI tool you use at work** and connect what you have: Slack or Teams, Gmail or Outlook, Google or Outlook calendar, Zoom, Drive, OneDrive or SharePoint (GitHub and Ramp or Expensify are optional). Make sure code execution or file creation is turned on.
 2. **Copy the prompt** (the button on the page above, or the copy icon on the box below) and paste it into a new chat.
 3. **Answer its seven quick questions.** You get back a finished page with your name on it. Ask for changes as many times as you like.
 
@@ -49,8 +49,13 @@ Skip entirely any channel, label, folder, repo, or event whose name suggests tho
 - **Keep a ledger.** In your sandbox, keep `ledger.md` with these headings: Counts, People, Threads, Docs, Meetings, Moments, Themes, Notes. After every tool result, write the distilled facts there in one line each (date, what, signal strength, link) and move on. Later steps read the ledger, not old tool results.
 - **Metadata first, content second.** Count with search totals and metadata. Read content only for the items the attention ranking picks (step 4).
 - **Slice by time.** Query month by month with date filters. When a tool pages results, follow the next-page token until it comes back empty. Never treat a first page (often 100 items) as the whole set.
-- **Parallelize.** Make independent calls together. If you can spawn sub-agents, give each one a source (chat, docs, calendar and email, code). Each sub-agent gets Section 0 word for word, the run settings, its budget, and the ledger format, and returns only ledger lines.
-- **Two strikes.** If a source fails twice, note it in the ledger and move on.
+- **Parallelize across services, never within one.** Calls to different services (say, chat and calendar) can run together; calls to the same service go one at a time. If you can spawn sub-agents, give each one a source (chat, docs, calendar and email, meetings, code). Each sub-agent gets Section 0 word for word, the run settings, its budget, and the ledger format, and returns only ledger lines.
+- **Two strikes.** If a source fails twice for any reason other than rate limits, note it in the ledger and move on.
+- **Be a polite neighbor: never slow down my tools or my coworkers'.** Many work connectors share one rate limit across everyone at the company using the same AI app, and some have daily caps. So:
+  - Make at most about 10 calls per minute to any single service (Slack, Teams, Google, Microsoft 365, Zoom), and pause briefly between calls to the same one.
+  - If a call comes back rate-limited (a "429", "too many requests", "rate limited", or "retry after" message), stop calling that service. Wait as long as it says, or 60 seconds if it doesn't say, then try once more. Double the wait each time it happens again. After the third time, stop using that source for this run, mark its numbers "est." from what you already have, and tell me at the end.
+  - Never bulk-export, mirror, or page through every message or file. Use search totals for counts and read only what the attention ranking picks.
+  - Respect each tool's per-source cap in the depth table below, even if the total budget has room left.
 - **Don't narrate** while working. One short status line per phase is plenty.
 
 ## 2. Setup check (before anything else)
@@ -68,7 +73,7 @@ If that fails, try in order:
 
 Then read `shipped/SCHEMA.md` (short). Open `shipped/sample-data.json` only if something in the schema is unclear.
 
-Then, silently: list which tools you actually have (chat, email, calendar, docs, code, expenses, memory or past chats), and work out my name, email, chat user ID, and code handle.
+Then, silently: list which tools you actually have, whatever the vendor: chat (Slack, Microsoft Teams, Zoom Team Chat), email (Gmail, Outlook), calendar (Google Calendar, Outlook), meetings (Zoom, Teams meetings), docs (Google Drive, OneDrive, SharePoint, Notion, Confluence), code, expenses, and memory or past chats. Then and work out my name, email, chat user ID, and code handle.
 
 ## 3. Intake: ask exactly these questions
 
@@ -76,7 +81,7 @@ Ask all seven in one go, worded as below, in this order. Use your multiple-choic
 
 1. **Which sources should I use?** (multi-select) One option per tool you found in step 2, all pre-selected except expenses. List tools I could connect but haven't as "(not connected)" so I know what's missing.
 2. **What time window?** This year so far (default) · Last 12 months · Something else (type it)
-3. **How deep should I go?** Quick (counts and a light skim) · Standard (default: reads the threads and docs that got the most attention) · Deep (most thorough, slowest)
+3. **How deep should I go?** Quick (counts and a light skim) · Standard (default: reads the threads and docs that got the most attention) · Deep (most thorough, slowest; best started at the end of your workday)
 4. **What tone?** Celebratory (default) · Light roast · Deadpan corporate
 5. **Anything off-limits?** Channels, projects, people, or topics to leave out. (optional, free text)
 6. **Any big moments I must catch?** Launches, releases, events, wins. (optional, free text)
@@ -93,6 +98,8 @@ Budgets by depth (tool calls are a ceiling, not a target):
 | DM / group DM partners skimmed | 3 | 8 | 15 |
 | Docs read | 10 | 30 | 75 |
 | Company-wide announcement emails read | 5 | 15 | 30 |
+| Meeting recordings or AI summaries read | 3 | 10 | 25 |
+| Calls to any one service, ceiling | 25 | 60 | 120 |
 
 ## 4. Collect in three layers
 
@@ -103,7 +110,7 @@ Budgets by depth (tool calls are a ceiling, not a target):
 **Layer C: moments sweep.** Find dated candidates for the big-moments timeline from:
 - announcement-type channels (names containing announce, general, all, company, launch, release, ship, wins, news),
 - keyword searches: launched, shipped, released, live, GA, go-live, milestone, kickoff, rollout, demo day, offsite, all-hands, summit, conference, award, record, first, "welcome to the team",
-- calendar events (launches, offsites, all-hands, conferences, demo days),
+- calendar and meeting events (launches, offsites, all-hands, town halls, webinars, conferences, demo days),
 - doc titles (PRD, launch plan, release notes, roadmap, strategy, retro, OKR, all-hands deck),
 - my answer to question 6.
 
@@ -111,10 +118,11 @@ Keep a candidate only if it's in my window and corroborated by at least two sign
 
 **Per source:**
 
-- **Chat (Slack/Teams).** A: my messages per month and per week; per channel; per DM and group-DM partner; messages exchanged with my top 15 partners **per month** (needed for the rising connection). For the send-time heatmap, pull timestamps (metadata only) for two sample weeks per month. B: threads I took part in, ranked by replies plus reactions, stratified by month; my most-reacted public messages; the top posts in announcement channels. Skim DMs and group DMs with my top partners in one early and one late month, for themes only.
-- **Docs (Google Drive or similar).** A: list month by month with a query like `modifiedTime >= '<month start>' and modifiedTime < '<next month>' and ('me' in writers or owner = 'me')`, metadata only (no content snippets), largest page size, following `nextPageToken` until empty. Dedupe by file ID. Count docs I created with `creator = 'me'` and `createdTime` per month. Note that Drive only exposes a file's last edit time, so per-week doc activity is "est." B: rank by comments, collaborators, my views, and title signals (PRD, launch, strategy, roadmap, retro, release notes); read the top docs within budget using brief snippets; for slide decks, the title and first slides are enough.
-- **Calendar.** A: every event per month, paged; count accepted ones. B: recurring series, the biggest meetings, the longest meeting, meeting-free days, co-attendees (meetings of 15 or fewer people). C: offsites, launches, all-hands, conferences, travel cities.
-- **Email.** A: sent and received counts per month from search totals; top internal correspondents from headers. Read no message bodies, except company-wide announcement emails (sent to all-company lists) within budget, and only for moments.
+- **Chat (Slack, Microsoft Teams, or Zoom Team Chat).** Treat Teams channels like Slack channels and Teams chats like DMs. A: my messages per month and per week; per channel; per DM and group-DM partner; messages exchanged with my top 15 partners **per month** (needed for the rising connection). For the send-time heatmap, pull timestamps (metadata only) for two sample weeks per month. B: threads I took part in, ranked by replies plus reactions, stratified by month; my most-reacted public messages; the top posts in announcement channels. Skim DMs and group DMs with my top partners in one early and one late month, for themes only.
+- **Docs (Google Drive, OneDrive, SharePoint, or similar).** A: list month by month with a date-filtered search (for Google Drive, a query like `modifiedTime >= '<month start>' and modifiedTime < '<next month>' and ('me' in writers or owner = 'me')`; for OneDrive or SharePoint, the connector's search filtered on last-modified date and files I created or edited), metadata only (no content snippets), largest page size, following the next-page token until empty. Dedupe by file ID. Count docs I created with `creator = 'me'` and `createdTime` per month. Note that Drive only exposes a file's last edit time, so per-week doc activity is "est." B: rank by comments, collaborators, my views, and title signals (PRD, launch, strategy, roadmap, retro, release notes); read the top docs within budget using brief snippets; for slide decks, the title and first slides are enough.
+- **Calendar (Google Calendar or Outlook).** A: every event per month, paged; count accepted ones. B: recurring series, the biggest meetings, the longest meeting, meeting-free days, co-attendees (meetings of 15 or fewer people). C: offsites, launches, all-hands, conferences, travel cities.
+- **Meetings (Zoom, Teams meetings), if connected.** A: meetings attended and hours per month, de-duplicated against the calendar; most frequent co-attendees. B: within budget, read recordings' AI summaries or transcripts of the highest-attention meetings (large, recurring, or launch-related) for themes and moments only. Skip 1:1s and anything with a sensitive title, and never quote them.
+- **Email (Gmail or Outlook).** A: sent and received counts per month from search totals; top internal correspondents from headers. Read no message bodies, except company-wide announcement emails (sent to all-company lists) within budget, and only for moments.
 - **Code (GitHub/GitLab), only if connected.** Commits, PRs opened and merged, reviews per week; top repos; biggest merged PR; most-discussed PR; streak; languages; CI runs and deploys I triggered. If no code tool is connected, set `meta.codePending` to true and do step 9 at the end.
 - **Expenses (only if I said yes).** My own transactions only: priciest week, top 5 categories, trip count, rounded totals.
 - **Memory and past chats.** Project names, themes, and moments I mentioned. Never use them for numbers.
@@ -137,7 +145,7 @@ Keep a candidate only if it's in my window and corroborated by at least two sign
 
 ## 6. Brand and design pass
 
-1. Search my docs for brand material: titles containing brand guidelines, brand guide, style guide, brand book, design system, visual identity, or logo usage. Read brief snippets for hex colors and font names.
+1. Search my docs (Drive, OneDrive, SharePoint, or wherever my files live) for brand material: titles containing brand guidelines, brand guide, style guide, brand book, design system, visual identity, or logo usage. Read brief snippets for hex colors and font names.
 2. If that finds nothing clear, do one or two web searches (`<company> brand guidelines`, `<company> press kit`) and fetch the best result or the company homepage to pull hex colors and fonts. Also write a one-line `companyBlurb`.
 3. Map what you find: `primary` = main brand color, `accent` = the most vivid secondary color, `accent2` = a third color clearly different from both, `dark` = the brand's near-black, `light` = its near-white. Fonts must be Google Fonts. If the brand font isn't one, use the closest Google Font (e.g. a geometric sans becomes Space Grotesk or Inter).
 4. If you find nothing reliable, leave `brand` out; the defaults are designed to look good.
