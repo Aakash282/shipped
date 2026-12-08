@@ -56,5 +56,3 @@ The prompt clones this repo, so it must stay **public**.
 ## License and credit
 
 [MIT](LICENSE) © 2026 Aakash Indurkhya. Free to use, change and share; please keep the copyright notice. Provided as-is, without warranty.
-
-Made by [Aakash Indurkhya](https://github.com/Aakash282). If you make something with it, I'd love to see it.
