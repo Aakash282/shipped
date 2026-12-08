@@ -52,3 +52,13 @@ The prompt is read-only and forbids sending, posting, or sharing on your behalf.
 The landing page and demo are served by GitHub Pages from the root of `main` (a `.nojekyll` file keeps `PROMPT.md` served as plain text for the copy button).
 
 The prompt clones this repo, so it must stay **public**.
+
+## Using this at work
+
+Shipped runs inside your own AI tool, with your own access, and only reads. You're responsible for using it in line with your employer's policies on AI tools and company data. Check before connecting work apps if you're unsure. The output is a file only you have; review it before sharing anywhere. Company names, logos and brands shown in a generated page belong to their owners, and Shipped isn't affiliated with any of them.
+
+## License and credit
+
+[MIT](LICENSE) © 2026 Aakash Indurkhya. Free to use, change and share; please keep the copyright notice. Provided as-is, without warranty.
+
+Made by [Aakash Indurkhya](https://github.com/Aakash282). If you make something with it, I'd love to see it.
