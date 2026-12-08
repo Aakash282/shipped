@@ -8,23 +8,24 @@ The design work is done once, here. The agent only collects data and fills in a 
 
 ## How to use it
 
-1. Connect your tools to Claude (or another agent).
-2. Paste [`PROMPT.md`](PROMPT.md) (everything below its line).
-3. The agent collects your stats, writes `data.json`, and runs `build.py` against `template.html`. You get one self-contained HTML file.
+1. In Claude (or another agent with code execution), connect your work tools: Slack, email, calendar, GitHub, docs, and optionally Ramp or Expensify.
+2. Paste [`PROMPT.md`](PROMPT.md) (everything below its line) and answer its one quick question.
+3. You get back a finished page, `Shipped.html`. That's it.
 
-If the agent can't run code, it gives you the JSON. Open `template.html`, click **Load data**, and paste it in. Nothing leaves the page.
+Behind the scenes the agent collects your stats into a small data object, clones this repo into its sandbox, and runs `build.py` to drop the data in. The design is never regenerated, so the agent's effort goes into your data.
+
+Requires code execution (in Claude: "Code execution and file creation" turned on) with github.com reachable. Claude's default "Package managers only" network setting allows `git clone` from GitHub.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `template.html` | The page. Renders entirely from embedded JSON; no build step, no dependencies besides Google Fonts. |
+| `template.html` | The finished page with an empty data slot. All styling and animation is inline; nothing to install. |
 | `index.html` | The template with `sample-data.json` baked in (the demo). |
-| `sample-data.json` | A fully made-up example (Jordan Rivera at "Kestrel Labs"). Doubles as a schema reference. |
+| `sample-data.json` | A fully made-up example (Jordan Rivera at "Kestrel Labs"). |
 | `SCHEMA.md` | Compact field reference the agent reads. |
-| `build.py` | Injects a JSON file into the template, or makes a URL with the data in its `#fragment`. Python standard library only. |
+| `build.py` | Drops a data file into the template. Python standard library only. |
 | `PROMPT.md` | The agent prompt: privacy guardrails, token budget, what to collect, how to build. |
-
 ## The page
 
 - 20 full-screen cards: cover, year in numbers, busiest and most productive weeks (with weekly charts), top project and top 5, work bestie and top 5, greatest-hit messages, longest thread, top channels and emoji, day-by-hour heatmap, meetings, code, docs, priciest week, badge wall (with locked badges and progress), persona reveal, month-by-month highlights, and a 9:16 screenshot card.
@@ -40,4 +41,4 @@ The prompt is read-only and forbids sending, posting, or sharing on your behalf.
 
 ## Hosting note
 
-The prompt fetches `template.html`, `build.py` and `SCHEMA.md` from `raw.githubusercontent.com`. That only works while this repo is **public**, or for an agent that has GitHub access to it. If you make it private, either give the agent access or point the prompt at another public copy.
+The prompt clones this repo, so it must stay **public**.

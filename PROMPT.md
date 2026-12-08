@@ -29,7 +29,7 @@ Practical filter: skip channels, labels, folders, repos, and events whose names 
 
 ## 1. Be token efficient
 
-1. **Never pull the HTML template into this conversation.** Fetch it only into a sandbox, or not at all (see step 5).
+1. **Never pull the HTML template into this conversation.** Download it straight into your sandbox (step 5); never print or read it.
 2. **Counts before content.** Use searches that return totals or metadata (sender, date, channel, reaction/reply counts). Never read email bodies; headers only.
 3. **Bucket by time.** Query per month or ISO week with date filters instead of paging the year item by item.
 4. **Minimal fields.** No attachments, transcripts, or diffs.
@@ -42,7 +42,7 @@ Practical filter: skip channels, labels, folders, repos, and events whose names 
 
 ## 2. Kickoff: one quick check, then go
 
-Check which connectors you have and resolve my identity (name, chat user ID, email, code handle). Then ask me ONE short message, multiple choice if supported, with defaults so I can reply "go":
+First, in your code sandbox, run the clone in step 5 (it's tiny). If it fails, stop and tell me in one plain sentence what to turn on; don't collect anything. Then check which connectors you have and resolve my identity (name, chat user ID, email, code handle). Then ask me ONE short message, multiple choice if supported, with defaults so I can reply "go":
 - Time window: Jan 1 of this year to today (default)
 - Anything else to exclude (channels, projects, people)?
 - Tone: celebratory (default), light roast, or deadpan corporate
@@ -52,7 +52,7 @@ No answer means defaults.
 
 ## 3. Learn the data shape
 
-Read `https://raw.githubusercontent.com/Aakash282/shipped/main/SCHEMA.md` (small). Open `sample-data.json` from the same folder only if something in the schema is unclear. Match the schema exactly. Every section except `meta` is optional.
+Read `shipped/SCHEMA.md` from the clone (small). Open `shipped/sample-data.json` only if something in the schema is unclear. Match the schema exactly. Every section except `meta` is optional.
 
 ## 4. Collect and compute
 
@@ -79,20 +79,20 @@ Then compute:
 
 Before building, re-check every excerpt, name, title, and link against Section 0, and spot-check 3 numbers.
 
-## 5. Build and deliver (pick the first path that works)
+## 5. Build and deliver
 
-**A. You have a sandbox with network access (best):**
+Do this in your code sandbox. The person running this prompt may not be technical: never show them JSON, code, or commands, and never ask them to run or paste anything.
+
 ```bash
-mkdir -p ww && cd ww
-curl -fsSLO https://raw.githubusercontent.com/Aakash282/shipped/main/template.html
-curl -fsSLO https://raw.githubusercontent.com/Aakash282/shipped/main/build.py
-# write your JSON to data.json, then:
-python3 build.py data.json "Shipped.html"
+git clone --depth 1 https://github.com/Aakash282/shipped.git
+# if git is blocked, try instead:
+# mkdir shipped && cd shipped && curl -fsSLO https://raw.githubusercontent.com/Aakash282/shipped/main/template.html -O https://raw.githubusercontent.com/Aakash282/shipped/main/build.py && cd ..
+# save your data object as data.json, then:
+python3 shipped/build.py data.json "Shipped.html"
 ```
-Give me `Shipped.html` as a file (or a private artifact made from that file, without rewriting it).
 
-**B. You have a sandbox but cannot reach GitHub:** write `data.json` and give it to me as a file. Tell me to open the template, click **Load data**, and drop the file in.
+`Shipped.html` is the finished, self-contained page. Give it to me as a file I can open, and if your app can show or publish HTML privately, show it to me there too. Do not edit or rewrite the HTML yourself.
 
-**C. No sandbox:** output the JSON in one code block, nothing else in it. Tell me to open the template, click **Load data**, and paste it.
+If you have no code sandbox, or it cannot reach github.com, stop before collecting anything and tell me in one plain sentence what to turn on (in Claude: "Code execution and file creation" in Settings) or what to ask my admin to allow (github.com in the code sandbox's network settings). Don't hand me data to assemble myself.
 
-Then, briefly: my 3 headline stats, sections you left out and why, sources that failed, and what you excluded for sensitivity (category level only). Remind me to review before sharing and that links only work for people who already have access. Do not offer to send or post it.
+When you deliver, say briefly in plain words: my 3 headline stats, any parts you left out and why, any tool that didn't work, and what kinds of material you skipped for privacy. Remind me to look it over before sharing and that links only work for people who already have access. Do not offer to send or post it.
