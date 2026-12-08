@@ -93,7 +93,7 @@ const src = s => s ? `<footer class="src">How we counted: ${esc(s)}</footer>` : 
 const weekCmp = st => `<div class="grid cmp">${st.map(x=>`<div class="box" data-a="up"><div class="num">${cnt(x.value)}</div><div class="lbl">${esc(x.label)}</div>${x.avg!=null?`<div class="vs">vs ${nf(x.avg)} avg</div>`:''}</div>`).join('')}</div>`;
 
 /* ---------- the low-key credit on the last card (swap for a short link later) ---------- */
-const PROMPT_URL='https://github.com/Aakash282/shipped/blob/main/PROMPT.md', PROMPT_LABEL='github.com/Aakash282/shipped';
+const PROMPT_URL='https://aakash282.github.io/shipped/', PROMPT_LABEL='aakash282.github.io/shipped';
 
 /* ---------- sections ---------- */
 function build(D){
