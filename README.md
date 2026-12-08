@@ -24,15 +24,15 @@ Works in any AI tool with code execution and connectors to your work apps. The t
 | `template.html` | The finished page with an empty data slot. All styling and animation is inline; nothing to install. |
 | `index.html` | The landing page (GitHub Pages): copy-prompt button, live demo, how it works, privacy. |
 | `demo.html` | The template with `sample-data.json` baked in. |
-| `gist/shipped.md` | One-file version for a gist: instructions plus the prompt in a copyable box. |
-| `sync.py` | Maintainer helper: rebuilds `demo.html` and `gist/shipped.md` after changes. |
+| `sync.py` | Maintainer helper: rebuilds `demo.html` after template or sample changes. |
+| `og.jpg` | Link-preview image for the landing page. |
 | `sample-data.json` | A fully made-up example (Jordan Rivera at "Kestrel Labs"). |
 | `sample-logo.svg` | The made-up Kestrel Labs logo used by the sample. |
 | `SCHEMA.md` | Compact field reference the agent reads. |
 | `build.py` | Checks the data (units, colors, lengths, em dashes, sensitive words, link safety), drops it into the template, and can extract it back out. Python standard library only. |
 | `PROMPT.md` | The agent prompt: fixed intake, privacy guardrails, three-layer collection (counts, attention-weighted reading, moments sweep), brand pass, build, tuning loop. |
-| `HOW_TO_USE.md` | Three plain steps for non-technical users (also the first file of the shareable gist). |
 | `CODE_PROMPT.md` | Follow-up for coding agents: adds git, PR, review, and CI/CD stats to an existing page. |
+
 ## The page
 
 - 22 full-screen cards: cover, year in numbers, busiest and most productive weeks (with weekly charts), top project and top 5, work bestie and top 5, rising connection (who you talk to far more now than in January), greatest-hit messages, longest thread, top channels and emoji, day-by-hour heatmap, meetings, code and CI/CD, docs, priciest week, badge wall, persona reveal, the big-moments timeline (launches, releases, company events), month-by-month highlights, and a 9:16 screenshot card.
