@@ -640,65 +640,70 @@
     "name": "Priya Natarajan",
     "initials": "PN",
     "role": "Eng Lead, Tailwind",
-    "total": 2311,
+    "total": 2300,
     "breakdown": {
-     "chat": 1480,
+     "chat": 1470,
      "meetings": 212,
      "email": 91,
      "reviews": 528
     },
-    "blurb": "512 DMs, 212 shared meetings, and one legendary whiteboard session."
+    "blurb": "Daily DMs, 212 shared meetings, and one legendary whiteboard session.",
+    "approx": true
    },
    {
     "name": "Marcus Webb",
     "initials": "MW",
     "role": "Design Lead",
-    "total": 1544,
+    "total": 1540,
     "breakdown": {
-     "chat": 1102,
+     "chat": 1100,
      "meetings": 188,
      "email": 54,
      "reviews": 200
-    }
+    },
+    "approx": true
    },
    {
     "name": "Elena Sokolova",
     "initials": "ES",
     "role": "Data Science",
-    "total": 1203,
+    "total": 1200,
     "breakdown": {
-     "chat": 801,
+     "chat": 800,
      "meetings": 143,
      "email": 88,
      "reviews": 171
-    }
+    },
+    "approx": true
    },
    {
     "name": "Theo Okafor",
     "initials": "TO",
     "role": "Solutions Architect",
-    "total": 987,
+    "total": 990,
     "breakdown": {
      "chat": 640,
      "meetings": 201,
      "email": 146,
      "reviews": 0
-    }
+    },
+    "approx": true
    },
    {
     "name": "Hana Kimura",
     "initials": "HK",
     "role": "QA Lead",
-    "total": 842,
+    "total": 840,
     "breakdown": {
-     "chat": 512,
+     "chat": 510,
      "meetings": 96,
      "email": 22,
      "reviews": 212
-    }
+    },
+    "approx": true
    }
   ],
-  "source": "DMs + mentions + shared threads + shared meetings (15 people or fewer) + emails + PR reviews in either direction."
+  "source": "Chat estimated for the full year from two-week samples, scaled from the first message with each person; plus shared meetings (15 people or fewer), emails and PR reviews."
  },
  "risingConnection": {
   "name": "Elena Sokolova",

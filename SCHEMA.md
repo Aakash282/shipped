@@ -18,8 +18,8 @@ One JSON object. Only `meta` is required. **Units are never implied: percentages
                       "stats": [ { "label": "messages", "value": 0, "avg": 0 } ] },   // index = position in weekly.busy
   "productiveWeek": { "...same as busiestWeek, index into weekly.productive", "highlights": [ { "kind": "PR", "title": "", "url": "" } ] },
   "projects": { "items": [ { "name": "", "share": 0.34, "channels": 0, "repos": 0, "meetings": 0, "docs": 0, "blurb": "", "url": "" } ] },  // top 5, #1 gets a hero card
-  "people":   { "items": [ { "name": "", "initials": "", "role": "", "total": 0, "blurb": "",
-                             "breakdown": { "chat": 0, "meetings": 0, "email": 0, "reviews": 0 } } ] },              // top 5 in ranked order, #1 = work bestie; total and breakdown are plain counts
+  "people":   { "items": [ { "name": "", "initials": "", "role": "", "total": 0, "approx": true, "blurb": "",
+                             "breakdown": { "chat": 0, "meetings": 0, "email": 0, "reviews": 0 } } ] },              // top 5 in ranked order, #1 = work bestie; total and breakdown are whole-window counts; approx:true shows a ~
   "risingConnection": { "name": "", "initials": "", "role": "", "unit": "messages", "early": 0, "earlyLabel": "Jan to Mar",
                         "late": 0, "lateLabel": "Sep to Nov", "series": [0], "seriesLabels": ["J"], "blurb": "" },  // series = per month
   "greatestHits": { "items": [ { "channel": "#x", "date": "Sep 17", "excerpt": "user's own words, max 25 words",

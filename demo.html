@@ -679,65 +679,70 @@ body.embed .card{padding-top:48px}
     "name": "Priya Natarajan",
     "initials": "PN",
     "role": "Eng Lead, Tailwind",
-    "total": 2311,
+    "total": 2300,
     "breakdown": {
-     "chat": 1480,
+     "chat": 1470,
      "meetings": 212,
      "email": 91,
      "reviews": 528
     },
-    "blurb": "512 DMs, 212 shared meetings, and one legendary whiteboard session."
+    "blurb": "Daily DMs, 212 shared meetings, and one legendary whiteboard session.",
+    "approx": true
    },
    {
     "name": "Marcus Webb",
     "initials": "MW",
     "role": "Design Lead",
-    "total": 1544,
+    "total": 1540,
     "breakdown": {
-     "chat": 1102,
+     "chat": 1100,
      "meetings": 188,
      "email": 54,
      "reviews": 200
-    }
+    },
+    "approx": true
    },
    {
     "name": "Elena Sokolova",
     "initials": "ES",
     "role": "Data Science",
-    "total": 1203,
+    "total": 1200,
     "breakdown": {
-     "chat": 801,
+     "chat": 800,
      "meetings": 143,
      "email": 88,
      "reviews": 171
-    }
+    },
+    "approx": true
    },
    {
     "name": "Theo Okafor",
     "initials": "TO",
     "role": "Solutions Architect",
-    "total": 987,
+    "total": 990,
     "breakdown": {
      "chat": 640,
      "meetings": 201,
      "email": 146,
      "reviews": 0
-    }
+    },
+    "approx": true
    },
    {
     "name": "Hana Kimura",
     "initials": "HK",
     "role": "QA Lead",
-    "total": 842,
+    "total": 840,
     "breakdown": {
-     "chat": 512,
+     "chat": 510,
      "meetings": 96,
      "email": 22,
      "reviews": 212
-    }
+    },
+    "approx": true
    }
   ],
-  "source": "DMs + mentions + shared threads + shared meetings (15 people or fewer) + emails + PR reviews in either direction."
+  "source": "Chat estimated for the full year from two-week samples, scaled from the first message with each person; plus shared meetings (15 people or fewer), emails and PR reviews."
  },
  "risingConnection": {
   "name": "Elena Sokolova",
@@ -1529,10 +1534,10 @@ function build(D){
   if(has(D.people)){const P=D.people.items,b=P[0],keys=['chat','meetings','email','reviews'],cols=['var(--a)','var(--a2)','#FFD43B','var(--p2)'];
     const tot=keys.reduce((a,k)=>a+(b.breakdown?.[k]||0),0)||1;
     add('a2',`<div class="split"><div><div class="eyebrow" data-a="up">Your work bestie</div><h2 data-a="blur" data-p>${esc(b.name)}</h2>${b.role?`<p class="lede" data-a="up" style="margin-top:10px" data-p>${esc(b.role)}</p>`:''}
-      <p class="lede" data-a="up"><b class="disp" style="font-size:1.6em">${cnt(b.total)}</b> interactions. ${esc(b.blurb||'')}</p>
+      <p class="lede" data-a="up"><b class="disp" style="font-size:1.6em">${cnt(b.total,b.approx?'~':'')}</b> interactions. ${esc(b.blurb||'')}</p>
       ${b.breakdown?`<div data-a="up"><div class="stack">${keys.map((k,i)=>`<span class="hbar" style="--i:${i};width:${(b.breakdown[k]||0)/tot*100}%;background:${cols[i]}"></span>`).join('')}</div><div class="legend">${keys.filter(k=>b.breakdown[k]).map(k=>`<span><i style="background:${cols[keys.indexOf(k)]}"></i>${k} ${nf(b.breakdown[k])}</span>`).join('')}</div></div>`:''}</div>
       <div data-a="scale" style="justify-self:center"><div class="avatar" data-p>${esc(b.initials||b.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</div></div></div>`, D.people.source);
-    add('dark',`<div class="eyebrow" data-a="up">Top 5 collaborators</div><h2 data-a="left" style="margin-bottom:20px">Your inner circle.</h2>${ranks(P,x=>x.total,{sub:x=>esc(x.role||''),p:1})}`, D.people.source);
+    add('dark',`<div class="eyebrow" data-a="up">Top 5 collaborators</div><h2 data-a="left" style="margin-bottom:20px">Your inner circle.</h2>${ranks(P,x=>x.total,{fmt:x=>(x.approx?'~':'')+nf(x.total),sub:x=>esc(x.role||''),p:1})}`, D.people.source);
   }
 
   if(has(D.risingConnection)){const r=D.risingConnection,ser=r.series||[],mx=Math.max(1,...ser);
