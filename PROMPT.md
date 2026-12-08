@@ -156,7 +156,7 @@ For each request, edit `data.json`, rebuild, and give me the new file (`Shipped 
 
 If no code tool was connected, finish everything above first. Then tell me, in plain words: my code stats aren't included because this chat can't reach my code tools, and I can add them by:
 1. downloading `Shipped.html`,
-2. opening a coding agent where I'm signed in to GitHub (Claude Code, Codex, Cursor, or similar),
+2. opening a coding agent where I'm signed in to GitHub (Claude Code, Codex, Cursor, Antigravity, or similar),
 3. pasting this message:
 
 ```

@@ -11,7 +11,7 @@ The design work is done once, here. The agent only collects data and fills in a 
 1. In whichever AI tool you use at work (it needs code execution or file creation turned on), connect your work tools: Slack or Teams, email, calendar, docs, and optionally GitHub and Ramp or Expensify.
 2. Copy all of [`PROMPT.md`](PROMPT.md), paste it in, and answer its seven quick questions (sources, time window, depth, tone, anything off-limits, must-catch moments, whether to show your company).
 3. You get back a finished page, `Shipped.html`, then tune it as many times as you like ("drop that channel", "add the offsite").
-4. No code tools in your chat? The agent hands you a two-line message to paste into a coding agent (Claude Code, Codex, Cursor or similar), which adds your commits, PRs, and CI/CD stats from [`CODE_PROMPT.md`](CODE_PROMPT.md).
+4. No code tools in your chat? The agent hands you a two-line message to paste into a coding agent (Claude Code, Codex, Cursor, Antigravity or similar), which adds your commits, PRs, and CI/CD stats from [`CODE_PROMPT.md`](CODE_PROMPT.md).
 
 Behind the scenes the agent collects your stats into a small data object, clones this repo into its sandbox, and runs `build.py` to drop the data in. The design is never regenerated, so the agent's effort goes into your data.
 
@@ -28,6 +28,7 @@ Works in any AI tool with code execution and connectors to your work apps. The t
 | `SCHEMA.md` | Compact field reference the agent reads. |
 | `build.py` | Checks the data (units, colors, lengths, em dashes), drops it into the template, and can extract it back out. Python standard library only. |
 | `PROMPT.md` | The agent prompt: fixed intake, privacy guardrails, three-layer collection (counts, attention-weighted reading, moments sweep), brand pass, build, tuning loop. |
+| `HOW_TO_USE.md` | Three plain steps for non-technical users (also the first file of the shareable gist). |
 | `CODE_PROMPT.md` | Follow-up for coding agents: adds git, PR, review, and CI/CD stats to an existing page. |
 ## The page
 
