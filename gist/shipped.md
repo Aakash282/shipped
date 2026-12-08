@@ -1,6 +1,6 @@
 # Shipped: your year at work, in one prompt
 
-A fun, visual year in review of your work, made by the AI tool you use at work from your own Slack or Teams, email, calendar, meetings and docs.
+A fun, visual year in review of your work, made by the AI tool you use at work from the apps it's already connected to: Slack or Teams, email, calendar, meetings and docs.
 
 **See what you get:** https://aakash282.github.io/shipped/demo.html (made-up data)
 **Copy the prompt with one tap:** https://aakash282.github.io/shipped/
