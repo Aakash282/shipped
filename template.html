@@ -140,7 +140,7 @@ function build(D){
     add('dark',`<div class="eyebrow" data-a="up">Top 5 projects</div><h2 data-a="left" style="margin-bottom:20px">Where your year went.</h2>${ranks(P,x=>x.share??x.score??0,{fmt:x=>x.share!=null?pct(x.share):nf(x.score),sub:x=>esc(x.blurb||''),p:1})}`, D.projects.source);
   }
 
-  if(has(D.people)){const P=D.people.items,b=P[0],keys=['chat','meetings','email','reviews'],cols=['var(--a)','var(--a2)','#FFD43B','var(--p2)'];
+  if(has(D.people)){const P=D.people.items,b=P[0],keys=['chat','meetings','email','reviews'],cols=['var(--a)','currentColor','#FFD43B','var(--p2)'];
     const tot=keys.reduce((a,k)=>a+(b.breakdown?.[k]||0),0)||1;
     add('a2',`<div class="split"><div><div class="eyebrow" data-a="up">Your work bestie</div><h2 data-a="blur" data-p>${esc(b.name)}</h2>${b.role?`<p class="lede" data-a="up" style="margin-top:10px" data-p>${esc(b.role)}</p>`:''}
       <p class="lede" data-a="up"><b class="disp" style="font-size:1.6em">${cnt(b.total,b.approx?'~':'')}</b> interactions. ${esc(b.blurb||'')}</p>
